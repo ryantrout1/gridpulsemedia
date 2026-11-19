@@ -17,7 +17,7 @@ We use AI tools to help write and organize the work. Everything starts from fact
 
 ## Price and billing
 
-The price is $1,500 per month with no setup fee, unless we agree something different with you in writing. Your custom website and the setup call are included.
+The price is $2,000 per month with no setup fee, unless we agree something different with you in writing. Your custom website and the setup call are included.
 
 ## Minimum term and canceling
 

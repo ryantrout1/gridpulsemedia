@@ -3,7 +3,7 @@ title: "HVAC Marketing Service | Grid Pulse Media"
 description: "Ongoing marketing for heating and air conditioning companies: website, Google profile, posts and listings kept matching, planned around your busy seasons."
 kind: "service"
 h1: "Marketing for HVAC Companies"
-faqs: "[{\"answer\": \"Yes, using the details you give us: what is included, the price if you want it shown, and when to push it. We never post an offer or price you have not told us.\", \"question\": \"Can you promote our maintenance plans and seasonal tune-ups?\"}, {\"answer\": \"Tell us once and the change goes to your website, Google profile and social accounts so they all match.\", \"question\": \"What if our hours change in peak season?\"}, {\"answer\": \"No. Start with whatever you have, even nothing. The Get started form asks for your website, Google profile and social accounts, and every one of them is optional. Anything missing gets set up once you start.\", \"question\": \"Do I need a website and social accounts already?\"}, {\"answer\": \"It is $1,500 a month with no setup fee. You commit to three months to start, then it runs month to month, and the website is yours to keep. The Get started form takes about five minutes.\", \"question\": \"How much does this cost?\"}]"
+faqs: "[{\"answer\": \"Yes, using the details you give us: what is included, the price if you want it shown, and when to push it. We never post an offer or price you have not told us.\", \"question\": \"Can you promote our maintenance plans and seasonal tune-ups?\"}, {\"answer\": \"Tell us once and the change goes to your website, Google profile and social accounts so they all match.\", \"question\": \"What if our hours change in peak season?\"}, {\"answer\": \"No. Start with whatever you have, even nothing. The Get started form asks for your website, Google profile and social accounts, and every one of them is optional. Anything missing gets set up once you start.\", \"question\": \"Do I need a website and social accounts already?\"}, {\"answer\": \"It is $2,000 a month with no setup fee. You commit to three months to start, then it runs month to month, and the website is yours to keep. The Get started form takes about five minutes.\", \"question\": \"How much does this cost?\"}]"
 ---
 
 ## What this service is
@@ -44,4 +44,4 @@ No. Start with whatever you have, even nothing. The Get started form asks for yo
 
 ### How much does this cost?
 
-It is $1,500 a month with no setup fee. You commit to three months to start, then it runs month to month, and the website is yours to keep. The Get started form takes about five minutes.
+It is $2,000 a month with no setup fee. You commit to three months to start, then it runs month to month, and the website is yours to keep. The Get started form takes about five minutes.

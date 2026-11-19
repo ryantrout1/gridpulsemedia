@@ -3,7 +3,7 @@ title: "Landscaping Marketing Service | Grid Pulse Media"
 description: "Ongoing marketing for landscaping and lawn care companies: website, Google profile, before and after posts and listings kept matching on a 90-day plan."
 kind: "service"
 h1: "Marketing for Landscapers"
-faqs: "[{\"answer\": \"We name the neighborhood or city if you want it named, never a client's address or name.\", \"question\": \"Will you post where our jobs are?\"}, {\"answer\": \"Yes. The plan can lead with maintenance, from the services and terms you give us. We never post a price or offer you have not told us.\", \"question\": \"Can you help us get more recurring maintenance work?\"}, {\"answer\": \"No. Start with whatever you have, even nothing. The Get started form asks for your website, Google profile and social accounts, and every one of them is optional. Anything missing gets set up once you start.\", \"question\": \"Do I need a website and social accounts already?\"}, {\"answer\": \"It is $1,500 a month with no setup fee. You commit to three months to start, then it runs month to month, and the website is yours to keep. The Get started form takes about five minutes.\", \"question\": \"How much does this cost?\"}]"
+faqs: "[{\"answer\": \"We name the neighborhood or city if you want it named, never a client's address or name.\", \"question\": \"Will you post where our jobs are?\"}, {\"answer\": \"Yes. The plan can lead with maintenance, from the services and terms you give us. We never post a price or offer you have not told us.\", \"question\": \"Can you help us get more recurring maintenance work?\"}, {\"answer\": \"No. Start with whatever you have, even nothing. The Get started form asks for your website, Google profile and social accounts, and every one of them is optional. Anything missing gets set up once you start.\", \"question\": \"Do I need a website and social accounts already?\"}, {\"answer\": \"It is $2,000 a month with no setup fee. You commit to three months to start, then it runs month to month, and the website is yours to keep. The Get started form takes about five minutes.\", \"question\": \"How much does this cost?\"}]"
 ---
 
 ## What this service is
@@ -44,4 +44,4 @@ No. Start with whatever you have, even nothing. The Get started form asks for yo
 
 ### How much does this cost?
 
-It is $1,500 a month with no setup fee. You commit to three months to start, then it runs month to month, and the website is yours to keep. The Get started form takes about five minutes.
+It is $2,000 a month with no setup fee. You commit to three months to start, then it runs month to month, and the website is yours to keep. The Get started form takes about five minutes.
