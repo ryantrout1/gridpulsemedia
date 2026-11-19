@@ -341,6 +341,21 @@
       </div>
       <p class="compare-note">Typical ranges from 2026 pricing guides. Your results and costs will vary.</p>
       <p class="compare-note">Sources: <a href="https://www.lyfemarketing.com/blog/how-much-does-it-cost-to-hire-a-marketing-company/" target="_blank" rel="noopener">Lyfe Marketing</a>, <a href="https://newmedia.com/blog/social-media-marketing-cost" target="_blank" rel="noopener">NewMedia</a>, <a href="https://clicksgeek.com/local-marketing-services-cost/" target="_blank" rel="noopener">ClicksGeek</a>, <a href="https://www.lilachbullock.com/how-much-does-local-seo-typically-cost/" target="_blank" rel="noopener">Lilach Bullock</a>, <a href="https://www.levitate.ai/blog-posts/average-website-design-cost-for-small-businesses-in-2026" target="_blank" rel="noopener">Levitate</a>, <a href="https://www.eesel.ai/blog/blog-writing-service-pricing" target="_blank" rel="noopener">eesel</a>.</p>
+      <div class="diy-check" role="region" aria-labelledby="diy-title">
+        <h3 id="diy-title">Check our numbers yourself</h3>
+        <p>Don't take our word for it. Copy this question into ChatGPT, Claude, Gemini or Copilot and see what it says.</p>
+        <pre class="diy-prompt" id="diy-prompt">I run an established business and I'm pricing a professional, done-for-you marketing service that includes:
+- A custom website, built and set up
+- Keeping the website current
+- Social media posts written to a marketing plan
+- Local SEO, including managing our Google Business Profile
+- Blog articles tied to the plan
+- A marketing plan for our whole online presence, checked weekly, refreshed quarterly, with a quarterly planning meeting
+
+Start with a short summary: the typical monthly price for the full bundle from one company, and the typical one-time website cost. Then show what agencies and freelancers in the US typically charge for each item. Give ranges, cite sources, note what's usually included vs. extra, and say how prices change between smaller markets and major cities.</pre>
+        <button type="button" class="btn btn-sm copy-btn" data-copy="diy-prompt" hidden>Copy the question</button>
+        <p class="copy-done" role="status" aria-live="polite"></p>
+      </div>
     </div>
   </div>
 </section>
@@ -432,6 +447,27 @@
   hero.addEventListener('focusin', function (e) { if (e.target.matches && e.target.matches(':focus-visible')) pause(); });
   hero.addEventListener('focusout', resume);
   show(0);
+})();
+</script>
+<script>
+(function () {
+  // "Check our numbers yourself": the button ships hidden so it only shows when it works.
+  var btn = document.querySelector('.copy-btn');
+  if (!btn) return;
+  var box = document.getElementById(btn.getAttribute('data-copy'));
+  var done = btn.parentNode.querySelector('.copy-done');
+  btn.hidden = false;
+  function selectText() {
+    var r = document.createRange(); r.selectNodeContents(box);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+  btn.addEventListener('click', function () {
+    var text = box.textContent;
+    var ok = function () { done.textContent = 'Copied. Paste it into your AI tool.'; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy the question'; }, 2500); };
+    var manual = function () { selectText(); done.textContent = 'Press Ctrl+C (or Cmd+C on a Mac) to copy.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, manual);
+    else manual();
+  });
 })();
 </script>
 <script>

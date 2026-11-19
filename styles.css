@@ -341,6 +341,15 @@ p { margin: 0; }
 .compare p { font-size: 19px; }
 .compare .compare-note { font-size: 15px; color: var(--muted); }
 
+/* Check our numbers yourself */
+.diy-check { margin-top: 18px; padding: 22px; background: var(--sand); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; gap: 12px; }
+.diy-check h3 { font-size: 24px; }
+.diy-prompt { margin: 0; padding: 16px; background: var(--cream); border: 1px solid var(--line); border-radius: 10px; font-family: inherit; font-size: 16px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.copy-btn { align-self: flex-start; border: 0; font-family: inherit; cursor: pointer; }
+.copy-btn:focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; }
+.copy-btn[hidden] { display: none; }
+.compare .copy-done { font-size: 15px; color: var(--forest); font-weight: 700; }
+
 /* Compare table */
 .compare { max-width: none; }
 .table-wrap { overflow-x: auto; }

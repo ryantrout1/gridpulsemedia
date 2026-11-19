@@ -92,3 +92,23 @@ test('home page headline is the why line and has no dashes', () => {
   assert.ok(html.indexOf('<h1>') > html.indexOf('class="hero"'));
   assert.ok(html.indexOf('<h1>') < html.indexOf('class="channels"'));
 });
+
+// "Check our numbers yourself": a prompt visitors copy into an AI tool to check the cost table.
+// It stays neutral (no city, no "small business", no price of ours) and lists what the table lists.
+test('the home page has a copyable, neutral prompt that lists every service in the cost table', () => {
+  const home = readFileSync('index.html', 'utf8');
+  const box = /<div class="diy-check"[\s\S]*?<h3 id="diy-title">Check our numbers yourself<\/h3>[\s\S]*?<pre class="diy-prompt" id="diy-prompt">([\s\S]*?)<\/pre>[\s\S]*?<button type="button" class="btn btn-sm copy-btn" data-copy="diy-prompt" hidden>Copy the question<\/button>/.exec(home);
+  assert.ok(box, 'the box, prompt and copy button are there');
+  const prompt = box[1];
+  for (const item of ['A custom website, built and set up', 'Keeping the website current', 'Social media posts written to a marketing plan',
+    'Local SEO, including managing our Google Business Profile', 'Blog articles tied to the plan', 'A marketing plan for our whole online presence']) {
+    assert.ok(prompt.includes(item), item);
+  }
+  assert.match(prompt, /^I run an established business/);
+  assert.match(prompt, /Start with a short summary/);
+  assert.match(prompt, /in the US/);
+  assert.doesNotMatch(prompt, /small business|Buckeye|Arizona|Phoenix|West Valley|Grid Pulse|\$/i);
+  assert.doesNotMatch(prompt, /[<>&]|[‒–—―]/);
+  assert.ok(home.indexOf('class="diy-check"') > home.indexOf('class="compare"'), 'it sits under the cost table');
+  assert.ok(home.indexOf('class="diy-check"') < home.indexOf('id="faq"'), 'and before the questions');
+});
