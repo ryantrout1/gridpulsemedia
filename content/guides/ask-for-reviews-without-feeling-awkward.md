@@ -65,6 +65,14 @@ Each week, write down how many people you asked and how many reviews came in. Af
 
 Reply. A short, warm reply tells the next reader that someone is paying attention, and it is how you thank the person who took the time. See [How to Answer a Google Review, Good or Bad](/guides/how-to-answer-a-google-review/). For the whole system in one place, see [How to Get More Google Reviews for Your Business](/guides/get-more-google-reviews/).
 
+## Use AI to write your asks
+
+Any AI chat tool works, such as ChatGPT, Claude or Gemini. Set up your facts sheet and the truth rules first. Both are in [How to Use AI to Write Your Marketing Without It Making Things Up](/guides/use-ai-to-write-your-marketing-without-it-making-things-up/). Then use this:
+
+> Here is my facts sheet: [paste]. Write the ways I ask customers for a Google review: a text with my review link [paste the link], a short line for my receipt or invoice, a small counter card, and one line for my email signature. Each one under 30 words, plain words, no exclamation points. Write them for every customer, not just happy ones. Ask for an honest review, never a good or five star one. Do not offer anything in return.
+
+Read each one out loud. If it does not sound like you, tell the AI what to change. Never let it write a review itself.
+
 ## Check your work
 
 - You can find your review link in under a minute.

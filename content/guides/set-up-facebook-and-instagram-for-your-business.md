@@ -78,6 +78,16 @@ This part is what keeps customers from showing up to a locked door. Compare your
 
 If you change something later, change all of them the same day. For holidays, see [Check Your Hours Before the Holidays](/guides/check-your-hours-before-the-holidays/).
 
+## Use AI to write your bios and check the match
+
+Any AI chat tool works, such as ChatGPT, Claude or Gemini. Set up your facts sheet and the truth rules first. Both are in [How to Use AI to Write Your Marketing Without It Making Things Up](/guides/use-ai-to-write-your-marketing-without-it-making-things-up/). Then use this:
+
+> Here is my facts sheet: [paste]. Write a short bio for my Facebook Page and a one or two line bio for my Instagram profile. Say what I do and where, in plain words, no exclamation points. Use only my facts sheet.
+>
+> Then compare what my Facebook Page and Instagram profile show [paste, or add screenshots] to my facts sheet for name, phone, address or service area, hours and website link. List anything that does not match.
+
+If you get stuck on a menu, tell the AI what your screen shows and ask it to walk you through one step at a time. These menus change often, so trust your screen over the AI.
+
 ## Check your work
 
 - Open your Page and your Instagram profile on your phone. Do both look finished?

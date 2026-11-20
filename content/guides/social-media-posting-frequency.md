@@ -50,6 +50,14 @@ After four weeks, look at three things: did the posts go out on time, which one 
 
 Pick up where you are. A post a week late still helps, and you do not need to make up for missed ones. If you fall behind more than twice, your pace is too fast, so lower it.
 
+## Use AI to write the month
+
+Any AI chat tool works, such as ChatGPT, Claude or Gemini. Set up your facts sheet and the truth rules first. Both are in [How to Use AI to Write Your Marketing Without It Making Things Up](/guides/use-ai-to-write-your-marketing-without-it-making-things-up/). Then use this:
+
+> Here is my facts sheet: [paste]. My pace is [number] posts a week, and my three themes are [theme], [theme] and [theme]. Write next month's posts, rotating the themes. Each post under 60 words, plain words, no exclamation points, with one next step from my facts sheet: a page on my site, a booking link or my phone number. Do not invent prices, specials, events, statistics or customer quotes. If you need a fact that is not in the sheet, write [ASK ME].
+
+Read each one against your facts sheet, fill in every [ASK ME], then schedule them all in one sitting.
+
 ## Check your work
 
 - You picked a pace that survives your worst week.

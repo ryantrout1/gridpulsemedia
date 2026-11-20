@@ -58,7 +58,13 @@ Every restaurant has a slow stretch. For some it is January, after the holidays.
 
 Then write the posts ahead of time, while you are not stressed. A week of posts written on a calm afternoon beats a week of posts typed between orders.
 
-If you use AI to help, give it only the dishes and dates you list, and tell it not to invent specials or prices. See [How to Use AI to Write Your Marketing Without It Making Things Up](/guides/use-ai-to-write-your-marketing-without-it-making-things-up/).
+## Use AI to write your slow week posts
+
+Any AI chat tool works, such as ChatGPT, Claude or Gemini. Set up your facts sheet and the truth rules first. Both are in [How to Use AI to Write Your Marketing Without It Making Things Up](/guides/use-ai-to-write-your-marketing-without-it-making-things-up/). Then use this:
+
+> Here is my facts sheet and my menu: [paste, or add a photo of the menu]. My slow weeks are [dates]. Write [number] posts for those weeks, one for each of these dishes or favorites: [list]. Each one under 60 words, plain words, no exclamation points, with one next step: come in, call or order. Use only the dishes and prices on my menu. Do not invent specials, deals, events or prices. If you need a fact that is not here, write [ASK ME].
+
+Check every dish name and price against your menu, and add a real photo to each post.
 
 ## A five minute check each week
 

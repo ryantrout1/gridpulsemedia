@@ -59,6 +59,16 @@ Do the fixes in this order:
 
 Do not try to redo your whole website in one day.
 
+## Use AI to compare them line by line
+
+Any AI chat tool works, such as ChatGPT, Claude or Gemini. Set up your facts sheet and the truth rules first. Both are in [How to Use AI to Write Your Marketing Without It Making Things Up](/guides/use-ai-to-write-your-marketing-without-it-making-things-up/). Then use this:
+
+> Here is what my Google listing says: [paste, or add a screenshot]. Here is what my website says: [paste the text from the home, contact and service pages, or add screenshots]. Here is my facts sheet: [paste].
+>
+> Compare the listing and the website for business name, hours, address or service area, phone, services and website link. List every place they disagree, and say which one matches my facts sheet. If my facts sheet does not say, write [ASK ME] instead of picking one.
+
+Then fix the gaps in the order in Step 4.
+
 ## Check your work
 
 - Your Google profile and your website say the same thing about hours, address, phone and services.

@@ -79,6 +79,16 @@ Once you have looked back, planning the next quarter is quick. Five steps:
 
 A small plan you follow beats a big one you drop. For a simple pattern to copy, see [A 90 Day Posting Plan You Can Copy](/guides/90-day-posting-plan-you-can-copy/).
 
+## Use AI for the look back
+
+Any AI chat tool works, such as ChatGPT, Claude or Gemini. Save the truth rules from [How to Use AI to Write Your Marketing Without It Making Things Up](/guides/use-ai-to-write-your-marketing-without-it-making-things-up/) first, so it tells you when it is not sure. Then use this:
+
+> Here is my quarter page: [paste]. Here are my weekly numbers: [paste]. Here are the answers to "How did you hear about us?": [paste].
+>
+> Using only these, tell me what to keep, what to drop and one new thing to try, and why. Leave any week I marked as unusual out of the trend. Then suggest three themes for next quarter, based on my best posts. If there is not enough here to tell, say so.
+
+The decisions are yours. Write them at the top of a fresh page. To turn the themes into a full plan, use the prompt in [What a Real 90 Day Plan Looks Like, With a Sample](/guides/what-a-real-90-day-plan-looks-like/).
+
 ## A January checklist
 
 The new year is a natural time to start a quarter. Three things to do:

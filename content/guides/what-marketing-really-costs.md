@@ -45,6 +45,14 @@ Take ten minutes with a sheet of paper:
 
 Be honest about the first one. It is usually the biggest.
 
+## Use AI to do the math
+
+Any AI chat tool works, such as ChatGPT, Claude or Gemini. Save the truth rules from [How to Use AI to Write Your Marketing Without It Making Things Up](/guides/use-ai-to-write-your-marketing-without-it-making-things-up/) first, so it tells you when it is not sure. Then use this:
+
+> Help me add up what marketing costs my business each month. Hours a month I spend on it: [number]. What an hour of my time is worth: [amount]. Tools I pay for, and what each costs a month: [list]. What I pay anyone else to help: [amount]. Show the math line by line, then give me one total for time and one total for money. Do not add any cost I did not give you.
+
+Check the math yourself. If a line is wrong, tell it which one.
+
 ## What we charge
 
 At Grid Pulse Media it is $2,000 a month, with no setup fee. Start with three months, and after that it is month to month. Each quarter we meet for an hour to plan the next one, and you approve the plan before it starts. Your website is yours to keep either way.

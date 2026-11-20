@@ -47,6 +47,16 @@ Get your review link and a QR code, and learn to reply. See [How to Ask for a Go
 
 Your website, Facebook, Instagram and other listings should say the same thing as your profile. See [Make Your Name, Address and Phone Number Match Everywhere](/guides/make-your-name-address-and-phone-match/).
 
+## Use AI to keep your place
+
+Any AI chat tool works, such as ChatGPT, Claude or Gemini. Set up your facts sheet and the truth rules first. Both are in [How to Use AI to Write Your Marketing Without It Making Things Up](/guides/use-ai-to-write-your-marketing-without-it-making-things-up/). Then use this:
+
+> I am setting up my Google Business Profile in this order: claim or create it; verify; set name, categories, services and service area; add contact details and hours; write the description; add photos; get ready for reviews; match everything else. Here is my facts sheet: [paste]. Here is what I have done so far: [list].
+>
+> Tell me which step is next, what I need on hand for it, and which lines of my facts sheet go into it. One step at a time. If my facts sheet is missing something that step needs, tell me what to add. If you are not sure how a screen looks today, say so and point me to Google's help page.
+
+Use the guide linked under each step for the clicks. Screens change, and those guides say what to look for.
+
 ## Check your work
 
 - Search your business name and city on your phone.

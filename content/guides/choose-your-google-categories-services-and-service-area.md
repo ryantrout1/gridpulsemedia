@@ -76,6 +76,16 @@ Google's guidelines say a service area generally should not extend more than abo
 
 If you work from home, hide your address. Google's help pages explain how to remove it. If you move, change the address on the existing profile. Do not make a new one.
 
+## Use AI to draft your services list
+
+Any AI chat tool works, such as ChatGPT, Claude or Gemini. Set up your facts sheet and the truth rules first. Both are in [How to Use AI to Write Your Marketing Without It Making Things Up](/guides/use-ai-to-write-your-marketing-without-it-making-things-up/). Then use this:
+
+> Here is my facts sheet: [paste]. List each service I offer as its own item, using only what is in my facts sheet. Give each one a short, plain name a customer would search for and a description of one or two sentences. No prices, phone numbers or city names in a service name. Do not add services I did not list.
+>
+> Then suggest the most specific primary category to look for. Say plainly that I have to pick the exact name from Google's own list.
+
+Pick the category from Google's list yourself. Then type in each service and cut any you do not really do.
+
 ## Check your work
 
 - Search your business name on a phone. Your category should show under the name.

@@ -68,6 +68,16 @@ For a directory or a listing that is not yours, such as Apple Maps, Bing Places,
 
 Note today's date next to your list. Check back in two weeks and cross off what is fixed. Then put a repeat date on your calendar every three months.
 
+## Use AI to sort your list
+
+Any AI chat tool works, such as ChatGPT, Claude or Gemini. Save the truth rules from [How to Use AI to Write Your Marketing Without It Making Things Up](/guides/use-ai-to-write-your-marketing-without-it-making-things-up/) first, so it tells you when it is not sure. Then use this:
+
+> Here is the master copy of my business details: [paste]. Here is what I found when I searched for my business: [paste your notes, or add screenshots].
+>
+> Compare what I found to my master copy. Make a table with four columns: where, what is wrong, what it should say, and who can fix it (me, on my own Google profile, or a site I need to claim or suggest an edit on). Put the Google profile fixes first. Do not guess at anything I did not give you. If something is unclear, ask me one question.
+
+Check each line against your own search before you change anything. For duplicates and ownership problems, follow Step 6, not the AI.
+
 ## Check your work
 
 - Searching your business name shows one profile with correct hours, phone, address and website.

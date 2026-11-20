@@ -50,6 +50,16 @@ An account that has not posted in months can look closed. You do not need to pos
 
 Every few weeks look at your calls, messages and bookings, and change one thing at a time. See [How to Tell If a Change to Your Marketing Worked](/guides/how-to-tell-if-a-marketing-change-worked/).
 
+## Use AI to plan your order of work
+
+Any AI chat tool works, such as ChatGPT, Claude or Gemini. Set up your facts sheet and the truth rules first. Both are in [How to Use AI to Write Your Marketing Without It Making Things Up](/guides/use-ai-to-write-your-marketing-without-it-making-things-up/). Then use this:
+
+> Here is my facts sheet: [paste]. Here is where I am today on each of these seven steps: see what customers see; get my Google profile in place; make my details match everywhere; get honest reviews and reply; give each service its own page; post on a schedule; check and change one thing at a time. [one line for each]
+>
+> Make me a plan for the next four weeks that does them in this order, with no more than [number] hours a week. For each week, list the work and what I need on hand. Do not skip ahead, and do not promise any ranking.
+
+Put the four weeks on your calendar. For the how, use the guide linked under each step above.
+
 ## A note on "SEO"
 
 If you are being pitched SEO services, see [What an SEO Audit Is, and What to Ask Before You Pay for One](/guides/what-an-seo-audit-is-and-what-to-ask-before-you-pay/). Most of what matters for a local business is on this list, and much of it you can do yourself.

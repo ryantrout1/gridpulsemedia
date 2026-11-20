@@ -53,6 +53,14 @@ Use only openings you actually have. Delete the post once the spots fill.
 
 Clients check Google, Facebook, Instagram and your booking page before they book. If your hours say one thing on Google and another on your booking page, someone shows up at a locked door. When you change your hours or take a day off, change them everywhere the same day. See [Make Your Name, Address and Phone Number Match Everywhere](/guides/make-your-name-address-and-phone-match/).
 
+## Use AI to write your service descriptions
+
+Any AI chat tool works, such as ChatGPT, Claude or Gemini. Set up your facts sheet and the truth rules first. Both are in [How to Use AI to Write Your Marketing Without It Making Things Up](/guides/use-ai-to-write-your-marketing-without-it-making-things-up/). Then use this:
+
+> Here is my facts sheet: [paste]. Write a short description of each service I offer, for my Google profile and my booking page. One or two sentences each, plain words, no exclamation points. Say what happens during the service and who it is for. Do not promise results or describe a medical outcome. Use only prices from my facts sheet. If you need a fact that is not here, write [ASK ME].
+
+Read each one the way a client would. Cut anything you would not say out loud in the chair.
+
 ## Check your work
 
 - One primary category, and services listed with descriptions.

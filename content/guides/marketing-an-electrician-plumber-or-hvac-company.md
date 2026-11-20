@@ -72,6 +72,16 @@ Instagram is good for photos of finished jobs, but only if you will keep it goin
 
 Your hours, phone number and service area should read the same on Google, your website and any other listing. If you close early because a job is running long, change it everywhere the same day. See [Make Your Name, Address and Phone Number Match Everywhere](/guides/make-your-name-address-and-phone-match/).
 
+## Use AI to write your before and after posts
+
+Any AI chat tool works, such as ChatGPT, Claude or Gemini. Set up your facts sheet and the truth rules first. Both are in [How to Use AI to Write Your Marketing Without It Making Things Up](/guides/use-ai-to-write-your-marketing-without-it-making-things-up/). Then use this:
+
+> Here is my facts sheet: [paste]. Here are the before and after photos from a job: [add the photos]. Here is what the problem was and what I did: [two sentences].
+>
+> Write a before and after post in two or three sentences: the problem, the fix and the result. End with one next step: call [number]. Plain words, no exclamation points. Do not mention the customer's name, street or anything private. Do not say licensed, insured, guaranteed or same day unless my facts sheet says so.
+
+Check the photos yourself for house numbers and anything private before you post.
+
 ## Check your work
 
 - Search "[your trade] near me" on your phone, then your business name. Does your profile look real, close and open?

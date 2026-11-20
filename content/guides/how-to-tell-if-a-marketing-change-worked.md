@@ -67,6 +67,16 @@ You have three honest answers:
 
 Then pick the next one change and start again.
 
+## Use AI to compare before and after
+
+Any AI chat tool works, such as ChatGPT, Claude or Gemini. Save the truth rules from [How to Use AI to Write Your Marketing Without It Making Things Up](/guides/use-ai-to-write-your-marketing-without-it-making-things-up/) first, so it tells you when it is not sure. Then use this:
+
+> I made one change to my marketing on [date]: [one sentence]. Here are my weekly numbers before and after: [paste]. Here is anything else that happened in that time, like holidays, closed days or bad weather: [paste].
+>
+> Using only these, answer three questions: did the number I expected to move actually move, is it more than a normal week, and could something else explain it? Then tell me which fits: it worked, it did not work, or I cannot tell yet. Do not guess at numbers I did not give you.
+
+You make the call. If the answer is that you cannot tell yet, wait a few more weeks.
+
 ## Keep it simple
 
 You do not need software for this. A page of notes with dates and a few numbers is enough. The habit matters more than the tool. For the bigger look back, see [How to Review Your Own Marketing Every 90 Days](/guides/review-your-own-marketing-every-90-days/).

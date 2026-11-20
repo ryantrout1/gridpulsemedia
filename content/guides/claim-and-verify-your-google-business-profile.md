@@ -74,6 +74,14 @@ This happens when a former employee, web designer or agency set it up. Ask them 
 
 The current owner gets an email and has 3 days to respond. If they approve, you can manage the profile. If they decline, you can appeal or suggest an edit on Google Maps. If nobody answers in 3 days, you may be able to claim it by opening the confirmation email, selecting **View request**, then **Verify**. Google says that last option is not always available.
 
+## Use AI if you get stuck
+
+Any AI chat tool works, such as ChatGPT, Claude or Gemini. Save the truth rules from [How to Use AI to Write Your Marketing Without It Making Things Up](/guides/use-ai-to-write-your-marketing-without-it-making-things-up/) first, so it tells you when it is not sure. Then use this:
+
+> I am trying to claim and verify my Google Business Profile. Here is where I am: [what you did, and what the screen says, or add a screenshot]. Walk me through the next step, one at a time, and wait for me to say done before the next one. If you are not sure what the screen should say, tell me so and point me to Google's help page for it. Do not tell me to create a second profile.
+
+If what it says does not match your screen, trust your screen and Google's help pages, linked at the end of this guide.
+
 ## Check your work
 
 - You can sign in at business.google.com and see your business.

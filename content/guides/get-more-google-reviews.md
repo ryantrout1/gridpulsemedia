@@ -57,6 +57,14 @@ Reviews add up when asking and replying become routine. Once a week:
 
 After a month, the numbers will tell you where reviews come from. For a short routine that covers this and more, see [Check Your Own Marketing in 30 Minutes a Week](/guides/marketing-with-30-minutes-a-week/).
 
+## Use AI to read your reviews each month
+
+Any AI chat tool works, such as ChatGPT, Claude or Gemini. Save the truth rules from [How to Use AI to Write Your Marketing Without It Making Things Up](/guides/use-ai-to-write-your-marketing-without-it-making-things-up/) first, so it tells you when it is not sure. Then use this:
+
+> Here are my Google reviews from the last month, first names only: [paste]. Tell me what customers mention most, good and bad, in plain words. Then list any review that needs a careful reply, and why. Use only what is in these reviews. Do not guess at anything else, and do not write any reviews.
+
+Use what customers mention most in your posts and your Google description. For the replies, use the prompt in [How to Answer a Google Review, Good or Bad](/guides/how-to-answer-a-google-review/).
+
 ## Check your work
 
 - You can find your review link and QR code in under a minute.

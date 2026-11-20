@@ -69,6 +69,16 @@ Being found by everyone is not the goal. Being found by the people within drivin
 
 For a longer walk through, see [How to Get Found on Google as a Local Business](/guides/how-to-get-found-on-google/) and [Check How Your Business Shows Up on Google, and Fix What Is Wrong](/guides/check-how-your-business-shows-up-on-google-and-fix-it/).
 
+## Use AI to find your weakest part
+
+Any AI chat tool works, such as ChatGPT, Claude or Gemini. Set up your facts sheet and the truth rules first. Both are in [How to Use AI to Write Your Marketing Without It Making Things Up](/guides/use-ai-to-write-your-marketing-without-it-making-things-up/). Then use this:
+
+> Here is my facts sheet: [paste]. Here is what my Google profile shows today: [paste, or add a screenshot]. Google looks at relevance, distance and prominence to pick local results.
+>
+> Using only what I gave you, tell me which of the three looks weakest for my business, and the one thing to fix first from this list: category, services, description, address or service area, reviews and replies, or matching details. Do not promise rankings, and do not guess at how Google works beyond that.
+
+Treat the answer as a place to start, not a verdict. Then follow the guide linked under that part above.
+
 ## If you would rather hand this off
 
 A lot of local search problems are not about tricks. They are mismatches, like a website that says one thing and a profile that says another. We keep your profile, website and listings matching, and we make no promises about rankings. See our [local SEO service](/local-seo-for-small-business/), or [get started](https://www.gridpulsemedia.com/start/).

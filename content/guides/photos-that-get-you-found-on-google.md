@@ -59,6 +59,14 @@ You do not have to do it all in one afternoon. Add a few photos now, then one or
 
 Customers can add photos of your business too. Take a look at what is on your profile now and then. Google says a customer's photo may be shown as your cover if yours is low quality. If something is out of date or misleading, add a better one of your own. If a photo breaks Google's rules, you can request that it be removed.
 
+## Use AI to check your photos
+
+Any AI chat tool works, such as ChatGPT, Claude or Gemini. Save the truth rules from [How to Use AI to Write Your Marketing Without It Making Things Up](/guides/use-ai-to-write-your-marketing-without-it-making-things-up/) first, so it tells you when it is not sure. Then use this:
+
+> I am adding these photos to my Google listing: [add the photos]. For each one, tell me what it shows, whether anything private is in the background (paperwork, license plates, house numbers, a face), and whether it looks dark, blurry or heavily filtered. Tell me which of these it covers: outside, inside, my work or my team. Then tell me which of the four I am missing. Do not edit the photos.
+
+Only add photos you would be fine posting. You make the final call, so look at every photo yourself before you upload it.
+
 ## Check your work
 
 - You have an outside, an inside and a work photo, all from this year.

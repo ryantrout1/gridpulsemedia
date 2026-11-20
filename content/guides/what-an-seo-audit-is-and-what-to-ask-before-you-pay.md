@@ -67,6 +67,14 @@ Technical problems, such as pages Google cannot read, server settings, and site 
 
 Sometimes. An audit is worth paying for if it comes with clear fixes and someone to do them. A report by itself is a document. A plan that is carried out week after week is a service.
 
+## Use AI to read a pitch or an audit
+
+Any AI chat tool works, such as ChatGPT, Claude or Gemini. Save the truth rules from [How to Use AI to Write Your Marketing Without It Making Things Up](/guides/use-ai-to-write-your-marketing-without-it-making-things-up/) first, so it tells you when it is not sure. Then use this:
+
+> Here is an SEO audit or proposal I was sent: [paste the text, or add screenshots]. Explain it in plain words. Then answer these five questions from what it says: What exactly will I get? Who makes the fixes, and are they included? What will change each month, and how will I be shown? What will be measured, and over what time? What do I own if I stop? If it does not answer one, write "not answered." Then list anything that promises a ranking, a number of customers or results by a date.
+
+Take every "not answered" back to the person selling it, and ask.
+
 ## If you would rather hand this off
 
 The work we do is the doing: your Google profile, listings, website pages, posts and review replies, kept up each month. See [Local SEO for Small Business](/local-seo-for-small-business/) and our [Pricing FAQ](/pricing-faq/), or [get started](https://www.gridpulsemedia.com/start/).

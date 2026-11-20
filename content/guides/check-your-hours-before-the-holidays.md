@@ -75,6 +75,14 @@ A clear answer helps the customer, and it saves you a missed call. For more, see
 
 Set your holiday hours a couple of weeks ahead, not the day before. Put a reminder on your calendar for each season, and keep your list. Next year you can copy it and change the dates.
 
+## Use AI to write all five updates
+
+Any AI chat tool works, such as ChatGPT, Claude or Gemini. Save the truth rules from [How to Use AI to Write Your Marketing Without It Making Things Up](/guides/use-ai-to-write-your-marketing-without-it-making-things-up/) first, so it tells you when it is not sure. Then use this:
+
+> Here are my holiday hours: [paste your list from Step 1]. Using only these dates and times, write one Facebook post, one Instagram caption, one Google post, one line for my website and one voicemail message. Plain words, no exclamation points. Do not add any date, time or offer that is not on my list. If a day is unclear, ask me.
+
+Check every date and time against your list, word for word, before it goes anywhere.
+
 ## Check your work
 
 - Search your name on your phone. Do the holiday dates show the right hours?

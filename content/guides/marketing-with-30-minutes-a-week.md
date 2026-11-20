@@ -67,6 +67,14 @@ After a month, you will have four weeks of answers side by side, and the pattern
 
 Once a quarter, step back and look at the bigger picture. For that, see [How to Review Your Own Marketing Every 90 Days](/guides/review-your-own-marketing-every-90-days/).
 
+## Use AI to spot the pattern
+
+Any AI chat tool works, such as ChatGPT, Claude or Gemini. Save the truth rules from [How to Use AI to Write Your Marketing Without It Making Things Up](/guides/use-ai-to-write-your-marketing-without-it-making-things-up/) first, so it tells you when it is not sure. Then use this:
+
+> Here are my weekly marketing pages for the last [number] weeks: [paste]. Using only these notes, tell me which kind of post got the most response, whether calls, clicks and messages went up, down or stayed flat, and one change to try next week. Only one. If there are not enough weeks to tell, say so. Do not guess at numbers I did not give you.
+
+You pick the change. Write it on next week's page.
+
 ## Be patient with what it tells you
 
 This check is simple on purpose. It will not measure everything, and a week or two is a short time to judge a plan. Give a plan a full quarter before you decide it is not working. For why, see [What a Real 90 Day Plan Looks Like, With a Sample](/guides/what-a-real-90-day-plan-looks-like/).

@@ -70,6 +70,16 @@ Moving, getting a new phone number, changing your name or your hours: each one m
 
 When the details match, customers can find you, call you and get to your door without a surprise. When they do not, the mismatches add up, and sooner or later someone shows up at a locked door or gives up and calls somebody else.
 
+## Use AI to compare your listings
+
+Any AI chat tool works, such as ChatGPT, Claude or Gemini. Save the truth rules from [How to Use AI to Write Your Marketing Without It Making Things Up](/guides/use-ai-to-write-your-marketing-without-it-making-things-up/) first, so it tells you when it is not sure. Then use this:
+
+> Here is my master copy: [paste]. Below is what each place shows for my business: [for each place, paste the name, address, phone, hours and website it shows, or add a screenshot].
+>
+> Compare each one to my master copy, character by character. Make a table of every difference: where, what it says, and what it should say. Count Street and St, or Suite and Ste, as different. Do not guess at anything I did not give you.
+
+Let it do the comparing. You still make each fix yourself, starting with your Google profile and website, as in Step 4.
+
 ## Check your work
 
 - You have a master copy and can find it in seconds.
