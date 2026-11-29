@@ -65,8 +65,7 @@ h1, h2 {
   letter-spacing: -0.8px;
 }
 
-h1, .hero-title { font-size: clamp(36px, 5.2vw, 56px); }
-.hero-title { font-family: var(--serif); font-weight: 700; line-height: 1.1; letter-spacing: -0.8px; }
+h1 { font-size: clamp(36px, 5.2vw, 56px); }
 h2 { font-size: clamp(30px, 4vw, 42px); }
 h3 { font-size: 22px; font-weight: 700; line-height: 1.25; }
 
@@ -338,6 +337,11 @@ p { margin: 0; }
 .step { display: flex; flex-direction: column; gap: 10px; border-top: 3px solid var(--clay); padding-top: 18px; }
 .step .num { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--clay); }
 .step p { font-size: 17px; color: var(--muted); }
+.how-samples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 56px; }
+@media (max-width: 820px) { .how-samples { grid-template-columns: minmax(0, 1fr); } }
+.how-sample { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.how-sample h3 { font-family: var(--serif); font-size: clamp(22px, 2.6vw, 28px); line-height: 1.2; }
+.how-sample .tell { flex: 1; }
 
 /* Work */
 .work { background: var(--sand); }
@@ -685,23 +689,10 @@ p { margin: 0; }
   .compare tr.total th, .compare tr.total td { background: transparent; }
 }
 
-/* Hero slides */
-.hero-slide:not(:first-child) { display: none; }
-.js .hero-slide:not(:first-child) { display: grid; }
+/* Hero: one slide that fades in */
 .js .hero-slides { display: grid; }
 .js .hero-slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 0.7s ease, visibility 0s linear 0.7s; }
 .js .hero-slide.is-active { opacity: 1; visibility: visible; transition: opacity 0.7s ease 0.2s, visibility 0s; }
-.hero-dots { display: none; margin-top: 12px; }
-.js .hero-dots { display: flex; }
-.hero-dot { position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
-.hero-dot::before, .hero-dot::after { content: ""; grid-area: 1 / 1; width: 10px; height: 10px; border-radius: 5px; transition: width 0.35s ease, background 0.3s; }
-.hero-dot::before { background: var(--line); }
-.hero-dot::after { background: var(--clay); transform: scaleX(0); transform-origin: left center; opacity: 0; }
-.hero-dot.is-active::before { width: 30px; }
-.hero-dot.is-active::after { width: 30px; opacity: 1; animation: hero-fill 7s linear forwards; }
-.hero.is-paused .hero-dot::after { animation-play-state: paused; }
-@keyframes hero-fill { to { transform: scaleX(1); } }
-.hero-dot:focus-visible { outline: 3px solid var(--forest); outline-offset: -4px; border-radius: 8px; }
 
 /* Entrance: copy rises in, card follows, each part lands in turn */
 .js .hero-slide .hero-copy > *, .js .hero-slide .tell { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
@@ -748,10 +739,10 @@ html:not(.js) .goal.is-on { background: var(--forest); border-color: var(--fores
 .tell-list svg path, .lane-us svg path { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset 0.5s ease; }
 .js .hero-slide.is-active .lane-us svg path { stroke-dashoffset: 0; transition-delay: calc(0.75s + var(--i, 0) * 0.14s); }
 html:not(.js) .lane-us svg path { stroke-dashoffset: 0; }
+.how-samples .lane-us svg path { stroke-dashoffset: 0; }
 @media (prefers-reduced-motion: reduce) {
   .js .hero-slide, .js .hero-slide.is-active, .js .hero-slide *, .js .hero-slide.is-active * { transition: none !important; transform: none !important; }
   .lane-us svg path { stroke-dashoffset: 0 !important; }
-  .hero-dot.is-active::after { animation: none; transform: scaleX(1); }
 }
 
 /* Flip cards: plain English on the front, industry terms on the back */
