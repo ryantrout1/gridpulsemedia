@@ -1,4 +1,9 @@
 {
   "buildCommand": "node scripts/build-guides.mjs",
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "functions": {
+    "api/check.js": {
+      "maxDuration": 60
+    }
+  }
 }

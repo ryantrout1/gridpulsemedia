@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js): GA4 property gridpulsemedia.com, read by the Miloe engine -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GLJ8757BDY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GLJ8757BDY');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="msvalidate.01" content="0D943468C18944FF4F5E947928108EA3">
+<title>Free Online Check | See How Your Business Shows Up | Grid Pulse Media</title>
+<meta name="description" content="A free check of your Google listing, your reviews next to nearby businesses, and your website, for any kind of local business. Results in about a minute.">
+<link rel="canonical" href="https://www.gridpulsemedia.com/check/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">
+      <svg viewBox="160 168 680 680" aria-hidden="true"><rect x="205" y="220" width="275" height="260" rx="40" fill="#294634"/><rect x="512" y="220" width="270" height="260" rx="40" fill="#294634"/><rect x="205" y="543" width="275" height="254" rx="40" fill="#294634"/><rect x="512" y="543" width="270" height="254" rx="40" fill="#294634"/><path d="M205 512H340L372 462L430 622L496 365L560 604L634 468L662 512H793" fill="none" stroke="#F6F2EA" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/><path d="M205 512H340L372 462L430 622L496 365L560 604L634 468L662 512H793" fill="none" stroke="#BB5A23" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Grid Pulse Media</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/">Back to home</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="start">
+  <div class="wrap start-wrap">
+    <div class="start-intro">
+      <h1>Free online check</h1>
+      <p class="lede">See how your business shows up when people nearby look for what you do. It takes about a minute, and works for any kind of local business.</p>
+      <p>We look at your Google listing (hours, phone, website, reviews next to nearby businesses like yours) and your website's home page (secure, fits a phone, the same phone number, links to Instagram or Facebook). Each thing to fix comes with a free guide.</p>
+    </div>
+    <form class="start-form" method="post" action="/api/check">
+      <div class="field-grid">
+      <div class="field">
+        <label for="business">Business name <span class="req">Required</span></label>
+        <input id="business" name="business" type="text" required maxlength="200" autocomplete="organization" aria-describedby="business-h">
+        <span class="hint" id="business-h">As it shows on Google, if you know it.</span>
+      </div>
+      <div class="field">
+        <label for="town">Town <span class="req">Required</span></label>
+        <input id="town" name="town" type="text" required maxlength="100" autocomplete="address-level2" aria-describedby="town-h">
+        <span class="hint" id="town-h">City and state, like Buckeye, AZ.</span>
+      </div>
+      <div class="field">
+        <label for="type">Type of business <span class="req">Required</span></label>
+        <select id="type" name="type" required>
+            <option value="" disabled selected>Choose one</option>
+            <option>Esthetician or spa</option>
+            <option>Hair salon or barber</option>
+            <option>Plumber</option>
+            <option>Electrician</option>
+            <option>HVAC</option>
+            <option>Restaurant or food</option>
+            <option>Retail</option>
+            <option>Professional services</option>
+            <option>Something else</option>
+          </select>
+      </div>
+      <div class="field">
+        <label for="website">Your website <span class="req">Optional</span></label>
+        <input id="website" name="website" type="text" maxlength="500" aria-describedby="website-h">
+        <span class="hint" id="website-h">Skip it and we use the one on your Google listing.</span>
+      </div>
+      <div class="field">
+        <label for="name">Your name <span class="req">Required</span></label>
+        <input id="name" name="name" type="text" required maxlength="200" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="email">Email <span class="req">Required</span></label>
+        <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" aria-describedby="email-h">
+        <span class="hint" id="email-h">So we can follow up if you want help. No newsletter.</span>
+      </div>
+      </div>
+      <div class="trap" aria-hidden="true">
+        <label for="fax">Leave this empty</label>
+        <input id="fax" name="fax" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <div id="bot-check"></div>
+      <input type="hidden" id="ms" name="ms" value="">
+      <button class="btn" type="submit">Check my business</button>
+      <p class="form-note">It can take up to a minute. We only read public pages. By sending this you agree to our <a href="/privacy/">privacy policy</a> and <a href="/terms/">terms</a>.</p>
+    </form>
+    <p>Rather talk it through? <a href="/start/">Get started</a> and we'll set up a call.</p>
+  </div>
+</section>
+</main>
+<script>
+// How long the page was open when the form is sent. A person takes longer than a script; the server checks it.
+var openedAt = Date.now();
+document.querySelector('.start-form').addEventListener('submit', function (e) {
+  document.getElementById('ms').value = String(Date.now() - openedAt);
+  var b = e.target.querySelector('button[type=submit]');
+  b.textContent = 'Checking, about a minute...';
+  b.setAttribute('aria-busy', 'true');
+});
+</script>
+<script>
+// Paste the Cloudflare Turnstile site key between the quotes to turn the bot check on.
+var TURNSTILE_SITE_KEY = '0x4AAAAAAFNo6ZbcBxbSyfvk';
+if (TURNSTILE_SITE_KEY) {
+  var box = document.getElementById('bot-check');
+  box.className = 'cf-turnstile';
+  box.setAttribute('data-sitekey', TURNSTILE_SITE_KEY);
+  var t = document.createElement('script');
+  t.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+  t.async = true;
+  t.defer = true;
+  document.head.appendChild(t);
+}
+</script>
+<footer class="site-footer">
+  <div class="wrap foot-bar">
+    <a class="brand" href="/">
+      <svg viewBox="160 168 680 680" aria-hidden="true"><rect x="205" y="220" width="275" height="260" rx="40" fill="#294634"/><rect x="512" y="220" width="270" height="260" rx="40" fill="#294634"/><rect x="205" y="543" width="275" height="254" rx="40" fill="#294634"/><rect x="512" y="543" width="270" height="254" rx="40" fill="#294634"/><path d="M205 512H340L372 462L430 622L496 365L560 604L634 468L662 512H793" fill="none" stroke="#F6F2EA" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/><path d="M205 512H340L372 462L430 622L496 365L560 604L634 468L662 512H793" fill="none" stroke="#BB5A23" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Grid Pulse Media</span>
+    </a>
+    <a href="/services/">Services</a>
+    <a href="/faq/">FAQ</a>
+    <a href="/guides/">Guides</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="/terms/">Terms</a>
+    <div>&copy; 2026 Grid Pulse Media</div>
+  </div>
+</footer>
+</body>
+</html>

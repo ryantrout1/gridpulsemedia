@@ -173,6 +173,23 @@ document.querySelector('.start-form').addEventListener('submit', function () {
 });
 </script>
 <script>
+// What someone typed on the free check (kept in this tab by /api/check, never in the address), filled into the
+// fields that are still empty. Every question stays on the form.
+try {
+  var kept = JSON.parse(sessionStorage.getItem('gpm-check') || 'null');
+  if (kept && typeof kept === 'object') {
+    ['business', 'name', 'email', 'type', 'website'].forEach(function (k) {
+      var el = document.getElementById(k);
+      var v = typeof kept[k] === 'string' ? kept[k] : '';
+      if (!el || !v || el.value) return;
+      if (el.tagName === 'SELECT') {
+        for (var i = 0; i < el.options.length; i++) if (!el.options[i].disabled && el.options[i].text === v) el.selectedIndex = i;
+      } else el.value = v;
+    });
+  }
+} catch (e) {}
+</script>
+<script>
 // Paste the Cloudflare Turnstile site key between the quotes to turn the bot check on.
 var TURNSTILE_SITE_KEY = '0x4AAAAAAFNo6ZbcBxbSyfvk';
 if (TURNSTILE_SITE_KEY) {
