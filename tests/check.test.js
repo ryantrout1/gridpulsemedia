@@ -107,20 +107,26 @@ test('a good check goes to the engine once, signed the way the engine checks it,
   assert.equal(init.headers['X-Intake-Signature'], crypto.createHmac('sha256', SECRET).update(ts + '.' + init.body).digest('hex'));
 });
 
-test('the result page leads with the race and the searches a month, then each problem with what we do about it', async () => {
+test('the result page leads with the race, then the numbers as tiles, then each problem as a card with what we do about it', async () => {
   installFetch();
   const { body } = await post(GOOD);
   assert.match(body, /<h1>8 businesses show up before you on Google Maps for &quot;hair salon&quot; in Buckeye, Arizona<\/h1><p class="lede">You&#39;re #9\. Here is what puts them ahead of you\.<\/p>/);
-  assert.match(body, /<b>880<\/b> searches a month in Buckeye, Arizona for &ldquo;hair salon&rdquo; and &ldquo;hair salon near me&rdquo;/);
+  // The tiles: where they rank (a problem), the searches a month, new reviews against the busiest nearby, AI answers.
+  const tiles = /<ul class="cr-tiles">([\s\S]*?)<\/ul>/.exec(body)[1];
+  assert.match(tiles, /<li class="cr-tile is-bad"><span class="cr-num">#9<\/span><span class="cr-label">on Google Maps for &ldquo;hair salon&rdquo;<\/span><\/li>/);
+  assert.match(tiles, /<li class="cr-tile"><span class="cr-num">880<\/span><span class="cr-label">searches a month in Buckeye, Arizona<\/span><\/li>/);
+  assert.match(tiles, /<span class="cr-num">2<\/span><span class="cr-label">new reviews in 90 days \(Salon Bella: 20\+\)<\/span>/);
+  assert.match(tiles, /<span class="cr-num">0 of 1<\/span><span class="cr-label">AI answers name you<\/span>/);
   assert.match(body, /What we found for Glow Studio in Buckeye, AZ, from Google Maps, AI answers, your Google listing and your website\./);
-  assert.match(body, /<h2>What to fix, and what we do about it<\/h2>/);
-  assert.match(body, /<li><p class="check-problem">You have 4 Google reviews, rated 4\.8\. The nearby businesses below have about 30\.<\/p><p class="check-do"><b>What we do:<\/b> We answer every review in your voice\. <a href="\/review-response-service\/">Review response<\/a><\/p><\/li>/);
+  assert.match(body, /<h2>2 things to fix, and what we do about each<\/h2>/);
+  assert.match(body, /<li class="cr-card"><div class="cr-card-top"><h3>Total reviews<\/h3><span class="cr-stat">4 vs 75<\/span><\/div><p class="cr-found">You have 4 Google reviews, rated 4\.8\. The nearby businesses below have about 30\.<\/p><p class="cr-do"><b>What we do:<\/b> We answer every review in your voice\. <a href="\/review-response-service\/">Review response<\/a><\/p><\/li>/);
+  assert.match(body, /<h3>Google Maps rank<\/h3><span class="cr-stat">#9<\/span>/);
   // A problem says what we do; the do-it-yourself guide is not offered beside it.
   assert.doesNotMatch(body, /How to fix it/);
-  assert.ok(body.indexOf('You show up #9') < body.indexOf('You have 4 Google reviews'));
+  assert.ok(body.indexOf('<h3>Google Maps rank') < body.indexOf('<h3>Total reviews'));
   assert.doesNotMatch(body, /Looks good|Not checked here|Your hours are on your listing/);
   assert.match(body, /<p class="compare-note">We could not read your website home page, so we left it out\.<\/p>/);
-  assert.match(body, /<a class="btn" href="\/start\/">Book a setup call<\/a>/);
+  assert.equal((body.match(/<a class="btn" href="\/start\/">Book a setup call<\/a>/g) || []).length, 2);
   assert.match(body, /<meta name="viewport" content="width=device-width, initial-scale=1">/);
   assert.match(body, /<meta name="robots" content="noindex">/);
 });

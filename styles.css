@@ -134,6 +134,26 @@ p { margin: 0; }
 .wait-tip { background: var(--sand); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
 .wait-tip-label { font-family: var(--serif); font-weight: 700; color: var(--clay-dark); }
 .wait-tip-text { font-size: 19px; min-height: 3em; }
+.cr-head h1 { font-size: clamp(30px, 4.4vw, 46px); }
+.cr-tiles { width: 100%; }
+.cr-tiles { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.cr-tile { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+.cr-tile.is-bad { border-top-color: var(--clay); }
+.cr-tile.is-good { border-top-color: var(--forest); }
+.cr-num { font-family: var(--serif); font-weight: 700; font-size: 32px; line-height: 1.1; color: var(--ink); }
+.cr-tile.is-bad .cr-num { color: var(--clay-dark); }
+.cr-tile.is-good .cr-num { color: var(--forest); }
+.cr-label { font-size: 15px; color: var(--muted); }
+.cr-fix { display: flex; flex-direction: column; gap: 16px; }
+.cr-cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.cr-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.cr-card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.cr-card-top h3 { font-size: 20px; }
+.cr-stat { font-family: var(--serif); font-weight: 700; font-size: 20px; color: var(--clay-dark); white-space: nowrap; }
+.cr-found { font-size: 16px; }
+.cr-do { font-size: 15px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+.cr-do b { color: var(--forest); }
+.cr-do a { font-weight: 600; }
 .check-book { background: var(--sand); border-radius: 24px; padding: clamp(24px, 4vw, 40px); display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 
 .link-strong {

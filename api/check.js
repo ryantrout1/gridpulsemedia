@@ -69,20 +69,6 @@ function fillTime(v) {
   return /^\d{1,9}$/.test(s) ? Number(s) : null;
 }
 
-// One problem: what we found, then what we do about it and the service page that says so (v3). An older result
-// with no "what we do" keeps its guide link.
-function item(f) {
-  const service = f.service && typeof f.service.path === 'string' && SERVICE_PATHS.includes(f.service.path) && typeof f.service.title === 'string' ? f.service : null;
-  if (typeof f.does === 'string' && f.does) {
-    return '<li><p class="check-problem">' + esc(f.line) + '</p><p class="check-do"><b>What we do:</b> ' + esc(f.does)
-      + (service ? ' <a href="' + esc(service.path) + '">' + esc(service.title) + '</a>' : '') + '</p></li>';
-  }
-  const guide = f.guide && typeof f.guide.path === 'string' && GUIDE_PATH.test(f.guide.path) && typeof f.guide.title === 'string'
-    ? ' <a href="' + esc(f.guide.path) + '">How to fix it: ' + esc(f.guide.title) + '</a>'
-    : '';
-  return '<li>' + esc(f.line) + guide + '</li>';
-}
-
 const count = (v) => (typeof v === 'number' && Number.isFinite(v) ? Math.round(v).toLocaleString('en-US') : 'Not shown');
 const yesNo = (v) => (v === true ? 'Yes' : v === false ? 'No' : 'Not shown');
 const rankWords = (r) => (typeof r === 'number' ? '#' + r : 'Not in top 100');
@@ -156,6 +142,95 @@ function sources(check) {
   return parts.length < 2 ? parts.join('') : parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1];
 }
 
+// Short names for each problem, so the cards can be scanned (v3 layout, Ryan Nov 29: "a dump of data, hard to scan").
+const TITLES = {
+  listing_missing: 'Google listing', maps_rank: 'Google Maps rank', ai: 'AI answers', review_pace: 'New reviews', reviews: 'Total reviews',
+  review_replies: 'Answering reviews', google_posts: 'Posts on Google', photos: 'Photos', no_website: 'Website', listing_website: 'Website on your listing',
+  hours: 'Hours', listing_phone: 'Phone on your listing', https: 'Secure website', phone_ready: 'Website on a phone', site_phone: 'Phone number match', social: 'Instagram and Facebook',
+};
+
+function middle(values) {
+  const n = values.filter((v) => typeof v === 'number' && Number.isFinite(v)).sort((a, b) => a - b);
+  if (!n.length) return null;
+  const m = Math.floor(n.length / 2);
+  return n.length % 2 ? n[m] : Math.round((n[m - 1] + n[m]) / 2);
+}
+const paceCount = (p) => (isPace(p) ? String(p.newIn90) + (p.atLeast ? '+' : '') : null);
+const rivalsOf = (check) => (Array.isArray(check.rivals) ? check.rivals.filter((r) => r && typeof r.name === 'string') : []);
+function leaderOf(check) {
+  return rivalsOf(check).filter((r) => isPace(r.pace)).sort((a, b) => b.pace.newIn90 - a.pace.newIn90)[0] || null;
+}
+function ago(days) {
+  if (days < 14) return days + ' days';
+  if (days < 60) return Math.round(days / 7) + ' weeks';
+  return Math.round(days / 30) + ' months';
+}
+
+// The one number that sums up a problem, "3 vs 20+", or null when the check has none to show. Only what the check read.
+function statFor(f, check) {
+  const listing = check.listing || {};
+  const self = (check.maps && check.maps.self) || {};
+  const rivals = rivalsOf(check);
+  const vs = (a, b) => (typeof a === 'number' && typeof b === 'number' ? count(a) + ' vs ' + count(b) : null);
+  switch (f.key) {
+    case 'maps_rank': return check.maps ? rankWords(check.maps.rank) : null;
+    case 'ai': {
+      const ai = Array.isArray(check.ai) ? check.ai : [];
+      return ai.length ? ai.filter((a) => a && a.named).length + ' of ' + ai.length + ' name you' : null;
+    }
+    case 'review_pace': {
+      const own = paceCount(check.pace);
+      const lead = leaderOf(check);
+      return own === null ? null : lead ? own + ' vs ' + paceCount(lead.pace) : own;
+    }
+    case 'reviews': return vs(listing.reviews, middle(rivals.map((r) => r.reviews)));
+    case 'review_replies': return isPace(check.pace) && check.pace.repliedOf ? check.pace.replied + ' of ' + check.pace.repliedOf : null;
+    case 'google_posts': {
+      const p = check.posts;
+      if (!p || typeof p.count !== 'number') return null;
+      return p.count === 0 || typeof p.lastDays !== 'number' ? 'None found' : ago(p.lastDays) + ' ago';
+    }
+    case 'photos': return vs(self.photos, middle(rivals.map((r) => r.photos)));
+    case 'no_website': return 'None found';
+    default: return null;
+  }
+}
+
+// One problem as a card: its name and number, what we found, and what we do about it.
+function card(f, check) {
+  const title = TITLES[f.key] || 'To fix';
+  const stat = statFor(f, check);
+  const service = f.service && typeof f.service.path === 'string' && SERVICE_PATHS.includes(f.service.path) && typeof f.service.title === 'string' ? f.service : null;
+  const guide = !f.does && f.guide && typeof f.guide.path === 'string' && GUIDE_PATH.test(f.guide.path) && typeof f.guide.title === 'string' ? f.guide : null;
+  return '<li class="cr-card"><div class="cr-card-top"><h3>' + esc(title) + '</h3>' + (stat ? '<span class="cr-stat">' + esc(stat) + '</span>' : '') + '</div>'
+    + '<p class="cr-found">' + esc(f.line) + '</p>'
+    + (typeof f.does === 'string' && f.does
+      ? '<p class="cr-do"><b>What we do:</b> ' + esc(f.does) + (service ? ' <a href="' + esc(service.path) + '">' + esc(service.title) + '</a>' : '') + '</p>'
+      : guide ? '<p class="cr-do"><a href="' + esc(guide.path) + '">How to fix it: ' + esc(guide.title) + '</a></p>' : '')
+    + '</li>';
+}
+
+// The numbers at the top: where they rank, how many search, new reviews, AI answers. Each colored by its finding.
+function tiles(check, findings) {
+  const stateOf = (key) => {
+    const f = findings.find((x) => x.key === key);
+    return f ? (f.state === 'fix' ? ' is-bad' : f.state === 'good' ? ' is-good' : '') : '';
+  };
+  const out = [];
+  const tile = (num, label, cls) => '<li class="cr-tile' + cls + '"><span class="cr-num">' + esc(num) + '</span><span class="cr-label">' + label + '</span></li>';
+  if (check.maps && typeof check.maps.term === 'string') out.push(tile(rankWords(check.maps.rank), 'on Google Maps for &ldquo;' + esc(check.maps.term) + '&rdquo;', stateOf('maps_rank')));
+  const s = check.search;
+  if (s && typeof s.monthly === 'number' && s.monthly > 0) out.push(tile(count(s.monthly), 'searches a month in ' + esc(s.where || ''), ''));
+  const own = paceCount(check.pace);
+  if (own !== null) {
+    const lead = leaderOf(check);
+    out.push(tile(own, 'new reviews in 90 days' + (lead ? ' (' + esc(lead.name) + ': ' + esc(paceCount(lead.pace)) + ')' : ''), stateOf('review_pace')));
+  }
+  const ai = Array.isArray(check.ai) ? check.ai : [];
+  if (ai.length) out.push(tile(ai.filter((a) => a && a.named).length + ' of ' + ai.length, 'AI answers name you', stateOf('ai')));
+  return out.length ? '<ul class="cr-tiles">' + out.join('') + '</ul>' : '';
+}
+
 export function resultPage(data, answer) {
   const check = answer && answer.check;
   if (!check || !Array.isArray(check.findings)) {
@@ -167,15 +242,14 @@ export function resultPage(data, answer) {
   const fix = findings.filter((f) => f.state === 'fix');
   const notes = findings.filter((f) => f.state === 'not_checked');
   const headline = typeof check.headline === 'string' && check.headline ? check.headline : 'Your free online check';
-  const search = check.search;
-  const stat = search && typeof search.monthly === 'number' && search.monthly > 0 && typeof search.term === 'string'
-    ? '<p class="check-stat"><b>' + esc(count(search.monthly)) + '</b> searches a month in ' + esc(search.where || data.town) + ' for &ldquo;' + esc(search.term) + '&rdquo; and &ldquo;' + esc(search.term) + ' near me&rdquo;.</p>'
-    : '';
   const sub = typeof check.sub === 'string' && check.sub ? '<p class="lede">' + esc(check.sub) + '</p>' : '';
   const read = '<p class="compare-note">What we found for ' + esc(data.business) + ' in ' + esc(data.town) + ', from ' + esc(sources(check)) + '.</p>';
-  const inner = '<div class="start-intro"><h1>' + esc(headline) + '</h1>' + sub + stat + read + '</div>'
-    + '<div class="guide-body check-result">'
-    + (fix.length ? '<h2>What to fix, and what we do about it</h2><ul class="check-list">' + fix.map(item).join('') + '</ul>' : '<p>Nothing big. You show up well where customers look.</p>')
+  const inner = '<div class="start-intro cr-head"><h1>' + esc(headline) + '</h1>' + sub + tiles(check, findings) + read
+    + '<p><a class="btn" href="/start/">Book a setup call</a></p></div>'
+    + '<div class="cr-fix">'
+    + (fix.length
+      ? '<h2>' + (fix.length === 1 ? '1 thing to fix' : fix.length + ' things to fix') + ', and what we do about each</h2><ul class="cr-cards">' + fix.map((f) => card(f, check)).join('') + '</ul>'
+      : '<p>Nothing big. You show up well where customers look.</p>')
     + (notes.length ? '<p class="compare-note">' + notes.map((f) => esc(f.line)).join(' ') + '</p>' : '')
     + '</div>'
     + compareTable(check, data)
