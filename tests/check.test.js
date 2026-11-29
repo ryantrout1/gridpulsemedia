@@ -411,3 +411,13 @@ test('what each AI said is one row per AI: named them, or who it named instead',
   assert.match(block, /<li class="is-bad"><b>Perplexity<\/b><span>Did not name you<\/span><\/li>/);
   assert.match(body, /<span class="cr-num">1 of 3<\/span><span class="cr-label">AI answers name you<\/span>/);
 });
+
+test('what reviews say counts praise and complaints by theme, with a card', async () => {
+  const themes = { own: { read: 20, themes: [{ theme: 'the staff', praise: 12, complaint: 0 }, { theme: 'waiting or speed', praise: 1, complaint: 4 }] }, leader: null };
+  const findings = [...CHECK.findings, { key: 'review_themes', area: 'google', state: 'fix', line: 'In your last 20 Google reviews, people praise the staff (12). 4 complain about waiting or speed.', guide: null, does: 'We answer every review.', service: { title: 'Review response', path: '/review-response-service/' } }];
+  installFetch({ answer: { ...ANSWER, check: { ...CHECK, themes, findings } } });
+  const { body } = await post(GOOD);
+  assert.match(body, /<h2>What your reviews say<\/h2><p class="compare-note">From your newest 20 Google reviews/);
+  assert.match(body, /<li><b>the staff<\/b><span>12 praise<\/span><\/li><li><b>waiting or speed<\/b><span>1 praise, 4 complaints<\/span><\/li>/);
+  assert.match(body, /<h3>What reviews say<\/h3><span class="cr-stat">4 complaints<\/span>/);
+});

@@ -147,7 +147,7 @@ function sources(check) {
 const TITLES = {
   listing_missing: 'Google listing', maps_rank: 'Google Maps rank', ai: 'AI answers', review_pace: 'New reviews', reviews: 'Total reviews',
   review_replies: 'Answering reviews', google_posts: 'Posts on Google', photos: 'Photos', no_website: 'Website', listing_website: 'Website on your listing',
-  map_reach: 'Across town', organic: 'Regular Google results', hours: 'Hours', listing_phone: 'Phone on your listing', https: 'Secure website', phone_ready: 'Website on a phone', site_phone: 'Phone number match', social: 'Instagram and Facebook',
+  review_themes: 'What reviews say', map_reach: 'Across town', organic: 'Regular Google results', hours: 'Hours', listing_phone: 'Phone on your listing', https: 'Secure website', phone_ready: 'Website on a phone', site_phone: 'Phone number match', social: 'Instagram and Facebook',
 };
 
 function middle(values) {
@@ -193,6 +193,11 @@ function statFor(f, check) {
     }
     case 'photos': return vs(self.photos, middle(rivals.map((r) => r.photos)));
     case 'no_website': return 'None found';
+    case 'review_themes': {
+      const t = check.themes && check.themes.own;
+      const worst = t && Array.isArray(t.themes) ? t.themes.reduce((m, x) => Math.max(m, x.complaint || 0), 0) : 0;
+      return worst ? worst + ' complaints' : null;
+    }
     case 'map_reach': return check.grid && typeof check.grid.top3 === 'number' ? check.grid.top3 + ' of ' + check.grid.answered + ' spots' : null;
     case 'organic': return check.organic ? (typeof check.organic.rank === 'number' ? '#' + check.organic.rank : 'Not in top 20') : null;
     default: return null;
@@ -247,6 +252,15 @@ function aiBlock(check) {
   const row = (a) => '<li class="' + (a.named ? 'is-good' : 'is-bad') + '"><b>' + esc(AI_LABELS[a.engine]) + '</b><span>'
     + (a.named ? 'Named you' : 'Did not name you' + (Array.isArray(a.others) && a.others.length ? '. Named ' + esc(a.others.slice(0, 3).join(', ')) : '')) + '</span></li>';
   return '<div class="cr-ai"><h2>What AI answers say</h2><p class="compare-note">We asked each one for the best ' + esc(check.search.term) + ' in ' + esc(check.search.where || '') + ', the way a stranger would.</p><ul>' + ai.map(row).join('') + '</ul></div>';
+}
+
+// What their newest reviews praise and complain about, counted by theme (v4); no reviewer is named or quoted.
+function themesBlock(check) {
+  const t = check.themes && check.themes.own;
+  const rows = t && Array.isArray(t.themes) ? t.themes.filter((x) => x && typeof x.theme === 'string') : [];
+  if (!rows.length) return '';
+  const row = (x) => '<li><b>' + esc(x.theme) + '</b><span>' + esc(count(x.praise)) + ' praise' + (x.complaint ? ', ' + esc(count(x.complaint)) + (x.complaint === 1 ? ' complaint' : ' complaints') : '') + '</span></li>';
+  return '<div class="cr-ai cr-themes"><h2>What your reviews say</h2><p class="compare-note">From your newest ' + esc(count(t.read)) + ' Google reviews, sorted by what each one is about.</p><ul>' + rows.map(row).join('') + '</ul></div>';
 }
 
 // The numbers at the top: where they rank, how many search, new reviews, AI answers. Each colored by its finding.
@@ -310,6 +324,7 @@ export function resultPage(data, answer) {
     + '</div>'
     + mapBlock(check)
     + aiBlock(check)
+    + themesBlock(check)
     + wordsBlock(check)
     + compareTable(check, data)
     + planBlock(check)
