@@ -318,7 +318,8 @@ test('the check page posts to /api/check with the 6 fields, the trap, the timing
 test('while the check runs, the page lights its steps one at a time and shows a fact from a guide that opens in a new tab', () => {
   const page = readFileSync('check/index.html', 'utf8');
   const steps = [.../<ol class="wait-steps" id="wait-steps">([\s\S]*?)<\/ol>/.exec(page)[1].matchAll(/<li>([^<]+)<\/li>/g)].map((m) => m[1]);
-  assert.equal(steps.length, 12);
+  assert.equal(steps.length, 16);
+  assert.match(page, /var STEP_MS = 8000;/);
   assert.equal(steps[steps.length - 1], 'Putting your results together');
   assert.match(page, /<div class="check-wait" id="check-wait" hidden>/);
   assert.match(page, /<a id="wait-tip-link" href="\/guides\/" target="_blank" rel="noopener">Read the guide<\/a>/);
@@ -438,4 +439,13 @@ test('directory listings show how many differ from the Google listing', async ()
   const { body } = await post(GOOD);
   assert.match(body, /<h3>Directory listings<\/h3><span class="cr-stat">1 of 2 differ<\/span>/);
   assert.match(body, /href="\/guides\/make-your-name-address-and-phone-match\/"/);
+});
+
+test('speed and directory sections list each site and listing', async () => {
+  const speed = { own: { score: 42, lcpMs: 5200 }, rivals: [{ name: 'A <b>', score: 91, lcpMs: 1800 }] };
+  const directories = { listings: [{ directory: 'Yelp', url: 'https://www.yelp.com/biz/x', state: 'conflict', differs: ['phone number'] }, { directory: 'BBB', url: 'https://www.bbb.org/x', state: 'unconfirmed', differs: [] }] };
+  installFetch({ answer: { ...ANSWER, check: { ...CHECK, speed, directories } } });
+  const { body } = await post(GOOD);
+  assert.match(body, /<h2>Speed on a phone<\/h2>.*<li class="is-bad"><b>Your website<\/b><span>42 of 100, 5.2 seconds to show<\/span><\/li><li class=""><b>A &lt;b&gt;<\/b><span>91 of 100, 1.8 seconds to show<\/span><\/li>/s);
+  assert.match(body, /<h2>Your directory listings<\/h2>.*<li class="is-bad"><b>Yelp<\/b><span>Different phone number<\/span><\/li><li class=""><b>BBB<\/b><span>Shows no phone or street to compare<\/span><\/li>/s);
 });

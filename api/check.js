@@ -272,6 +272,26 @@ function themesBlock(check) {
   return '<div class="cr-ai cr-themes"><h2>What your reviews say</h2><p class="compare-note">From your newest ' + esc(count(t.read)) + ' Google reviews, sorted by what each one is about.</p><ul>' + rows.map(row).join('') + '</ul></div>';
 }
 
+// Speed on a phone, theirs first, then the nearby businesses tested (v4); scores and seconds only.
+function speedBlock(check) {
+  const sp = check.speed;
+  if (!sp || !sp.own || typeof sp.own.score !== 'number') return '';
+  const secs = (ms) => (typeof ms === 'number' ? ', ' + (ms / 1000).toFixed(1) + ' seconds to show' : '');
+  const best = Math.max(0, ...(Array.isArray(sp.rivals) ? sp.rivals : []).map((r) => r.score || 0));
+  const row = (name, x, mine) => '<li class="' + (mine ? (x.score >= 50 && best - x.score < 20 ? 'is-good' : 'is-bad') : '') + '"><b>' + esc(name) + '</b><span>' + esc(String(x.score)) + ' of 100' + secs(x.lcpMs) + '</span></li>';
+  const rows = [row('Your website', sp.own, true), ...(Array.isArray(sp.rivals) ? sp.rivals.filter((r) => r && typeof r.score === 'number').map((r) => row(r.name, r, false)) : [])];
+  return '<div class="cr-ai cr-speed"><h2>Speed on a phone</h2><p class="compare-note">Google\'s speed test on each home page, the way a phone loads it.</p><ul>' + rows.join('') + '</ul></div>';
+}
+
+// Each directory listing found and whether it matches the Google listing (v4).
+function directoriesBlock(check) {
+  const rows = check.directories && Array.isArray(check.directories.listings) ? check.directories.listings.filter((l) => l && typeof l.directory === 'string') : [];
+  if (!rows.length) return '';
+  const words = (l) => (l.state === 'conflict' && Array.isArray(l.differs) && l.differs.length ? 'Different ' + l.differs.map(String).join(', ') : l.state === 'matches' ? 'Matches your Google listing' : 'Shows no phone or street to compare');
+  const row = (l) => '<li class="' + (l.state === 'conflict' ? 'is-bad' : l.state === 'matches' ? 'is-good' : '') + '"><b>' + esc(l.directory) + '</b><span>' + esc(words(l)) + '</span></li>';
+  return '<div class="cr-ai cr-dirs"><h2>Your directory listings</h2><p class="compare-note">The listings a web search found for you, next to your Google listing.</p><ul>' + rows.map(row).join('') + '</ul></div>';
+}
+
 // The numbers at the top: where they rank, how many search, new reviews, AI answers. Each colored by its finding.
 function tiles(check, findings) {
   const stateOf = (key) => {
@@ -334,6 +354,8 @@ export function resultPage(data, answer) {
     + mapBlock(check)
     + aiBlock(check)
     + themesBlock(check)
+    + speedBlock(check)
+    + directoriesBlock(check)
     + wordsBlock(check)
     + compareTable(check, data)
     + planBlock(check)
