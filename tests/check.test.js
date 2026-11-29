@@ -385,3 +385,18 @@ test('the form asks, optionally, what a customer would search, and a link or ano
   await post({ ...GOOD, words: 'UTV accessories' });
   assert.equal(JSON.parse(toEngine(calls)[0].init.body).words, 'UTV accessories');
 });
+
+test('the heat map shows their rank from 25 spots, green in the top 3, with a tile and a card', async () => {
+  const spots = Array.from({ length: 25 }, (_, i) => ({ row: Math.floor(i / 5), col: i % 5, rank: i < 9 ? 2 : i < 20 ? 7 : null }));
+  const findings = [...CHECK.findings, { key: 'map_reach', area: 'maps', state: 'fix', line: 'You show up in the top 3 in 9 of 25 spots around town when people search "hair salon".', guide: null, does: 'We keep your listing active.', service: { title: 'Local SEO', path: '/local-seo-for-small-business/' } }];
+  installFetch({ answer: { ...ANSWER, check: { ...CHECK, findings, grid: { size: 5, radiusKm: 6, spots, answered: 25, top3: 9 } } } });
+  const { body } = await post(GOOD);
+  const grid = /<div class="cr-grid"[^>]*>([\s\S]*?)<\/div>/.exec(body)[1];
+  assert.equal((grid.match(/class="cr-cell is-top">#2</g) || []).length, 9);
+  assert.equal((grid.match(/class="cr-cell is-mid">#7</g) || []).length, 11);
+  assert.equal((grid.match(/class="cr-cell is-none">None</g) || []).length, 5);
+  assert.match(body, /<h2>Where you show up across town<\/h2>/);
+  assert.match(body, /out to about 4 miles from the middle/);
+  assert.match(body, /<span class="cr-num">9 of 25<\/span><span class="cr-label">spots around town where you are top 3<\/span>/);
+  assert.match(body, /<h3>Across town<\/h3><span class="cr-stat">9 of 25 spots<\/span>/);
+});

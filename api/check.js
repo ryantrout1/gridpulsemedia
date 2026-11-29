@@ -147,7 +147,7 @@ function sources(check) {
 const TITLES = {
   listing_missing: 'Google listing', maps_rank: 'Google Maps rank', ai: 'AI answers', review_pace: 'New reviews', reviews: 'Total reviews',
   review_replies: 'Answering reviews', google_posts: 'Posts on Google', photos: 'Photos', no_website: 'Website', listing_website: 'Website on your listing',
-  hours: 'Hours', listing_phone: 'Phone on your listing', https: 'Secure website', phone_ready: 'Website on a phone', site_phone: 'Phone number match', social: 'Instagram and Facebook',
+  map_reach: 'Across town', organic: 'Regular Google results', hours: 'Hours', listing_phone: 'Phone on your listing', https: 'Secure website', phone_ready: 'Website on a phone', site_phone: 'Phone number match', social: 'Instagram and Facebook',
 };
 
 function middle(values) {
@@ -193,6 +193,8 @@ function statFor(f, check) {
     }
     case 'photos': return vs(self.photos, middle(rivals.map((r) => r.photos)));
     case 'no_website': return 'None found';
+    case 'map_reach': return check.grid && typeof check.grid.top3 === 'number' ? check.grid.top3 + ' of ' + check.grid.answered + ' spots' : null;
+    case 'organic': return check.organic ? (typeof check.organic.rank === 'number' ? '#' + check.organic.rank : 'Not in top 20') : null;
     default: return null;
   }
 }
@@ -224,6 +226,19 @@ function wordsBlock(check) {
     + related.map((r) => row(r.term, r.monthly)).join('') + '</ul></div>';
 }
 
+// The heat map: their rank from each of 25 spots around town, green in the top 3 (v4).
+function mapBlock(check) {
+  const g = check.grid;
+  if (!g || !Array.isArray(g.spots) || g.size !== 5 || g.spots.length !== 25 || !check.maps) return '';
+  const cls = (r) => (typeof r !== 'number' ? 'is-none' : r <= 3 ? 'is-top' : r <= 10 ? 'is-mid' : 'is-low');
+  const cells = g.spots.slice().sort((a, b) => a.row - b.row || a.col - b.col)
+    .map((s) => '<span class="cr-cell ' + cls(s.rank) + '">' + esc(typeof s.rank === 'number' ? '#' + s.rank : 'None') + '</span>').join('');
+  const miles = Math.round((g.radiusKm || 6) * 0.621);
+  return '<div class="cr-map"><h2>Where you show up across town</h2>'
+    + '<p class="compare-note">Your Google Maps rank for &ldquo;' + esc(check.maps.term) + '&rdquo; from 25 spots, out to about ' + esc(miles) + ' miles from the middle. Green is the top 3.</p>'
+    + '<div class="cr-grid" role="img" aria-label="' + esc('Top 3 in ' + g.top3 + ' of ' + g.answered + ' spots') + '">' + cells + '</div></div>';
+}
+
 // The numbers at the top: where they rank, how many search, new reviews, AI answers. Each colored by its finding.
 function tiles(check, findings) {
   const stateOf = (key) => {
@@ -240,6 +255,8 @@ function tiles(check, findings) {
     const lead = leaderOf(check);
     out.push(tile(own, 'new reviews in 90 days' + (lead ? ' (' + esc(lead.name) + ': ' + esc(paceCount(lead.pace)) + ')' : ''), stateOf('review_pace')));
   }
+  const g = check.grid;
+  if (g && typeof g.top3 === 'number' && typeof g.answered === 'number' && g.answered > 0) out.push(tile(g.top3 + ' of ' + g.answered, 'spots around town where you are top 3', stateOf('map_reach')));
   const ai = Array.isArray(check.ai) ? check.ai : [];
   if (ai.length) out.push(tile(ai.filter((a) => a && a.named).length + ' of ' + ai.length, 'AI answers name you', stateOf('ai')));
   return out.length ? '<ul class="cr-tiles">' + out.join('') + '</ul>' : '';
@@ -281,6 +298,7 @@ export function resultPage(data, answer) {
       : '<p>Nothing big. You show up well where customers look.</p>')
     + (notes.length ? '<p class="compare-note">' + notes.map((f) => esc(f.line)).join(' ') + '</p>' : '')
     + '</div>'
+    + mapBlock(check)
     + wordsBlock(check)
     + compareTable(check, data)
     + planBlock(check)
