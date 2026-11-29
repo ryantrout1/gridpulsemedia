@@ -102,7 +102,7 @@ test('a good check goes to the engine once, signed the way the engine checks it,
   assert.equal(res.statusCode, 200);
   assert.equal(toEngine(calls).length, 1);
   const { init } = toEngine(calls)[0];
-  assert.deepEqual(Object.keys(JSON.parse(init.body)), ['business', 'town', 'type', 'name', 'email', 'website']);
+  assert.deepEqual(Object.keys(JSON.parse(init.body)), ['business', 'town', 'type', 'name', 'email', 'website', 'words']);
   const ts = init.headers['X-Intake-Timestamp'];
   assert.equal(init.headers['X-Intake-Signature'], crypto.createHmac('sha256', SECRET).update(ts + '.' + init.body).digest('hex'));
 });
@@ -142,7 +142,7 @@ test('the result page leads with the race, then the numbers as tiles, then each 
   assert.match(tiles, /<span class="cr-num">0 of 1<\/span><span class="cr-label">AI answers name you<\/span>/);
   assert.match(body, /What we found for Glow Studio in Buckeye, AZ, from Google Maps, AI answers, your Google listing and your website\./);
   assert.match(body, /<h2>2 things to fix, and what we do about each<\/h2>/);
-  assert.match(body, /<li class="cr-card"><div class="cr-card-top"><h3>Total reviews<\/h3><span class="cr-stat">4 vs 75<\/span><\/div><p class="cr-found">You have 4 Google reviews, rated 4\.8\. The nearby businesses below have about 30\.<\/p><p class="cr-do"><b>What we do:<\/b> We answer every review in your voice\. <a href="\/review-response-service\/">Review response<\/a><\/p><\/li>/);
+  assert.match(body, /<li class="cr-card"><div class="cr-card-top"><h3>Total reviews<\/h3><span class="cr-stat">4 vs 75<\/span><\/div><p class="cr-found">You have 4 Google reviews, rated 4\.8\. The nearby businesses below have about 30\.<\/p><p class="cr-do"><b>What we do:<\/b> We answer every review in your voice\. <a href="\/review-response-service\/">Review response<\/a><\/p><p class="cr-diy">Fix it yourself: <a href="\/guides\/get-more-google-reviews\/">Get more Google reviews<\/a><\/p><\/li>/);
   assert.match(body, /<h3>Google Maps rank<\/h3><span class="cr-stat">#9<\/span>/);
   // A problem says what we do; the do-it-yourself guide is not offered beside it.
   assert.doesNotMatch(body, /How to fix it/);
@@ -357,4 +357,31 @@ test('the setup form keeps every question and fills only empty fields from the c
 test('no page text or server message on the check uses an em dash or an en dash', () => {
   const server = readFileSync(new URL('../api/check.js', import.meta.url), 'utf8');
   for (const text of [page, server, start, home]) assert.doesNotMatch(text, /[–—]/);
+});
+
+test('what people near them search shows their own search and the related ones by how many a month, and a wider-area rank says so', async () => {
+  const search = { ...CHECK.search, related: [{ term: 'barber shop', monthly: 720 }, { term: 'hair salon <b>', monthly: 90 }] };
+  const rivals = CHECK.rivals.map((r, i) => (i === 2 ? { ...r, wider: true } : r));
+  installFetch({ answer: { ...ANSWER, check: { ...CHECK, search, rivals } } });
+  const { body } = await post(GOOD);
+  const block = /<div class="cr-words">([\s\S]*?)<\/div>/.exec(body)[1];
+  assert.match(block, /<h2>What people near you search<\/h2>/);
+  assert.match(block, /<li><span class="cr-wnum">880<\/span><span>hair salon \(and near me\)<\/span><\/li><li><span class="cr-wnum">720<\/span><span>barber shop<\/span><\/li><li><span class="cr-wnum">90<\/span><span>hair salon &lt;b&gt;<\/span><\/li>/);
+  assert.match(body, /<td data-label="Maps rank">#11 \(wider area\)<\/td>/);
+  installFetch();
+  assert.doesNotMatch((await post(GOOD)).body, /cr-words/);
+});
+
+test('the form asks, optionally, what a customer would search, and a link or another script there is turned away', async () => {
+  const page = readFileSync('check/index.html', 'utf8');
+  assert.match(page, /<label for="words">What would a customer search to find you\? <span class="req">Optional<\/span><\/label>/);
+  assert.match(page, /<input id="words" name="words" type="text" maxlength="60"/);
+  for (const words of ['https://spam.example/x', 'Пат']) {
+    const calls = installFetch();
+    await post({ ...GOOD, words });
+    assert.equal(toEngine(calls).length, 0, words);
+  }
+  const calls = installFetch();
+  await post({ ...GOOD, words: 'UTV accessories' });
+  assert.equal(JSON.parse(toEngine(calls)[0].init.body).words, 'UTV accessories');
 });

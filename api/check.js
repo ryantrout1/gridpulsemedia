@@ -15,6 +15,7 @@ const FIELDS = [
   ['name', 'Name', 200],
   ['email', 'Email', 254],
   ['website', 'Website', 500],
+  ['words', 'What customers search', 60],
 ];
 
 // The same types as /start (start/index.html and api/start.js). The engine maps each to an industry.
@@ -89,7 +90,7 @@ function compareTable(check, data) {
     : { name: 'You', rank: check.maps ? check.maps.rank : null, rating: listing.rating, reviews: listing.reviews, pace, photos: null, website: listing.website ? true : (check.site ? true : false), booking: null };
   const paced = [check.pace].concat(rivals.map((r) => r.pace)).some(isPace);
   const row = (r, mine) => '<tr' + (mine ? ' class="total"' : '') + '><th scope="row">' + esc(r.name) + '</th>'
-    + '<td data-label="Maps rank">' + esc(rankWords(r.rank)) + '</td>'
+    + '<td data-label="Maps rank">' + esc(rankWords(r.rank) + (r.wider === true ? ' (wider area)' : '')) + '</td>'
     + '<td data-label="Rating">' + esc(rating(r.rating)) + '</td>'
     + '<td data-label="Reviews">' + esc(count(r.reviews)) + '</td>'
     // Seven columns fit the page: with reviews read from Google's queue, its two columns take photos' and booking's place.
@@ -201,13 +202,26 @@ function card(f, check) {
   const title = TITLES[f.key] || 'To fix';
   const stat = statFor(f, check);
   const service = f.service && typeof f.service.path === 'string' && SERVICE_PATHS.includes(f.service.path) && typeof f.service.title === 'string' ? f.service : null;
-  const guide = !f.does && f.guide && typeof f.guide.path === 'string' && GUIDE_PATH.test(f.guide.path) && typeof f.guide.title === 'string' ? f.guide : null;
+  const guide = f.guide && typeof f.guide.path === 'string' && GUIDE_PATH.test(f.guide.path) && typeof f.guide.title === 'string' ? f.guide : null;
   return '<li class="cr-card"><div class="cr-card-top"><h3>' + esc(title) + '</h3>' + (stat ? '<span class="cr-stat">' + esc(stat) + '</span>' : '') + '</div>'
     + '<p class="cr-found">' + esc(f.line) + '</p>'
     + (typeof f.does === 'string' && f.does
       ? '<p class="cr-do"><b>What we do:</b> ' + esc(f.does) + (service ? ' <a href="' + esc(service.path) + '">' + esc(service.title) + '</a>' : '') + '</p>'
+        + (guide ? '<p class="cr-diy">Fix it yourself: <a href="' + esc(guide.path) + '">' + esc(guide.title) + '</a></p>' : '')
       : guide ? '<p class="cr-do"><a href="' + esc(guide.path) + '">How to fix it: ' + esc(guide.title) + '</a></p>' : '')
     + '</li>';
+}
+
+// What people near them search, by how many a month (v4): their own search first, then the related ones.
+function wordsBlock(check) {
+  const s = check.search;
+  if (!s || typeof s.term !== 'string') return '';
+  const related = Array.isArray(s.related) ? s.related.filter((r) => r && typeof r.term === 'string' && typeof r.monthly === 'number').slice(0, 5) : [];
+  if (!related.length) return '';
+  const row = (term, n) => '<li><span class="cr-wnum">' + esc(count(n)) + '</span><span>' + esc(term) + '</span></li>';
+  return '<div class="cr-words"><h2>What people near you search</h2><p class="compare-note">Searches a month in ' + esc(s.where || '') + ', from Google.</p><ul>'
+    + (typeof s.monthly === 'number' && s.monthly > 0 ? row(s.term + ' (and near me)', s.monthly) : '')
+    + related.map((r) => row(r.term, r.monthly)).join('') + '</ul></div>';
 }
 
 // The numbers at the top: where they rank, how many search, new reviews, AI answers. Each colored by its finding.
@@ -267,6 +281,7 @@ export function resultPage(data, answer) {
       : '<p>Nothing big. You show up well where customers look.</p>')
     + (notes.length ? '<p class="compare-note">' + notes.map((f) => esc(f.line)).join(' ') + '</p>' : '')
     + '</div>'
+    + wordsBlock(check)
     + compareTable(check, data)
     + planBlock(check)
     + BOOK;
@@ -293,8 +308,8 @@ export default async function handler(req, res) {
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email);
   if (!data.business || !data.town || !data.name || !emailOk) return send(res, problem(400, 'Please add your business name, your town, your name and a valid email.', true));
   if (!TYPES.includes(data.type)) return send(res, problem(400, 'Please choose your type of business.', true));
-  const junk = [data.business, data.name, data.town].some((v) => LINK.test(v))
-    || ['business', 'name', 'town'].some((key) => FOREIGN_SCRIPT.test(data[key]));
+  const junk = [data.business, data.name, data.town, data.words].some((v) => LINK.test(v))
+    || ['business', 'name', 'town', 'words'].some((key) => FOREIGN_SCRIPT.test(data[key]));
   if (junk) return send(res, problem(400, 'Please use English letters and numbers, and no web links in your business, name or town.', true));
 
   const secret = process.env.TURNSTILE_SECRET;
