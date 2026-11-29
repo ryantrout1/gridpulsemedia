@@ -231,7 +231,22 @@ function tiles(check, findings) {
   return out.length ? '<ul class="cr-tiles">' + out.join('') + '</ul>' : '';
 }
 
+// Past a visitor's or an email's free checks (engine limits: 2 a day and 5 a month per visitor, 3 a month per email).
+const LIMITED = '<div class="start-intro"><h1>You have used your free checks for now</h1>'
+  + '<p class="lede">The free check runs a couple of times a day and a few times a month for each person. Want us to go through it with you? Book a setup call and we will start from what the check found.</p></div>' + BOOK;
+
+// The visitor, as a hash of their internet address with the intake secret, so the engine can count checks per
+// visitor without ever seeing or storing the address. Vercel sets x-real-ip and x-forwarded-for.
+export function visitorOf(headers, secret) {
+  const h = headers || {};
+  const forwarded = clean(h['x-forwarded-for'], 200).split(',')[0];
+  const ip = clean(h['x-real-ip'], 100) || clean(forwarded, 100);
+  if (!ip || !secret) return '';
+  return crypto.createHmac('sha256', secret).update('visitor:' + ip).digest('hex');
+}
+
 export function resultPage(data, answer) {
+  if (answer && answer.limited === true) return { status: 200, html: shell('Free online check', LIMITED, prefill(data)) };
   const check = answer && answer.check;
   if (!check || !Array.isArray(check.findings)) {
     const inner = '<div class="start-intro"><h1>The check is busy right now</h1>'
@@ -307,7 +322,8 @@ export default async function handler(req, res) {
   const engineSecret = process.env.LEADS_INTAKE_SECRET;
   if (engineSecret) {
     try {
-      const payload = JSON.stringify(data);
+      const visitor = visitorOf(req.headers, engineSecret);
+      const payload = JSON.stringify(visitor ? { ...data, visitor } : data);
       const ts = String(Date.now());
       const sig = crypto.createHmac('sha256', engineSecret).update(ts + '.' + payload).digest('hex');
       const r = await fetch(engineUrl, {

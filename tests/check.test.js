@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
-import handler, { SERVICE_PATHS } from '../api/check.js';
+import handler, { SERVICE_PATHS, visitorOf } from '../api/check.js';
 
 const TYPES = ['Esthetician or spa', 'Hair salon or barber', 'Plumber', 'Electrician', 'HVAC', 'Restaurant or food', 'Retail', 'Professional services', 'Something else'];
 const SECRET = 'k'.repeat(40);
@@ -88,9 +88,9 @@ function fakeRes() {
   return r;
 }
 
-async function post(body) {
+async function post(body, headers = {}) {
   const res = fakeRes();
-  await handler({ method: 'POST', body }, res);
+  await handler({ method: 'POST', body, headers }, res);
   return res;
 }
 
@@ -105,6 +105,29 @@ test('a good check goes to the engine once, signed the way the engine checks it,
   assert.deepEqual(Object.keys(JSON.parse(init.body)), ['business', 'town', 'type', 'name', 'email', 'website']);
   const ts = init.headers['X-Intake-Timestamp'];
   assert.equal(init.headers['X-Intake-Signature'], crypto.createHmac('sha256', SECRET).update(ts + '.' + init.body).digest('hex'));
+});
+
+test('the visitor goes to the engine as a hash of their internet address, never the address itself', async () => {
+  const calls = installFetch();
+  await post(GOOD, { 'x-real-ip': '203.0.113.7', 'x-forwarded-for': '203.0.113.7, 10.0.0.1' });
+  const sent = toEngine(calls)[0].init.body;
+  const { visitor } = JSON.parse(sent);
+  assert.match(visitor, /^[a-f0-9]{64}$/);
+  assert.equal(visitor, crypto.createHmac('sha256', SECRET).update('visitor:203.0.113.7').digest('hex'));
+  assert.doesNotMatch(sent, /203\.0\.113\.7/);
+  // Same address, same hash; no x-real-ip falls back to the first forwarded address; nothing, nothing sent.
+  assert.equal(visitorOf({ 'x-forwarded-for': '203.0.113.7, 10.0.0.1' }, SECRET), visitor);
+  assert.equal(visitorOf({}, SECRET), '');
+});
+
+test('past the free check limits, the page says so and offers the setup call, with their answers kept for the form', async () => {
+  installFetch({ answer: { id: 'lead-1', check: null, reused: false, busy: false, limited: true } });
+  const { body, statusCode } = await post(GOOD);
+  assert.equal(statusCode, 200);
+  assert.match(body, /<h1>You have used your free checks for now<\/h1>/);
+  assert.match(body, /<a class="btn" href="\/start\/">Book a setup call<\/a>/);
+  assert.match(body, /sessionStorage\.setItem\("gpm-check"/);
+  assert.doesNotMatch(body, /cr-tiles|check-busy|busy right now/);
 });
 
 test('the result page leads with the race, then the numbers as tiles, then each problem as a card with what we do about it', async () => {
