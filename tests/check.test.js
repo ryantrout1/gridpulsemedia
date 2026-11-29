@@ -421,3 +421,12 @@ test('what reviews say counts praise and complaints by theme, with a card', asyn
   assert.match(body, /<li><b>the staff<\/b><span>12 praise<\/span><\/li><li><b>waiting or speed<\/b><span>1 praise, 4 complaints<\/span><\/li>/);
   assert.match(body, /<h3>What reviews say<\/h3><span class="cr-stat">4 complaints<\/span>/);
 });
+
+test('speed on a phone shows its score on the card', async () => {
+  const speed = { own: { score: 42, lcpMs: 5200 }, rivals: [{ name: 'A', score: 91, lcpMs: 1800 }] };
+  const findings = [...CHECK.findings, { key: 'site_speed', area: 'website', state: 'fix', line: "On a phone, your website scores 42 out of 100 on Google's speed test and takes 5.2 seconds to show its main content. A scores 91.", guide: null, does: 'We build your website as part of setup, matching your Google listing.', service: { title: 'Local business website design', path: '/local-business-website-design/' } }];
+  installFetch({ answer: { ...ANSWER, check: { ...CHECK, speed, findings } } });
+  const { body } = await post(GOOD);
+  assert.match(body, /<h3>Speed on a phone<\/h3><span class="cr-stat">42 of 100<\/span>/);
+  assert.match(body, /your website scores 42 out of 100 on Google&#39;s speed test/);
+});
