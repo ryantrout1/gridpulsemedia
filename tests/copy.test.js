@@ -82,15 +82,19 @@ test('the plan band says it is one plan across the website, Google profile and s
   assert.doesNotMatch(band[1] + text, /everywhere/i);
 });
 
-// The home page leads with the why as its headline. No dashes in it.
-test('home page headline is the why line and has no dashes', () => {
+// The home page leads with the outcome as its headline, and the why line opens the lede (Ryan, Nov 29 2026). No dashes in it.
+test('home page headline is the outcome, the why line follows, and neither has dashes', () => {
   const html = readFileSync('index.html', 'utf8');
   const m = /<h1>([^<]+)<\/h1>/.exec(html);
   assert.ok(m, 'h1 missing');
-  assert.match(m[1], /Good businesses shouldn't disappear because marketing is hard\./);
+  assert.equal(m[1], 'More calls, more bookings, fuller slow days.');
   assert.ok(!/[‒–—―]/.test(m[1]));
+  const lede = /<\/h1>\s*<p class="lede">([^<]+)<\/p>/.exec(html);
+  assert.ok(lede, 'the lede follows the headline');
+  assert.match(lede[1], /^Good businesses shouldn't disappear because marketing is hard\./);
+  assert.ok(!/[‒–—―]/.test(lede[1]));
   assert.ok(html.indexOf('<h1>') > html.indexOf('class="hero"'));
-  assert.ok(html.indexOf('<h1>') < html.indexOf('class="channels"'));
+  assert.ok(html.indexOf('<h1>') < html.indexOf('class="section familiar"'));
 });
 
 // "Check our numbers yourself": a prompt visitors copy into an AI tool to check the cost table.
