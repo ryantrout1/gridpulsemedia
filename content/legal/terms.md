@@ -5,7 +5,7 @@ description: "The plain-language terms for using the Grid Pulse Media site and f
 
 # Terms of Service
 
-Last updated October 11, 2026.
+Last updated November 29, 2026.
 
 These terms cover this website and the marketing service Grid Pulse Media provides. A client's written agreement, if there is one, controls where it differs from this page.
 
@@ -17,7 +17,7 @@ We use AI tools to help write and organize the work. Everything starts from fact
 
 ## Price and billing
 
-The price is $2,000 per month with no setup fee, unless we agree something different with you in writing. Your custom website and the setup call are included.
+The price is $999 per month plus a one-time $999 setup fee, unless we agree something different with you in writing. The setup fee covers your custom website and the setup call.
 
 ## Minimum term and canceling
 

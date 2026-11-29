@@ -6,7 +6,7 @@ Static site, no build step. Hosted on Vercel, deployed from this repo. `main` is
 
 None on the page right now. Terms in use: three-month minimum, then month to month; website is the client's to keep.
 
-Pricing on the page: $2,000 per month, no setup fee. Hosting only after the first three months: $99 a month (pricing FAQ and terms only, never the home page).
+Pricing on the page: $999 per month plus a one-time $999 setup fee (since Nov 29, 2026). Hosting only after the first three months: $99 a month (pricing FAQ and terms only, never the home page).
 
 ## Search engines
 

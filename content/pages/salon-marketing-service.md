@@ -3,7 +3,7 @@ title: "Hair Salon and Barber Marketing Service | Grid Pulse Media"
 description: "Ongoing marketing for hair salons and barbershops: website, Google profile, Instagram and Facebook posts, reviews answered in your voice, on a 90-day plan."
 kind: "service"
 h1: "Marketing for Hair Salons and Barbers"
-faqs: "[{\"answer\": \"Real photos of your work do best. Share them as you take them, and we post only the ones you have permission to use.\", \"question\": \"Do you need photos from us?\"}, {\"answer\": \"Yes. Your booking link goes on your website, Google profile and Instagram bio, and we keep it the same everywhere.\", \"question\": \"Can you send people to our booking system?\"}, {\"answer\": \"No. Start with whatever you have, even nothing. The Get started form asks for your website, Google profile and social accounts, and every one of them is optional. Anything missing gets set up once you start.\", \"question\": \"Do I need a website and social accounts already?\"}, {\"answer\": \"It is $2,000 a month with no setup fee. You commit to three months to start, then it runs month to month, and the website is yours to keep. The Get started form takes about five minutes.\", \"question\": \"How much does this cost?\"}]"
+faqs: "[{\"answer\": \"Real photos of your work do best. Share them as you take them, and we post only the ones you have permission to use.\", \"question\": \"Do you need photos from us?\"}, {\"answer\": \"Yes. Your booking link goes on your website, Google profile and Instagram bio, and we keep it the same everywhere.\", \"question\": \"Can you send people to our booking system?\"}, {\"answer\": \"No. Start with whatever you have, even nothing. The Get started form asks for your website, Google profile and social accounts, and every one of them is optional. Anything missing gets set up once you start.\", \"question\": \"Do I need a website and social accounts already?\"}, {\"answer\": \"It is $999 a month, plus a one-time $999 setup fee. You commit to three months to start, then it runs month to month, and the website is yours to keep. The Get started form takes about five minutes.\", \"question\": \"How much does this cost?\"}]"
 ---
 
 ## What this service is
@@ -44,4 +44,4 @@ No. Start with whatever you have, even nothing. The Get started form asks for yo
 
 ### How much does this cost?
 
-It is $2,000 a month with no setup fee. You commit to three months to start, then it runs month to month, and the website is yours to keep. The Get started form takes about five minutes.
+It is $999 a month, plus a one-time $999 setup fee. You commit to three months to start, then it runs month to month, and the website is yours to keep. The Get started form takes about five minutes.

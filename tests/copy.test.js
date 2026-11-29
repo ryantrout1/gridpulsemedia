@@ -65,7 +65,7 @@ test('the plan leads the included list and the pricing section says it is built 
   assert.match(home, /<th scope="row">Social posts, written to your plan<\/th>/);
   assert.match(home, /<th scope="row">Blog articles, tied to your plan<\/th>/);
   assert.match(home, /<th scope="row">All of it, planned around your goals, from one marketing company<\/th>/);
-  assert.match(home, /<td data-label=\"Typical cost elsewhere\">\$2,500 to \$7,500 a month<\/td><td data-label=\"With us\">\$2,000 a month<\/td>/);
+  assert.match(home, /<td data-label=\"Typical cost elsewhere\">\$2,500 to \$7,500 a month<\/td><td data-label=\"With us\">\$999 a month<\/td>/);
   assert.doesNotMatch(home, /[–—]/);
 });
 
@@ -111,4 +111,30 @@ test('the home page has a copyable, neutral prompt that lists every service in t
   assert.doesNotMatch(prompt, /[<>&]|[‒–—―]/);
   assert.ok(home.indexOf('class="diy-check"') > home.indexOf('class="compare"'), 'it sits under the cost table');
   assert.ok(home.indexOf('class="diy-check"') < home.indexOf('id="faq"'), 'and before the questions');
+});
+
+// One price everywhere (Ryan, Nov 29 2026): $999 a month plus a one-time $999 setup fee, three months to start,
+// then month to month. Every page, guide, the terms, the setup form and the /faq/ hub say it the same way, so a
+// page left on an old price fails here. $99 hosting only (after the first three months) is a separate option.
+test('every page states the one price: $999 a month plus a one-time $999 setup fee, and never "no setup fee"', () => {
+  const files = [
+    ...['content/pages', 'content/guides', 'content/legal'].flatMap((dir) => readdirSync(dir).filter((n) => n.endsWith('.md')).map((n) => `${dir}/${n}`)),
+    'index.html', 'start/index.html', 'check/index.html', 'scripts/build-guides.mjs',
+  ];
+  const wrong = [];
+  for (const file of files) {
+    const text = readFileSync(file, 'utf8').replace(/\\"/g, '"');
+    if (/no setup fee/i.test(text)) wrong.push(`${file}: says no setup fee`);
+    for (const m of text.matchAll(/\b(?:it is|price is|Grid Pulse Media is|reference, it is) \$(\d{1,3}(?:,\d{3})*)(?: per month| a month)/gi)) {
+      if (m[1] !== '999') wrong.push(`${file}: ${m[0]}`);
+    }
+    for (const m of text.matchAll(/setup fee of \$(\d{1,3}(?:,\d{3})*)|\$(\d{1,3}(?:,\d{3})*) setup fee/gi)) {
+      if ((m[1] ?? m[2]) !== '999') wrong.push(`${file}: ${m[0]}`);
+    }
+  }
+  assert.deepEqual(wrong, []);
+  const home = readFileSync('index.html', 'utf8');
+  assert.match(home, /<div class="price"><b>\$999<\/b><span>per month<\/span><\/div>/);
+  assert.match(home, /A one-time \$999 setup fee covers your custom website and the setup call\./);
+  assert.match(readFileSync('content/legal/terms.md', 'utf8'), /The price is \$999 per month plus a one-time \$999 setup fee/);
 });

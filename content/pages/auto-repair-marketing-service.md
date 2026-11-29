@@ -3,7 +3,7 @@ title: "Auto Repair Shop Marketing Service | Grid Pulse Media"
 description: "Ongoing marketing for auto repair shops: website, Google profile, reviews answered in your voice, posts and listings kept matching on a 90-day plan."
 kind: "service"
 h1: "Marketing for Auto Repair Shops"
-faqs: "[{\"answer\": \"We help you build a simple habit of asking, and we answer every review that comes in, in your voice.\", \"question\": \"Can you help us get more Google reviews?\"}, {\"answer\": \"Yes, from what you tell us: the makes you work on, the services you offer and anything you specialize in.\", \"question\": \"Do you list our services and specialties?\"}, {\"answer\": \"No. Start with whatever you have, even nothing. The Get started form asks for your website, Google profile and social accounts, and every one of them is optional. Anything missing gets set up once you start.\", \"question\": \"Do I need a website and social accounts already?\"}, {\"answer\": \"It is $2,000 a month with no setup fee. You commit to three months to start, then it runs month to month, and the website is yours to keep. The Get started form takes about five minutes.\", \"question\": \"How much does this cost?\"}]"
+faqs: "[{\"answer\": \"We help you build a simple habit of asking, and we answer every review that comes in, in your voice.\", \"question\": \"Can you help us get more Google reviews?\"}, {\"answer\": \"Yes, from what you tell us: the makes you work on, the services you offer and anything you specialize in.\", \"question\": \"Do you list our services and specialties?\"}, {\"answer\": \"No. Start with whatever you have, even nothing. The Get started form asks for your website, Google profile and social accounts, and every one of them is optional. Anything missing gets set up once you start.\", \"question\": \"Do I need a website and social accounts already?\"}, {\"answer\": \"It is $999 a month, plus a one-time $999 setup fee. You commit to three months to start, then it runs month to month, and the website is yours to keep. The Get started form takes about five minutes.\", \"question\": \"How much does this cost?\"}]"
 ---
 
 ## What this service is
@@ -44,4 +44,4 @@ No. Start with whatever you have, even nothing. The Get started form asks for yo
 
 ### How much does this cost?
 
-It is $2,000 a month with no setup fee. You commit to three months to start, then it runs month to month, and the website is yours to keep. The Get started form takes about five minutes.
+It is $999 a month, plus a one-time $999 setup fee. You commit to three months to start, then it runs month to month, and the website is yours to keep. The Get started form takes about five minutes.
