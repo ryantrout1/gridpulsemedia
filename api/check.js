@@ -147,7 +147,7 @@ function sources(check) {
 const TITLES = {
   listing_missing: 'Google listing', maps_rank: 'Google Maps rank', ai: 'AI answers', review_pace: 'New reviews', reviews: 'Total reviews',
   review_replies: 'Answering reviews', google_posts: 'Posts on Google', photos: 'Photos', no_website: 'Website', listing_website: 'Website on your listing',
-  review_themes: 'What reviews say', site_speed: 'Speed on a phone', map_reach: 'Across town', organic: 'Regular Google results', hours: 'Hours', listing_phone: 'Phone on your listing', https: 'Secure website', phone_ready: 'Website on a phone', site_phone: 'Phone number match', social: 'Instagram and Facebook',
+  review_themes: 'What reviews say', site_speed: 'Speed on a phone', directories: 'Directory listings', map_reach: 'Across town', organic: 'Regular Google results', hours: 'Hours', listing_phone: 'Phone on your listing', https: 'Secure website', phone_ready: 'Website on a phone', site_phone: 'Phone number match', social: 'Instagram and Facebook',
 };
 
 function middle(values) {
@@ -193,6 +193,11 @@ function statFor(f, check) {
     }
     case 'photos': return vs(self.photos, middle(rivals.map((r) => r.photos)));
     case 'no_website': return 'None found';
+    case 'directories': {
+      const rows = check.directories && Array.isArray(check.directories.listings) ? check.directories.listings : [];
+      const off = rows.filter((l) => l && l.state === 'conflict').length;
+      return off ? off + ' of ' + rows.length + ' differ' : null;
+    }
     case 'site_speed': {
       const own = check.speed && check.speed.own;
       return own && typeof own.score === 'number' ? own.score + ' of 100' : null;

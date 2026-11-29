@@ -430,3 +430,12 @@ test('speed on a phone shows its score on the card', async () => {
   assert.match(body, /<h3>Speed on a phone<\/h3><span class="cr-stat">42 of 100<\/span>/);
   assert.match(body, /your website scores 42 out of 100 on Google&#39;s speed test/);
 });
+
+test('directory listings show how many differ from the Google listing', async () => {
+  const directories = { listings: [{ directory: 'Yelp', url: 'https://www.yelp.com/biz/x', state: 'conflict', differs: ['phone number'] }, { directory: 'Facebook', url: 'https://www.facebook.com/x', state: 'matches', differs: [] }] };
+  const findings = [...CHECK.findings, { key: 'directories', area: 'match', state: 'fix', line: 'We found your business on Yelp and Facebook. Yelp shows a different phone number from your Google listing.', guide: { title: 'Make your name, address and phone match', path: '/guides/make-your-name-address-and-phone-match/' }, does: 'We make sure your Google listing, website and directory listings all say the same thing.', service: { title: 'Local SEO', path: '/local-seo-for-small-business/' } }];
+  installFetch({ answer: { ...ANSWER, check: { ...CHECK, directories, findings } } });
+  const { body } = await post(GOOD);
+  assert.match(body, /<h3>Directory listings<\/h3><span class="cr-stat">1 of 2 differ<\/span>/);
+  assert.match(body, /href="\/guides\/make-your-name-address-and-phone-match\/"/);
+});
