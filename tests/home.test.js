@@ -96,6 +96,42 @@ test('moved cards still rise in, still peek on touch, and the outcome rows stack
   assert.match(css, /\.outcome-cards \{ display: grid; grid-template-columns: repeat\(auto-fit, minmax\(min\(100%, 260px\), 1fr\)\);/);
 });
 
+test('the whole page runs hero, Sound familiar, What changes, channels, See where you stand, How it works, pricing, questions, close', () => {
+  const order = ['<section class="hero"', '<section class="section familiar"', 'id="outcomes"', '<section class="channels"', 'id="see"', 'id="how"', 'id="pricing"', 'id="faq"', 'id="book"'].map(at);
+  assert.deepEqual([...order].sort((a, b) => a - b), order);
+  assert.equal((home.match(/<section /g) || []).length, 9);
+});
+
+test('See where you stand shows a labeled sample check in the check page\'s own tiles and map, and sends them to run theirs', () => {
+  const sec = section('<section class="section see" id="see"');
+  assert.match(sec, /<h2 id="see-title">See where you stand<\/h2>/);
+  assert.match(sec, /<span class="eyebrow" id="see-sample-label">Sample results for a made-up plumbing company<\/span>/);
+  assert.match(sec, /Made-up numbers, to show what the check gives you\./);
+  assert.match(sec, /<a class="btn" href="\/check\/">Run your free check<\/a>/);
+  const tiles = [...sec.matchAll(/<li class="cr-tile( is-bad| is-good)?"><span class="cr-num">([^<]*)<\/span><span class="cr-label">([^<]*)<\/span><\/li>/g)].map((m) => [m[2], m[3]]);
+  assert.deepEqual(tiles, [
+    ['#7', 'on Google Maps for &ldquo;plumber&rdquo;'],
+    ['4 of 25', 'spots around town where you are top 3'],
+    ['1 of 4', 'AI answers name you'],
+    ['3', 'new reviews in 90 days (the leader: 19)'],
+  ]);
+  // Each label is one the real check result prints (api/check.js tiles()), so the sample cannot drift from it.
+  const api = readFileSync('api/check.js', 'utf8');
+  for (const label of ["'on Google Maps for &ldquo;'", "'spots around town where you are top 3'", "'AI answers name you'", "'new reviews in 90 days'"]) {
+    assert.ok(api.includes(label), 'api/check.js still prints ' + label);
+  }
+  const cells = [...sec.matchAll(/<span class="cr-cell (is-top|is-mid|is-low|is-none)">([^<]*)<\/span>/g)];
+  assert.equal(cells.length, 25);
+  for (const [, cls, rank] of cells) {
+    const r = rank === 'None' ? null : Number(rank.replace('#', ''));
+    assert.equal(cls, r === null ? 'is-none' : r <= 3 ? 'is-top' : r <= 10 ? 'is-mid' : 'is-low', rank);
+  }
+  assert.equal(cells.filter((c) => c[1] === 'is-top').length, 4, 'the grid shows the 4 top 3 spots the tile says');
+  assert.equal(cells[12][2], '#7', 'the middle of town is the #7 the first tile says');
+  assert.match(sec, /<div class="cr-grid" role="img" aria-label="Sample: top 3 in 4 of 25 spots around town">/);
+  assert.match(css, /@media \(max-width: 900px\) \{ \.see-grid \{ grid-template-columns: minmax\(0, 1fr\); \} \}/);
+});
+
 test('the home page has no long dashes and names no town or client', () => {
   assert.doesNotMatch(home, /[‒–—―]/);
   assert.doesNotMatch(home, /Buckeye|West Valley|small business/i);
