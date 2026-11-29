@@ -286,6 +286,24 @@ test('the check page posts to /api/check with the 6 fields, the trap, the timing
   assert.doesNotMatch(page, /restaurant only|restaurants only/i);
 });
 
+test('while the check runs, the page lights its steps one at a time and shows a fact from a guide that opens in a new tab', () => {
+  const page = readFileSync('check/index.html', 'utf8');
+  const steps = [.../<ol class="wait-steps" id="wait-steps">([\s\S]*?)<\/ol>/.exec(page)[1].matchAll(/<li>([^<]+)<\/li>/g)].map((m) => m[1]);
+  assert.equal(steps.length, 10);
+  assert.equal(steps[steps.length - 1], 'Putting your results together');
+  assert.match(page, /<div class="check-wait" id="check-wait" hidden>/);
+  assert.match(page, /<a id="wait-tip-link" href="\/guides\/" target="_blank" rel="noopener">Read the guide<\/a>/);
+  assert.match(page, /<p class="sr" aria-live="polite" id="wait-now"><\/p>/);
+  const tips = [...page.matchAll(/\['([^']+)', '(\/guides\/[a-z0-9-]+\/)'\]/g)];
+  assert.ok(tips.length >= 8, 'at least eight facts');
+  for (const [, text, path] of tips) {
+    assert.ok(existsSync('.' + path + 'index.html'), path);
+    assert.doesNotMatch(text, /[\u2013\u2014]/);
+  }
+  // Back from the result shows the form again.
+  assert.match(page, /addEventListener\('pageshow'/);
+});
+
 test('the home page leads with the free check, with Get started beside it', () => {
   assert.match(home, /<div class="cta-row"><a class="btn" href="\/check\/">Free online check<\/a><a class="btn btn-line" href="\/start\/">Get started<\/a><\/div>/);
 });
