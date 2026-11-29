@@ -102,7 +102,7 @@ test('a good check goes to the engine once, signed the way the engine checks it,
   assert.equal(res.statusCode, 200);
   assert.equal(toEngine(calls).length, 1);
   const { init } = toEngine(calls)[0];
-  assert.deepEqual(Object.keys(JSON.parse(init.body)), ['business', 'town', 'type', 'name', 'email', 'website', 'words']);
+  assert.deepEqual(Object.keys(JSON.parse(init.body)), ['business', 'town', 'type', 'name', 'email', 'website', 'words', 'rivals']);
   const ts = init.headers['X-Intake-Timestamp'];
   assert.equal(init.headers['X-Intake-Signature'], crypto.createHmac('sha256', SECRET).update(ts + '.' + init.body).digest('hex'));
 });
@@ -448,4 +448,22 @@ test('speed and directory sections list each site and listing', async () => {
   const { body } = await post(GOOD);
   assert.match(body, /<h2>Speed on a phone<\/h2>.*<li class="is-bad"><b>Your website<\/b><span>42 of 100, 5.2 seconds to show<\/span><\/li><li class=""><b>A &lt;b&gt;<\/b><span>91 of 100, 1.8 seconds to show<\/span><\/li>/s);
   assert.match(body, /<h2>Your directory listings<\/h2>.*<li class="is-bad"><b>Yelp<\/b><span>Different phone number<\/span><\/li><li class=""><b>BBB<\/b><span>Shows no phone or street to compare<\/span><\/li>/s);
+});
+
+test('the competitors they name go to the engine and sit first in the table, marked, even with no rank', async () => {
+  const page = readFileSync('check/index.html', 'utf8');
+  assert.match(page, /<input id="rivals" name="rivals" type="text" maxlength="120" aria-describedby="rivals-h">/);
+  for (const rivals of ['https://spam.example/x', 'Пат']) {
+    const calls = installFetch();
+    await post({ ...GOOD, rivals });
+    assert.equal(toEngine(calls).length, 0, rivals);
+  }
+  const calls = installFetch();
+  await post({ ...GOOD, rivals: 'Nash Powersports, RideNow' });
+  assert.equal(JSON.parse(toEngine(calls)[0].init.body).rivals, 'Nash Powersports, RideNow');
+  const rivals = [{ name: 'Nash Powersports - Phoenix', placeId: 'n', rating: 4.2, reviews: 900, website: true, named: true }, { name: 'Level Up UTV', placeId: 'l', rank: 1, rating: 4.9, reviews: 105, website: true }];
+  installFetch({ answer: { ...ANSWER, check: { ...CHECK, rivals } } });
+  const { body } = await post(GOOD);
+  assert.match(body, /<h2>You and the businesses you compete with<\/h2><p class="compare-note">The ones you named first, then the rest from your own Google Maps search/);
+  assert.match(body, /<th scope="row">Nash Powersports - Phoenix <span class="compare-note">\(you named\)<\/span><\/th><td data-label="Maps rank">Not in top 100<\/td>/);
 });

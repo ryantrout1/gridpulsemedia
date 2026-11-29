@@ -16,6 +16,7 @@ const FIELDS = [
   ['email', 'Email', 254],
   ['website', 'Website', 500],
   ['words', 'What customers search', 60],
+  ['rivals', 'Biggest competitors', 120],
 ];
 
 // The same types as /start (start/index.html and api/start.js). The engine maps each to an industry.
@@ -80,7 +81,9 @@ const answered = (p) => (isPace(p) && p.repliedOf > 0 ? p.replied + ' of ' + p.r
 
 // You and the three nearby businesses from your own Google Maps search, side by side. Stacks on a phone.
 function compareTable(check, data) {
-  const rivals = Array.isArray(check.rivals) ? check.rivals.filter((r) => r && typeof r.name === 'string' && typeof r.rank === 'number') : [];
+  // A competitor they named shows even when it is not in their own search's top 100.
+  const rivals = Array.isArray(check.rivals) ? check.rivals.filter((r) => r && typeof r.name === 'string' && (typeof r.rank === 'number' || r.named === true)) : [];
+  const named = rivals.some((r) => r.named === true);
   if (!rivals.length) return '';
   const self = check.maps && check.maps.self;
   const listing = check.listing || {};
@@ -89,7 +92,7 @@ function compareTable(check, data) {
     ? { name: 'You', rank: self.rank, rating: self.rating, reviews: self.reviews, pace, photos: self.photos, website: self.website, booking: self.booking }
     : { name: 'You', rank: check.maps ? check.maps.rank : null, rating: listing.rating, reviews: listing.reviews, pace, photos: null, website: listing.website ? true : (check.site ? true : false), booking: null };
   const paced = [check.pace].concat(rivals.map((r) => r.pace)).some(isPace);
-  const row = (r, mine) => '<tr' + (mine ? ' class="total"' : '') + '><th scope="row">' + esc(r.name) + '</th>'
+  const row = (r, mine) => '<tr' + (mine ? ' class="total"' : '') + '><th scope="row">' + esc(r.name) + (r.named === true ? ' <span class="compare-note">(you named)</span>' : '') + '</th>'
     + '<td data-label="Maps rank">' + esc(rankWords(r.rank) + (r.wider === true ? ' (wider area)' : '')) + '</td>'
     + '<td data-label="Rating">' + esc(rating(r.rating)) + '</td>'
     + '<td data-label="Reviews">' + esc(count(r.reviews)) + '</td>'
@@ -100,8 +103,8 @@ function compareTable(check, data) {
     + '<td data-label="Website">' + esc(yesNo(r.website)) + '</td>'
     + (paced ? '' : '<td data-label="Online booking">' + esc(yesNo(r.booking)) + '</td>') + '</tr>';
   const term = check.maps && typeof check.maps.term === 'string' ? check.maps.term : '';
-  return '<div class="compare check-compare"><h2>You and three nearby</h2>'
-    + (term ? '<p class="compare-note">From your own Google Maps search for &ldquo;' + esc(term) + '&rdquo;. Chains and directories are left out.</p>' : '')
+  return '<div class="compare check-compare"><h2>' + (named ? 'You and the businesses you compete with' : 'You and three nearby') + '</h2>'
+    + (term ? '<p class="compare-note">' + (named ? 'The ones you named first, then the rest from your' : 'From your') + ' own Google Maps search for &ldquo;' + esc(term) + '&rdquo;. ' + (named ? 'Other chains' : 'Chains') + ' and directories are left out.</p>' : '')
     + '<div class="table-wrap"><table><caption class="sr">' + esc(data.business || 'Your business') + ' next to three nearby businesses</caption>'
     + '<thead><tr><th scope="col">Business</th><th scope="col">Maps rank</th><th scope="col">Rating</th><th scope="col">Reviews</th>'
     + (paced ? '<th scope="col">New reviews, 90 days</th><th scope="col">Answered</th><th scope="col">Website</th>' : '<th scope="col">Photos</th><th scope="col">Website</th><th scope="col">Online booking</th>') + '</tr></thead>'
@@ -383,8 +386,8 @@ export default async function handler(req, res) {
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email);
   if (!data.business || !data.town || !data.name || !emailOk) return send(res, problem(400, 'Please add your business name, your town, your name and a valid email.', true));
   if (!TYPES.includes(data.type)) return send(res, problem(400, 'Please choose your type of business.', true));
-  const junk = [data.business, data.name, data.town, data.words].some((v) => LINK.test(v))
-    || ['business', 'name', 'town', 'words'].some((key) => FOREIGN_SCRIPT.test(data[key]));
+  const junk = [data.business, data.name, data.town, data.words, data.rivals].some((v) => LINK.test(v))
+    || ['business', 'name', 'town', 'words', 'rivals'].some((key) => FOREIGN_SCRIPT.test(data[key]));
   if (junk) return send(res, problem(400, 'Please use English letters and numbers, and no web links in your business, name or town.', true));
 
   const secret = process.env.TURNSTILE_SECRET;
