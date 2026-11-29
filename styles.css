@@ -392,6 +392,8 @@ p { margin: 0; }
 .see-sample { background: var(--cream); border: 1px solid var(--line); border-radius: 20px; padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .see-sample .eyebrow { color: var(--muted); }
 .see-sample .cr-grid { max-width: 320px; }
+.see-sample .cr-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 420px) { .see-sample .cr-tiles { grid-template-columns: minmax(0, 1fr); } }
 
 /* Pricing */
 .pricing { padding-top: 0; }
