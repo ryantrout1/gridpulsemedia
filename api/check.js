@@ -22,8 +22,8 @@ const FIELDS = [
 const TYPES = ['Esthetician or spa', 'Hair salon or barber', 'Plumber', 'Electrician', 'HVAC', 'Restaurant or food', 'Retail', 'Professional services', 'Something else'];
 
 const MIN_FILL_MS = 3000;
-// The engine reads Google's queue for up to 62 seconds (check v3), and allows itself 90.
-const ENGINE_WAIT_MS = 85000;
+// The engine allows itself 150 seconds: ChatGPT can take up to two minutes (check v4).
+const ENGINE_WAIT_MS = 140000;
 const FOREIGN_SCRIPT = /[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u;
 const LINK = /:\/\/|\bwww\.|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}\/\S*/i;
 const CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
@@ -239,6 +239,16 @@ function mapBlock(check) {
     + '<div class="cr-grid" role="img" aria-label="' + esc('Top 3 in ' + g.top3 + ' of ' + g.answered + ' spots') + '">' + cells + '</div></div>';
 }
 
+// What each AI said when a stranger asked for the best one in town (v4): named them, or who it named instead.
+const AI_LABELS = { google_ai_mode: "Google's AI", claude: 'Claude', chatgpt: 'ChatGPT', perplexity: 'Perplexity' };
+function aiBlock(check) {
+  const ai = Array.isArray(check.ai) ? check.ai.filter((a) => a && AI_LABELS[a.engine]) : [];
+  if (!ai.length || !check.search) return '';
+  const row = (a) => '<li class="' + (a.named ? 'is-good' : 'is-bad') + '"><b>' + esc(AI_LABELS[a.engine]) + '</b><span>'
+    + (a.named ? 'Named you' : 'Did not name you' + (Array.isArray(a.others) && a.others.length ? '. Named ' + esc(a.others.slice(0, 3).join(', ')) : '')) + '</span></li>';
+  return '<div class="cr-ai"><h2>What AI answers say</h2><p class="compare-note">We asked each one for the best ' + esc(check.search.term) + ' in ' + esc(check.search.where || '') + ', the way a stranger would.</p><ul>' + ai.map(row).join('') + '</ul></div>';
+}
+
 // The numbers at the top: where they rank, how many search, new reviews, AI answers. Each colored by its finding.
 function tiles(check, findings) {
   const stateOf = (key) => {
@@ -299,6 +309,7 @@ export function resultPage(data, answer) {
     + (notes.length ? '<p class="compare-note">' + notes.map((f) => esc(f.line)).join(' ') + '</p>' : '')
     + '</div>'
     + mapBlock(check)
+    + aiBlock(check)
     + wordsBlock(check)
     + compareTable(check, data)
     + planBlock(check)

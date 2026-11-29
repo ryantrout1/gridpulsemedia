@@ -318,7 +318,7 @@ test('the check page posts to /api/check with the 6 fields, the trap, the timing
 test('while the check runs, the page lights its steps one at a time and shows a fact from a guide that opens in a new tab', () => {
   const page = readFileSync('check/index.html', 'utf8');
   const steps = [.../<ol class="wait-steps" id="wait-steps">([\s\S]*?)<\/ol>/.exec(page)[1].matchAll(/<li>([^<]+)<\/li>/g)].map((m) => m[1]);
-  assert.equal(steps.length, 10);
+  assert.equal(steps.length, 12);
   assert.equal(steps[steps.length - 1], 'Putting your results together');
   assert.match(page, /<div class="check-wait" id="check-wait" hidden>/);
   assert.match(page, /<a id="wait-tip-link" href="\/guides\/" target="_blank" rel="noopener">Read the guide<\/a>/);
@@ -399,4 +399,15 @@ test('the heat map shows their rank from 25 spots, green in the top 3, with a ti
   assert.match(body, /out to about 4 miles from the middle/);
   assert.match(body, /<span class="cr-num">9 of 25<\/span><span class="cr-label">spots around town where you are top 3<\/span>/);
   assert.match(body, /<h3>Across town<\/h3><span class="cr-stat">9 of 25 spots<\/span>/);
+});
+
+test('what each AI said is one row per AI: named them, or who it named instead', async () => {
+  const ai = [{ engine: 'google_ai_mode', named: true, others: [] }, { engine: 'chatgpt', named: false, others: ['Salon Bella', 'Studio K'] }, { engine: 'perplexity', named: false, others: [] }];
+  installFetch({ answer: { ...ANSWER, check: { ...CHECK, ai } } });
+  const { body } = await post(GOOD);
+  const block = /<div class="cr-ai">([\s\S]*?)<\/div>/.exec(body)[1];
+  assert.match(block, /<li class="is-good"><b>Google&#39;s AI<\/b><span>Named you<\/span><\/li>/);
+  assert.match(block, /<li class="is-bad"><b>ChatGPT<\/b><span>Did not name you\. Named Salon Bella, Studio K<\/span><\/li>/);
+  assert.match(block, /<li class="is-bad"><b>Perplexity<\/b><span>Did not name you<\/span><\/li>/);
+  assert.match(body, /<span class="cr-num">1 of 3<\/span><span class="cr-label">AI answers name you<\/span>/);
 });

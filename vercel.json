@@ -3,7 +3,7 @@
   "outputDirectory": ".",
   "functions": {
     "api/check.js": {
-      "maxDuration": 90
+      "maxDuration": 150
     }
   }
 }

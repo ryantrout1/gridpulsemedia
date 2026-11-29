@@ -166,6 +166,11 @@ p { margin: 0; }
 .cr-cell.is-top { background: var(--forest); color: var(--cream); }
 .cr-cell.is-mid { background: var(--sand); color: var(--clay-dark); border: 2px solid var(--clay); }
 .cr-cell.is-low { background: var(--clay); color: var(--cream); }
+.cr-ai { display: flex; flex-direction: column; gap: 12px; }
+.cr-ai ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.cr-ai li { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.cr-ai li.is-good { border-left-color: var(--forest); }
+.cr-ai li.is-bad { border-left-color: var(--clay); }
 .check-book { background: var(--sand); border-radius: 24px; padding: clamp(24px, 4vw, 40px); display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 
 .link-strong {
