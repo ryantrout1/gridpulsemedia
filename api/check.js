@@ -73,9 +73,33 @@ function item(f) {
   return '<li>' + esc(f.line) + guide + '</li>';
 }
 
-function group(title, findings, empty) {
-  if (!findings.length && !empty) return '';
-  return '<h2>' + esc(title) + '</h2>' + (findings.length ? '<ul class="check-list">' + findings.map(item).join('') + '</ul>' : '<p>' + esc(empty) + '</p>');
+const count = (v) => (typeof v === 'number' && Number.isFinite(v) ? Math.round(v).toLocaleString('en-US') : 'Not shown');
+const yesNo = (v) => (v === true ? 'Yes' : v === false ? 'No' : 'Not shown');
+const rankWords = (r) => (typeof r === 'number' ? '#' + r : 'Not in top 100');
+const rating = (v) => (typeof v === 'number' ? v.toFixed(1) : 'Not shown');
+
+// You and the three nearby businesses from your own Google Maps search, side by side. Stacks on a phone.
+function compareTable(check, data) {
+  const rivals = Array.isArray(check.rivals) ? check.rivals.filter((r) => r && typeof r.name === 'string' && typeof r.rank === 'number') : [];
+  if (!rivals.length) return '';
+  const self = check.maps && check.maps.self;
+  const listing = check.listing || {};
+  const you = self
+    ? { name: 'You', rank: self.rank, rating: self.rating, reviews: self.reviews, photos: self.photos, website: self.website, booking: self.booking }
+    : { name: 'You', rank: check.maps ? check.maps.rank : null, rating: listing.rating, reviews: listing.reviews, photos: null, website: listing.website ? true : (check.site ? true : false), booking: null };
+  const row = (r, mine) => '<tr' + (mine ? ' class="total"' : '') + '><th scope="row">' + esc(r.name) + '</th>'
+    + '<td data-label="Maps rank">' + esc(rankWords(r.rank)) + '</td>'
+    + '<td data-label="Rating">' + esc(rating(r.rating)) + '</td>'
+    + '<td data-label="Reviews">' + esc(count(r.reviews)) + '</td>'
+    + '<td data-label="Photos">' + esc(count(r.photos)) + '</td>'
+    + '<td data-label="Website">' + esc(yesNo(r.website)) + '</td>'
+    + '<td data-label="Online booking">' + esc(yesNo(r.booking)) + '</td></tr>';
+  const term = check.maps && typeof check.maps.term === 'string' ? check.maps.term : '';
+  return '<div class="compare check-compare"><h2>You and three nearby</h2>'
+    + (term ? '<p class="compare-note">From your own Google Maps search for &ldquo;' + esc(term) + '&rdquo;. Chains and directories are left out.</p>' : '')
+    + '<div class="table-wrap"><table><caption class="sr">' + esc(data.business || 'Your business') + ' next to three nearby businesses</caption>'
+    + '<thead><tr><th scope="col">Business</th><th scope="col">Maps rank</th><th scope="col">Rating</th><th scope="col">Reviews</th><th scope="col">Photos</th><th scope="col">Website</th><th scope="col">Online booking</th></tr></thead>'
+    + '<tbody>' + row(you, true) + rivals.slice(0, 3).map((r) => row(r, false)).join('') + '</tbody></table></div></div>';
 }
 
 // What the visitor typed, kept in this browser tab so the setup form starts filled in. Never in the address.
@@ -86,7 +110,18 @@ function prefill(data) {
   return '<script>try { sessionStorage.setItem("gpm-check", JSON.stringify(' + json + ')); } catch (e) {}</script>';
 }
 
-const BOOK = '<div class="check-book"><h2>Want this handled for you?</h2><p>On a setup call we go through what we found, and what to do first. Your answers are already filled in.</p><p><a class="btn" href="/start/">Book a setup call</a></p></div>';
+const BOOK = '<div class="check-book"><h2>Want these fixed for you?</h2><p>On a setup call we go through each one and what we would do first. Your answers are already filled in.</p><p><a class="btn" href="/start/">Book a setup call</a></p></div>';
+
+// What the check read, in words: "Google Maps, AI answers, your Google listing and your website".
+function sources(check) {
+  const parts = [];
+  if (check.maps) parts.push('Google Maps');
+  if (Array.isArray(check.ai) && check.ai.length) parts.push('AI answers');
+  if (check.listing) parts.push('your Google listing');
+  if (check.site) parts.push('your website');
+  if (!parts.length) parts.push('public pages');
+  return parts.length < 2 ? parts.join('') : parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1];
+}
 
 export function resultPage(data, answer) {
   const check = answer && answer.check;
@@ -97,16 +132,21 @@ export function resultPage(data, answer) {
   }
   const findings = check.findings.filter((f) => f && typeof f.line === 'string');
   const fix = findings.filter((f) => f.state === 'fix');
-  const notChecked = findings.filter((f) => f.state === 'not_checked');
-  const good = findings.filter((f) => f.state === 'good');
-  const inner = '<div class="start-intro"><h1>Your free online check</h1>'
-    + '<p class="lede">What we found for ' + esc(data.business) + ' in ' + esc(data.town) + ', from your public Google listing and your website.</p></div>'
+  const notes = findings.filter((f) => f.state === 'not_checked');
+  const headline = typeof check.headline === 'string' && check.headline ? check.headline : 'Your free online check';
+  const search = check.search;
+  const stat = search && typeof search.monthly === 'number' && search.monthly > 0 && typeof search.term === 'string'
+    ? '<p class="check-stat"><b>' + esc(count(search.monthly)) + '</b> searches a month in ' + esc(search.where || data.town) + ' for &ldquo;' + esc(search.term) + '&rdquo; and &ldquo;' + esc(search.term) + ' near me&rdquo;.</p>'
+    : '';
+  const inner = '<div class="start-intro"><h1>' + esc(headline) + '</h1>'
+    + '<p class="lede">What we found for ' + esc(data.business) + ' in ' + esc(data.town) + ', from ' + esc(sources(check)) + '.</p>' + stat + '</div>'
     + '<div class="guide-body check-result">'
-    + group('What to fix', fix, 'Nothing to fix from what we could see.')
-    + group('Looks good', good)
-    + group('Not checked here', notChecked)
-    + '</div>' + BOOK;
-  return { status: 200, html: shell('Your free online check', inner, prefill(data)) };
+    + (fix.length ? '<ul class="check-list">' + fix.map(item).join('') + '</ul>' : '<p>Nothing big. You show up well where customers look.</p>')
+    + (notes.length ? '<p class="compare-note">' + notes.map((f) => esc(f.line)).join(' ') + '</p>' : '')
+    + '</div>'
+    + compareTable(check, data)
+    + BOOK;
+  return { status: 200, html: shell(headline, inner, prefill(data)) };
 }
 
 export default async function handler(req, res) {

@@ -13,11 +13,27 @@ const SECRET = 'k'.repeat(40);
 const ENGINE = 'https://engine.test/api/check';
 const GOOD = { business: 'Glow Studio', town: 'Buckeye, AZ', type: 'Esthetician or spa', name: 'Pat Lee', email: 'pat@example.com', website: '', ms: '8000', 'cf-turnstile-response': 'tok' };
 const FINDINGS = [
-  { key: 'reviews', area: 'google', state: 'fix', line: 'You have 4 Google reviews, rated 4.8. Nearby businesses like yours have about 30.', guide: { title: 'Get more Google reviews', path: '/guides/get-more-google-reviews/' } },
+  { key: 'maps_rank', area: 'maps', state: 'fix', line: 'You show up #9 on Google Maps when people near you search "hair salon". Most people pick from the first three. Ahead of you: Salon Bella and Studio K.', guide: { title: 'Local search in plain words', path: '/guides/local-seo-in-plain-words/' } },
+  { key: 'reviews', area: 'google', state: 'fix', line: 'You have 4 Google reviews, rated 4.8. The nearby businesses below have about 30.', guide: { title: 'Get more Google reviews', path: '/guides/get-more-google-reviews/' } },
+  { key: 'site_unread', area: 'website', state: 'not_checked', line: 'We could not read your website home page, so we left it out.', guide: null },
   { key: 'hours', area: 'google', state: 'good', line: 'Your hours are on your listing.', guide: null },
-  { key: 'on_the_call', area: 'call', state: 'not_checked', line: 'Not checked here: how often you post.', guide: null },
 ];
-const ANSWER = { id: 'lead-1', reused: false, busy: false, check: { version: 1, findings: FINDINGS } };
+const CHECK = {
+  version: 2,
+  headline: '2 things are sending customers to someone else',
+  findings: FINDINGS,
+  search: { term: 'hair salon', where: 'Buckeye, Arizona', monthly: 880 },
+  maps: { term: 'hair salon', rank: 9, ahead: ['Salon Bella', 'Studio K'], aheadCount: 8, self: { rank: 9, rating: 4.8, reviews: 4, photos: 10, website: true, booking: false } },
+  ai: [{ engine: 'claude', named: false, others: [] }],
+  listing: { name: 'Glow Studio', rating: 4.8, reviews: 4, website: 'https://glowstudio.com/' },
+  site: { read: false },
+  rivals: [
+    { name: 'Salon Bella', rank: 2, rating: 4.9, reviews: 120, photos: 80, website: true, booking: true },
+    { name: 'Studio K', rank: 4, rating: 4.6, reviews: 30, photos: 40, website: true, booking: false },
+    { name: 'Fade <Co>', rank: 11, rating: null, reviews: null, photos: null, website: false, booking: false },
+  ],
+};
+const ANSWER = { id: 'lead-1', reused: false, busy: false, check: CHECK };
 
 const KEYS = ['TURNSTILE_SECRET', 'LEADS_INTAKE_SECRET', 'ENGINE_CHECK_URL', 'RESEND_API_KEY', 'NOTIFY_TO'];
 const saved = {};
@@ -84,18 +100,41 @@ test('a good check goes to the engine once, signed the way the engine checks it,
   assert.equal(init.headers['X-Intake-Signature'], crypto.createHmac('sha256', SECRET).update(ts + '.' + init.body).digest('hex'));
 });
 
-test('the result page lists what to fix first with its guide, then what looks good, then what was not checked', async () => {
+test('the result page leads with the headline and the searches a month, lists only what to fix, and has no "Looks good" or "Not checked here"', async () => {
   installFetch();
   const { body } = await post(GOOD);
-  const fix = body.indexOf('<h2>What to fix</h2>');
-  const good = body.indexOf('<h2>Looks good</h2>');
-  const not = body.indexOf('<h2>Not checked here</h2>');
-  assert.ok(fix > 0 && fix < good && good < not);
+  assert.match(body, /<h1>2 things are sending customers to someone else<\/h1>/);
+  assert.match(body, /<b>880<\/b> searches a month in Buckeye, Arizona for &ldquo;hair salon&rdquo; and &ldquo;hair salon near me&rdquo;/);
+  assert.match(body, /What we found for Glow Studio in Buckeye, AZ, from Google Maps, AI answers, your Google listing and your website\./);
+  assert.match(body, /You show up #9 on Google Maps/);
   assert.match(body, /<a href="\/guides\/get-more-google-reviews\/">How to fix it: Get more Google reviews<\/a>/);
-  assert.match(body, /What we found for Glow Studio in Buckeye, AZ/);
+  assert.ok(body.indexOf('You show up #9') < body.indexOf('You have 4 Google reviews'));
+  assert.doesNotMatch(body, /Looks good|Not checked here|Your hours are on your listing/);
+  assert.match(body, /<p class="compare-note">We could not read your website home page, so we left it out\.<\/p>/);
   assert.match(body, /<a class="btn" href="\/start\/">Book a setup call<\/a>/);
   assert.match(body, /<meta name="viewport" content="width=device-width, initial-scale=1">/);
   assert.match(body, /<meta name="robots" content="noindex">/);
+});
+
+test('the side by side table shows you first, then the three nearby, every cell labeled so it stacks on a phone', async () => {
+  installFetch();
+  const { body } = await post(GOOD);
+  const table = /<div class="compare check-compare">([\s\S]*?)<\/table>/.exec(body);
+  assert.ok(table, 'the table');
+  const rows = [...table[1].matchAll(/<tr( class="total")?><th scope="row">([^<]*)<\/th>([\s\S]*?)<\/tr>/g)];
+  assert.deepEqual(rows.map((r) => r[2]), ['You', 'Salon Bella', 'Studio K', 'Fade &lt;Co&gt;']);
+  assert.equal(rows[0][1], ' class="total"');
+  assert.match(rows[0][3], /<td data-label="Maps rank">#9<\/td><td data-label="Rating">4\.8<\/td><td data-label="Reviews">4<\/td><td data-label="Photos">10<\/td><td data-label="Website">Yes<\/td><td data-label="Online booking">No<\/td>/);
+  assert.match(rows[3][3], /<td data-label="Rating">Not shown<\/td>/);
+  assert.match(table[1], /Chains and directories are left out/);
+});
+
+test('a check with nothing to fix says so, and a check with no nearby businesses has no table', async () => {
+  installFetch({ answer: { ...ANSWER, check: { ...CHECK, headline: 'Nothing big is sending customers to someone else', findings: [FINDINGS[3]], rivals: [], maps: null, ai: [], search: null } } });
+  const { body } = await post(GOOD);
+  assert.match(body, /Nothing big\. You show up well where customers look\./);
+  assert.doesNotMatch(body, /check-compare|searches a month/);
+  assert.match(body, /from your Google listing and your website\./);
 });
 
 test('everything from the engine and the visitor is escaped, and only the site\'s own guides become links', async () => {
