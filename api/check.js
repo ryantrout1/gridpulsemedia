@@ -21,11 +21,14 @@ const FIELDS = [
 const TYPES = ['Esthetician or spa', 'Hair salon or barber', 'Plumber', 'Electrician', 'HVAC', 'Restaurant or food', 'Retail', 'Professional services', 'Something else'];
 
 const MIN_FILL_MS = 3000;
-const ENGINE_WAIT_MS = 55000;
+// The engine reads Google's queue for up to 62 seconds (check v3), and allows itself 90.
+const ENGINE_WAIT_MS = 85000;
 const FOREIGN_SCRIPT = /[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u;
 const LINK = /:\/\/|\bwww\.|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}\/\S*/i;
 const CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
 const GUIDE_PATH = /^\/guides\/[a-z0-9-]+\/$/;
+// The service pages a problem can point to (check v3). Only these are linked; tests/check.test.js checks each exists.
+export const SERVICE_PATHS = ['/google-business-profile-management/', '/review-response-service/', '/local-business-website-design/', '/local-seo-for-small-business/', '/instagram-facebook-posting-service/'];
 
 function clean(v, max = 2000) {
   return String(v == null ? '' : v).replace(/\r/g, '').replace(CONTROL, '').trim().slice(0, max);
@@ -66,7 +69,14 @@ function fillTime(v) {
   return /^\d{1,9}$/.test(s) ? Number(s) : null;
 }
 
+// One problem: what we found, then what we do about it and the service page that says so (v3). An older result
+// with no "what we do" keeps its guide link.
 function item(f) {
+  const service = f.service && typeof f.service.path === 'string' && SERVICE_PATHS.includes(f.service.path) && typeof f.service.title === 'string' ? f.service : null;
+  if (typeof f.does === 'string' && f.does) {
+    return '<li><p class="check-problem">' + esc(f.line) + '</p><p class="check-do"><b>What we do:</b> ' + esc(f.does)
+      + (service ? ' <a href="' + esc(service.path) + '">' + esc(service.title) + '</a>' : '') + '</p></li>';
+  }
   const guide = f.guide && typeof f.guide.path === 'string' && GUIDE_PATH.test(f.guide.path) && typeof f.guide.title === 'string'
     ? ' <a href="' + esc(f.guide.path) + '">How to fix it: ' + esc(f.guide.title) + '</a>'
     : '';
@@ -77,6 +87,9 @@ const count = (v) => (typeof v === 'number' && Number.isFinite(v) ? Math.round(v
 const yesNo = (v) => (v === true ? 'Yes' : v === false ? 'No' : 'Not shown');
 const rankWords = (r) => (typeof r === 'number' ? '#' + r : 'Not in top 100');
 const rating = (v) => (typeof v === 'number' ? v.toFixed(1) : 'Not shown');
+const isPace = (p) => p && typeof p.newIn90 === 'number' && typeof p.replied === 'number' && typeof p.repliedOf === 'number';
+const newReviews = (p) => (isPace(p) ? String(p.newIn90) + (p.atLeast ? '+' : '') : 'Not shown');
+const answered = (p) => (isPace(p) && p.repliedOf > 0 ? p.replied + ' of ' + p.repliedOf : 'Not shown');
 
 // You and the three nearby businesses from your own Google Maps search, side by side. Stacks on a phone.
 function compareTable(check, data) {
@@ -84,21 +97,27 @@ function compareTable(check, data) {
   if (!rivals.length) return '';
   const self = check.maps && check.maps.self;
   const listing = check.listing || {};
+  const pace = check.pace || null;
   const you = self
-    ? { name: 'You', rank: self.rank, rating: self.rating, reviews: self.reviews, photos: self.photos, website: self.website, booking: self.booking }
-    : { name: 'You', rank: check.maps ? check.maps.rank : null, rating: listing.rating, reviews: listing.reviews, photos: null, website: listing.website ? true : (check.site ? true : false), booking: null };
+    ? { name: 'You', rank: self.rank, rating: self.rating, reviews: self.reviews, pace, photos: self.photos, website: self.website, booking: self.booking }
+    : { name: 'You', rank: check.maps ? check.maps.rank : null, rating: listing.rating, reviews: listing.reviews, pace, photos: null, website: listing.website ? true : (check.site ? true : false), booking: null };
+  const paced = [check.pace].concat(rivals.map((r) => r.pace)).some(isPace);
   const row = (r, mine) => '<tr' + (mine ? ' class="total"' : '') + '><th scope="row">' + esc(r.name) + '</th>'
     + '<td data-label="Maps rank">' + esc(rankWords(r.rank)) + '</td>'
     + '<td data-label="Rating">' + esc(rating(r.rating)) + '</td>'
     + '<td data-label="Reviews">' + esc(count(r.reviews)) + '</td>'
-    + '<td data-label="Photos">' + esc(count(r.photos)) + '</td>'
+    // Seven columns fit the page: with reviews read from Google's queue, its two columns take photos' and booking's place.
+    + (paced
+      ? '<td data-label="New reviews, 90 days">' + esc(newReviews(r.pace)) + '</td><td data-label="Answered">' + esc(answered(r.pace)) + '</td>'
+      : '<td data-label="Photos">' + esc(count(r.photos)) + '</td>')
     + '<td data-label="Website">' + esc(yesNo(r.website)) + '</td>'
-    + '<td data-label="Online booking">' + esc(yesNo(r.booking)) + '</td></tr>';
+    + (paced ? '' : '<td data-label="Online booking">' + esc(yesNo(r.booking)) + '</td>') + '</tr>';
   const term = check.maps && typeof check.maps.term === 'string' ? check.maps.term : '';
   return '<div class="compare check-compare"><h2>You and three nearby</h2>'
     + (term ? '<p class="compare-note">From your own Google Maps search for &ldquo;' + esc(term) + '&rdquo;. Chains and directories are left out.</p>' : '')
     + '<div class="table-wrap"><table><caption class="sr">' + esc(data.business || 'Your business') + ' next to three nearby businesses</caption>'
-    + '<thead><tr><th scope="col">Business</th><th scope="col">Maps rank</th><th scope="col">Rating</th><th scope="col">Reviews</th><th scope="col">Photos</th><th scope="col">Website</th><th scope="col">Online booking</th></tr></thead>'
+    + '<thead><tr><th scope="col">Business</th><th scope="col">Maps rank</th><th scope="col">Rating</th><th scope="col">Reviews</th>'
+    + (paced ? '<th scope="col">New reviews, 90 days</th><th scope="col">Answered</th><th scope="col">Website</th>' : '<th scope="col">Photos</th><th scope="col">Website</th><th scope="col">Online booking</th>') + '</tr></thead>'
     + '<tbody>' + row(you, true) + rivals.slice(0, 3).map((r) => row(r, false)).join('') + '</tbody></table></div></div>';
 }
 
@@ -111,6 +130,20 @@ function prefill(data) {
 }
 
 const BOOK = '<div class="check-book"><h2>Want these fixed for you?</h2><p>On a setup call we go through each one and what we would do first. Your answers are already filled in.</p><p><a class="btn" href="/start/">Book a setup call</a></p></div>';
+
+const lines = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string' && x).slice(0, 8) : []);
+
+// Their first 90 days, from their own problems (the engine's plan), and the one price (v3).
+function planBlock(check) {
+  const plan = check.plan || {};
+  const setup = lines(plan.setup);
+  const monthly = lines(plan.monthly);
+  if (!setup.length && !monthly.length) return '';
+  const list = (title, items) => (items.length ? '<div><h3>' + title + '</h3><ul>' + items.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' : '');
+  return '<div class="check-plan"><h2>Your first 90 days with Grid Pulse Media</h2>'
+    + '<div class="check-plan-cols">' + list('At setup', setup) + list('Every month', monthly) + '</div>'
+    + '<p class="check-price"><b>$999</b> one-time setup fee, then <b>$999</b> a month. Three months to start, then month to month.</p></div>';
+}
 
 // What the check read, in words: "Google Maps, AI answers, your Google listing and your website".
 function sources(check) {
@@ -138,13 +171,15 @@ export function resultPage(data, answer) {
   const stat = search && typeof search.monthly === 'number' && search.monthly > 0 && typeof search.term === 'string'
     ? '<p class="check-stat"><b>' + esc(count(search.monthly)) + '</b> searches a month in ' + esc(search.where || data.town) + ' for &ldquo;' + esc(search.term) + '&rdquo; and &ldquo;' + esc(search.term) + ' near me&rdquo;.</p>'
     : '';
-  const inner = '<div class="start-intro"><h1>' + esc(headline) + '</h1>'
-    + '<p class="lede">What we found for ' + esc(data.business) + ' in ' + esc(data.town) + ', from ' + esc(sources(check)) + '.</p>' + stat + '</div>'
+  const sub = typeof check.sub === 'string' && check.sub ? '<p class="lede">' + esc(check.sub) + '</p>' : '';
+  const read = '<p class="compare-note">What we found for ' + esc(data.business) + ' in ' + esc(data.town) + ', from ' + esc(sources(check)) + '.</p>';
+  const inner = '<div class="start-intro"><h1>' + esc(headline) + '</h1>' + sub + stat + read + '</div>'
     + '<div class="guide-body check-result">'
-    + (fix.length ? '<ul class="check-list">' + fix.map(item).join('') + '</ul>' : '<p>Nothing big. You show up well where customers look.</p>')
+    + (fix.length ? '<h2>What to fix, and what we do about it</h2><ul class="check-list">' + fix.map(item).join('') + '</ul>' : '<p>Nothing big. You show up well where customers look.</p>')
     + (notes.length ? '<p class="compare-note">' + notes.map((f) => esc(f.line)).join(' ') + '</p>' : '')
     + '</div>'
     + compareTable(check, data)
+    + planBlock(check)
     + BOOK;
   return { status: 200, html: shell(headline, inner, prefill(data)) };
 }

@@ -4,23 +4,30 @@
 import test, { beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
-import handler from '../api/check.js';
+import handler, { SERVICE_PATHS } from '../api/check.js';
 
 const TYPES = ['Esthetician or spa', 'Hair salon or barber', 'Plumber', 'Electrician', 'HVAC', 'Restaurant or food', 'Retail', 'Professional services', 'Something else'];
 const SECRET = 'k'.repeat(40);
 const ENGINE = 'https://engine.test/api/check';
 const GOOD = { business: 'Glow Studio', town: 'Buckeye, AZ', type: 'Esthetician or spa', name: 'Pat Lee', email: 'pat@example.com', website: '', ms: '8000', 'cf-turnstile-response': 'tok' };
 const FINDINGS = [
-  { key: 'maps_rank', area: 'maps', state: 'fix', line: 'You show up #9 on Google Maps when people near you search "hair salon". Most people pick from the first three. Ahead of you: Salon Bella and Studio K.', guide: { title: 'Local search in plain words', path: '/guides/local-seo-in-plain-words/' } },
-  { key: 'reviews', area: 'google', state: 'fix', line: 'You have 4 Google reviews, rated 4.8. The nearby businesses below have about 30.', guide: { title: 'Get more Google reviews', path: '/guides/get-more-google-reviews/' } },
+  { key: 'maps_rank', area: 'maps', state: 'fix', line: 'You show up #9 on Google Maps when people near you search "hair salon". Most people pick from the first three. Ahead of you: Salon Bella and Studio K.', guide: { title: 'Local search in plain words', path: '/guides/local-seo-in-plain-words/' }, does: 'We keep your Google listing complete and active with posts on a schedule.', service: { title: 'Local SEO', path: '/local-seo-for-small-business/' } },
+  { key: 'reviews', area: 'google', state: 'fix', line: 'You have 4 Google reviews, rated 4.8. The nearby businesses below have about 30.', guide: { title: 'Get more Google reviews', path: '/guides/get-more-google-reviews/' }, does: 'We answer every review in your voice.', service: { title: 'Review response', path: '/review-response-service/' } },
   { key: 'site_unread', area: 'website', state: 'not_checked', line: 'We could not read your website home page, so we left it out.', guide: null },
   { key: 'hours', area: 'google', state: 'good', line: 'Your hours are on your listing.', guide: null },
 ];
+const PLAN = {
+  setup: ['A setup call to learn your business, in your words.', 'Your first 90-day plan, with every post written out for you to approve.'],
+  monthly: ['A reply to every review, in your voice.', 'An hour each quarter to plan the next 90 days.'],
+};
 const CHECK = {
-  version: 2,
-  headline: '2 things are sending customers to someone else',
+  version: 3,
+  headline: '8 businesses show up before you on Google Maps for "hair salon" in Buckeye, Arizona',
+  sub: "You're #9. Here is what puts them ahead of you.",
+  plan: PLAN,
+  pace: { newIn90: 2, atLeast: false, lastDays: 10, replied: 1, repliedOf: 4 },
   findings: FINDINGS,
   search: { term: 'hair salon', where: 'Buckeye, Arizona', monthly: 880 },
   maps: { term: 'hair salon', rank: 9, ahead: ['Salon Bella', 'Studio K'], aheadCount: 8, self: { rank: 9, rating: 4.8, reviews: 4, photos: 10, website: true, booking: false } },
@@ -28,7 +35,7 @@ const CHECK = {
   listing: { name: 'Glow Studio', rating: 4.8, reviews: 4, website: 'https://glowstudio.com/' },
   site: { read: false },
   rivals: [
-    { name: 'Salon Bella', rank: 2, rating: 4.9, reviews: 120, photos: 80, website: true, booking: true },
+    { name: 'Salon Bella', rank: 2, rating: 4.9, reviews: 120, photos: 80, website: true, booking: true, pace: { newIn90: 20, atLeast: true, lastDays: 1, replied: 9, repliedOf: 10 } },
     { name: 'Studio K', rank: 4, rating: 4.6, reviews: 30, photos: 40, website: true, booking: false },
     { name: 'Fade <Co>', rank: 11, rating: null, reviews: null, photos: null, website: false, booking: false },
   ],
@@ -100,20 +107,43 @@ test('a good check goes to the engine once, signed the way the engine checks it,
   assert.equal(init.headers['X-Intake-Signature'], crypto.createHmac('sha256', SECRET).update(ts + '.' + init.body).digest('hex'));
 });
 
-test('the result page leads with the headline and the searches a month, lists only what to fix, and has no "Looks good" or "Not checked here"', async () => {
+test('the result page leads with the race and the searches a month, then each problem with what we do about it', async () => {
   installFetch();
   const { body } = await post(GOOD);
-  assert.match(body, /<h1>2 things are sending customers to someone else<\/h1>/);
+  assert.match(body, /<h1>8 businesses show up before you on Google Maps for &quot;hair salon&quot; in Buckeye, Arizona<\/h1><p class="lede">You&#39;re #9\. Here is what puts them ahead of you\.<\/p>/);
   assert.match(body, /<b>880<\/b> searches a month in Buckeye, Arizona for &ldquo;hair salon&rdquo; and &ldquo;hair salon near me&rdquo;/);
   assert.match(body, /What we found for Glow Studio in Buckeye, AZ, from Google Maps, AI answers, your Google listing and your website\./);
-  assert.match(body, /You show up #9 on Google Maps/);
-  assert.match(body, /<a href="\/guides\/get-more-google-reviews\/">How to fix it: Get more Google reviews<\/a>/);
+  assert.match(body, /<h2>What to fix, and what we do about it<\/h2>/);
+  assert.match(body, /<li><p class="check-problem">You have 4 Google reviews, rated 4\.8\. The nearby businesses below have about 30\.<\/p><p class="check-do"><b>What we do:<\/b> We answer every review in your voice\. <a href="\/review-response-service\/">Review response<\/a><\/p><\/li>/);
+  // A problem says what we do; the do-it-yourself guide is not offered beside it.
+  assert.doesNotMatch(body, /How to fix it/);
   assert.ok(body.indexOf('You show up #9') < body.indexOf('You have 4 Google reviews'));
   assert.doesNotMatch(body, /Looks good|Not checked here|Your hours are on your listing/);
   assert.match(body, /<p class="compare-note">We could not read your website home page, so we left it out\.<\/p>/);
   assert.match(body, /<a class="btn" href="\/start\/">Book a setup call<\/a>/);
   assert.match(body, /<meta name="viewport" content="width=device-width, initial-scale=1">/);
   assert.match(body, /<meta name="robots" content="noindex">/);
+});
+
+test('it ends with their first 90 days and the one price, before the setup call', async () => {
+  installFetch();
+  const { body } = await post(GOOD);
+  const plan = /<div class="check-plan">([\s\S]*?)<\/div><div class="check-book">/.exec(body);
+  assert.ok(plan, 'the plan, right before the call');
+  assert.match(plan[1], /<h2>Your first 90 days with Grid Pulse Media<\/h2>/);
+  assert.match(plan[1], /<h3>At setup<\/h3><ul><li>A setup call to learn your business, in your words\.<\/li><li>Your first 90-day plan, with every post written out for you to approve\.<\/li><\/ul>/);
+  assert.match(plan[1], /<h3>Every month<\/h3><ul><li>A reply to every review, in your voice\.<\/li>/);
+  assert.match(plan[1], /<b>\$999<\/b> one-time setup fee, then <b>\$999<\/b> a month\. Three months to start, then month to month\./);
+  installFetch({ answer: { ...ANSWER, check: { ...CHECK, plan: undefined } } });
+  assert.doesNotMatch((await post(GOOD)).body, /check-plan/);
+});
+
+test('only the site\'s own service pages become links, and each one exists', async () => {
+  for (const path of SERVICE_PATHS) assert.ok(existsSync('.' + path + 'index.html'), path);
+  installFetch({ answer: { ...ANSWER, check: { ...CHECK, findings: [{ key: 'x', area: 'google', state: 'fix', line: 'x', guide: null, does: 'We do <b>it</b>.', service: { title: 'Bad', path: '/evil/' } }] } } });
+  const { body } = await post(GOOD);
+  assert.match(body, /<b>What we do:<\/b> We do &lt;b&gt;it&lt;\/b&gt;\.<\/p>/);
+  assert.doesNotMatch(body, /href="\/evil\/"/);
 });
 
 test('the side by side table shows you first, then the three nearby, every cell labeled so it stacks on a phone', async () => {
@@ -124,9 +154,17 @@ test('the side by side table shows you first, then the three nearby, every cell 
   const rows = [...table[1].matchAll(/<tr( class="total")?><th scope="row">([^<]*)<\/th>([\s\S]*?)<\/tr>/g)];
   assert.deepEqual(rows.map((r) => r[2]), ['You', 'Salon Bella', 'Studio K', 'Fade &lt;Co&gt;']);
   assert.equal(rows[0][1], ' class="total"');
-  assert.match(rows[0][3], /<td data-label="Maps rank">#9<\/td><td data-label="Rating">4\.8<\/td><td data-label="Reviews">4<\/td><td data-label="Photos">10<\/td><td data-label="Website">Yes<\/td><td data-label="Online booking">No<\/td>/);
+  assert.match(rows[0][3], /<td data-label="Maps rank">#9<\/td><td data-label="Rating">4\.8<\/td><td data-label="Reviews">4<\/td><td data-label="New reviews, 90 days">2<\/td><td data-label="Answered">1 of 4<\/td><td data-label="Website">Yes<\/td>$/);
+  assert.match(rows[1][3], /<td data-label="New reviews, 90 days">20\+<\/td><td data-label="Answered">9 of 10<\/td>/);
+  assert.match(rows[2][3], /<td data-label="New reviews, 90 days">Not shown<\/td>/);
   assert.match(rows[3][3], /<td data-label="Rating">Not shown<\/td>/);
+  assert.match(table[1], /<th scope="col">New reviews, 90 days<\/th><th scope="col">Answered<\/th>/);
   assert.match(table[1], /Chains and directories are left out/);
+  // With no reviews read from Google's queue, the two columns are left out, not filled with "Not shown".
+  installFetch({ answer: { ...ANSWER, check: { ...CHECK, pace: null, rivals: CHECK.rivals.map(({ pace, ...r }) => r) } } });
+  const plain = (await post(GOOD)).body;
+  assert.doesNotMatch(plain, /New reviews, 90 days/);
+  assert.match(plain, /<td data-label="Photos">10<\/td><td data-label="Website">Yes<\/td><td data-label="Online booking">No<\/td>/);
 });
 
 test('a check with nothing to fix says so, and a check with no nearby businesses has no table', async () => {

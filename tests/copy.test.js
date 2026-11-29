@@ -119,7 +119,7 @@ test('the home page has a copyable, neutral prompt that lists every service in t
 test('every page states the one price: $999 a month plus a one-time $999 setup fee, and never "no setup fee"', () => {
   const files = [
     ...['content/pages', 'content/guides', 'content/legal'].flatMap((dir) => readdirSync(dir).filter((n) => n.endsWith('.md')).map((n) => `${dir}/${n}`)),
-    'index.html', 'start/index.html', 'check/index.html', 'scripts/build-guides.mjs',
+    'index.html', 'start/index.html', 'check/index.html', 'scripts/build-guides.mjs', 'api/check.js',
   ];
   const wrong = [];
   for (const file of files) {
