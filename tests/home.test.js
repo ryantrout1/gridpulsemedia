@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 // The home page leads with the outcome (Ryan, Nov 29 2026, Miloe plan claude/gpm-home-outcomes-plan.md).
 const home = readFileSync('index.html', 'utf8');
@@ -32,26 +32,116 @@ test('Sound familiar comes right after the hero, then How it works, pricing, que
   assert.deepEqual([...order].sort((a, b) => a - b), order);
 });
 
-test('How it works holds the sample day and the sample weekly note, check marks drawn', () => {
+// How it works (Ryan, Nov 30 2026; Miloe plan claude/gpm-how-it-works-plan.md): five steps, each with a sample picture
+// for one made-up business, so the plan and the website are shown, not just named.
+const howSteps = () => {
   const how = section('<section class="section" id="how"');
-  const samples = /<div class="how-samples">([\s\S]*)<\/div>\s*<\/div>\s*$/.exec(how);
-  assert.ok(samples, 'the samples sit inside How it works, after the steps');
-  assert.ok(how.indexOf('class="how-samples"') > how.lastIndexOf('class="step"'));
-  const s = samples[1];
-  assert.match(s, /<h3>You're busy running the business\. We handle the marketing\.<\/h3>/);
-  assert.match(s, /<h3>You'll always know what you paid for\.<\/h3>/);
-  const lanes = [...s.matchAll(/<div class="lane"><span class="lane-you">([^<]*)<\/span><span class="lane-us"><svg[\s\S]*?<\/svg> ([^<]*)<\/span><\/div>/g)].map((m) => [m[1], m[2]]);
-  assert.deepEqual(lanes, [
-    ['Open up and serve customers', "Today's post went out"],
-    ['Lunch rush', 'A comment answered'],
-    ['Close up and go home', 'Hours match everywhere'],
+  return [...how.matchAll(/<li class="how-step">([\s\S]*?)<\/li>\s*(?=<li class="how-step">|<\/ol>)/g)].map((m) => m[1]);
+};
+
+test('How it works has five steps, each with what the owner does and a sample picture', () => {
+  const how = section('<section class="section" id="how"');
+  assert.match(how, /<p class="how-note">The samples are for a made-up business, Willow Salon and Spa\.<\/p>/);
+  const steps = howSteps();
+  assert.deepEqual(steps.map((s) => text(/<h3>([\s\S]*?)<\/h3>/.exec(s)[1])), [
+    'A call, then your 90-day plan',
+    'Your website, built for you',
+    'It runs every week',
+    'You see what it brought in',
+    'Every 90 days, we plan again',
   ]);
-  const rows = [...s.matchAll(/<li><span>([^<]*)<\/span><i><\/i><b>([^<]*)<\/b><\/li>/g)].map((m) => [m[1], m[2]]);
-  assert.deepEqual(rows, [['Posts published', '3'], ['Comments answered', '2'], ['Details matching everywhere', 'Yes']]);
-  assert.match(text(s), /You approved it all ahead of time\. Then it just runs\./);
-  assert.match(text(s), /Every 90 days we plan the next quarter together, and you approve it first\./);
-  assert.match(css, /\.how-samples \.lane-us svg path \{ stroke-dashoffset: 0; \}/);
-  assert.match(css, /@media \(max-width: 820px\) \{ \.how-samples \{ grid-template-columns: minmax\(0, 1fr\); \} \}/);
+  assert.deepEqual(steps.map((s) => text(/<p class="your-part">([\s\S]*?)<\/p>/.exec(s)[1])), [
+    'Your part: one call, then read the plan and ask for changes. It arrives within a couple of days of paying.',
+    'Your part: look it over and ask for changes before anything goes live.',
+    'Your part: tell us when something changes, like new hours or an event.',
+    'Your part: read it.',
+    'Your part: one hour, then approve the next plan.',
+  ]);
+  for (const s of steps) assert.match(s, /<div class="how-pic">/);
+  const links = steps.map((s) => /<a class="how-more" href="(\/[a-z0-9-]+\/)">/.exec(s)?.[1] ?? null);
+  assert.deepEqual(links, ['/90-day-plan-faq/', '/local-business-website-design/', '/instagram-facebook-posting-service/', null, null]);
+  for (const l of links.filter(Boolean)) assert.ok(existsSync('.' + l + 'index.html'), l + ' is a page on the site');
+  assert.doesNotMatch(how, /how-samples|Lunch rush|class="lane|class="receipt|Posts published/);
+  assert.doesNotMatch(css, /\.how-samples|\.lanes \{|\.lane-us|\.receipt/);
+});
+
+test('step 1 shows a page of the plan: the goal, the campaigns and posts from one week', () => {
+  const s = howSteps()[0];
+  const rows = [...s.matchAll(/<li><span>([^<]*)<\/span><b>([^<]*)<\/b><\/li>/g)].map((m) => [m[1], m[2]]);
+  assert.deepEqual(rows, [
+    ['Goal', 'Fill Tuesday and Wednesday chairs'],
+    ['December', 'Holiday gift cards'],
+    ['January and February', 'New year, fresh color'],
+    ['Monday, carousel', '3 ways to keep color longer'],
+    ['Tuesday, Google post', 'Tuesday blowout special'],
+    ['Thursday, reel', 'A blowout in 30 seconds'],
+  ]);
+  assert.match(s, /Sample plan, winter quarter/);
+  assert.match(s, /From the week of January 4/);
+  assert.match(text(s), /Every week of the quarter is planned like this, plus 2 articles a month\./);
+});
+
+test('step 2 shows the website on a phone, matching the Google profile', () => {
+  const s = howSteps()[1];
+  assert.match(s, /<div class="phone"/);
+  assert.match(text(s), /Willow Salon and Spa/);
+  assert.match(text(s), /Book an appointment/);
+  assert.match(text(s), /Matches your Google profile/);
+  assert.match(text(s), /yours to keep/);
+  assert.match(text(s), /2 articles a month/);
+});
+
+// The sample week matches what the engine posts (ledger_entry, last 4 weeks to Nov 30 2026: Instagram and Facebook 3 to 7
+// a week, Google 1 to 2, LinkedIn only for a few) and its format rules (apps/engine/src/lib/formats/mix.ts: a Google
+// listing never takes a reel).
+test('step 3 is a sample week: four on Instagram, four on Facebook, two on Google, LinkedIn if you\'re on it', () => {
+  const s = howSteps()[2];
+  const table = /<table class="week">([\s\S]*?)<\/table>/.exec(s)[1];
+  assert.match(table, /<caption>A sample week<\/caption>/);
+  const rows = [...table.matchAll(/<tr( class="optional")?><th scope="row">([\s\S]*?)<\/th>([\s\S]*?)<\/tr>/g)].map((m) => {
+    const cells = [...m[3].matchAll(/<td( class="count")?>([\s\S]*?)<\/td>/g)];
+    const days = cells.filter((c) => !c[1]).map((c) => /class="fmt (reel|carousel|photo)"/.exec(c[2])?.[1] ?? null);
+    const count = cells.find((c) => c[1]);
+    return { name: text(m[2]), optional: !!m[1], days, count: count && text(count[2]) };
+  });
+  const tally = (r) => r.days.reduce((t, d) => (d ? { ...t, [d]: (t[d] ?? 0) + 1 } : t), {});
+  assert.deepEqual(rows.map((r) => [r.name, r.optional, r.days.length, tally(r), r.count]), [
+    ['Instagram', false, 7, { carousel: 1, reel: 2, photo: 1 }, '4'],
+    ['Facebook', false, 7, { carousel: 1, photo: 2, reel: 1 }, '4'],
+    ['Google', false, 7, { photo: 2 }, '2'],
+    ['LinkedIn, if you\'re on it', true, 7, { photo: 1, carousel: 1 }, '2'],
+  ]);
+  for (const f of ['Reel', 'Carousel', 'Photo']) assert.match(table, new RegExp('<span class="sr">' + f + '</span>'));
+  assert.match(text(s), /Same rhythm every week\. The topics change with your plan\./);
+  assert.match(text(s), /Reels come from your own videos\. Without them, those spots become photos and carousels\./);
+  assert.match(text(s), /Reel: a short video/);
+  assert.match(text(s), /Carousel: a few slides they swipe/);
+  assert.match(text(s), /Photo: one picture/);
+});
+
+// The labels are the engine's weekly note rows (apps/engine/src/lib/pulse/build.ts), so the sample cannot promise a
+// number the real note does not give.
+test('step 4 is a sample weekly note with what came in from Google, against the week before', () => {
+  const s = howSteps()[3];
+  const rows = [...s.matchAll(/<li><span>([^<]*)<\/span><b>([^<]*)<\/b>(?:<em>([^<]*)<\/em>)?<\/li>/g)].map((m) => [m[1], m[2], m[3] ?? null]);
+  assert.deepEqual(rows, [
+    ['Calls from your Google listing', '14', 'up from 9'],
+    ['Direction requests from your Google listing', '22', 'up from 18'],
+    ['Bookings from your Google listing', '6', 'up from 4'],
+    ['Website clicks from your Google listing', '41', 'up from 33'],
+    ['Posts that went out', '10', null],
+  ]);
+  assert.equal(4 + 4 + 2, Number(rows[4][1]), 'posts that went out is the sample week on Instagram, Facebook and Google');
+});
+
+test('step 5 shows the next quarter: what to keep, drop and try', () => {
+  const s = howSteps()[4];
+  const rows = [...s.matchAll(/<li class="(keep|drop|try)"><span>([^<]*)<\/span><b>([^<]*)<\/b><\/li>/g)].map((m) => [m[1], m[2], m[3]]);
+  assert.deepEqual(rows, [
+    ['keep', 'Keep', 'Tuesday blowout special'],
+    ['drop', 'Drop', 'Monday tip carousels, few saves'],
+    ['try', 'Try', 'Spring wedding hair'],
+  ]);
 });
 
 test('What changes follows Sound familiar, then the channels row, then How it works', () => {
@@ -105,12 +195,12 @@ test('the whole page runs hero, Sound familiar, What changes, channels, See wher
 test('See where you stand shows a labeled sample check in the check page\'s own tiles and map, and sends them to run theirs', () => {
   const sec = section('<section class="section see" id="see"');
   assert.match(sec, /<h2 id="see-title">See where you stand<\/h2>/);
-  assert.match(sec, /<span class="eyebrow" id="see-sample-label">Sample results for a made-up plumbing company<\/span>/);
+  assert.match(sec, /<span class="eyebrow" id="see-sample-label">Sample results for a made-up salon and spa<\/span>/);
   assert.match(sec, /Made-up numbers, to show what the check gives you\./);
   assert.match(sec, /<a class="btn" href="\/check\/">Run your free check<\/a>/);
   const tiles = [...sec.matchAll(/<li class="cr-tile( is-bad| is-good)?"><span class="cr-num">([^<]*)<\/span><span class="cr-label">([^<]*)<\/span><\/li>/g)].map((m) => [m[2], m[3]]);
   assert.deepEqual(tiles, [
-    ['#7', 'on Google Maps for &ldquo;plumber&rdquo;'],
+    ['#7', 'on Google Maps for &ldquo;hair salon&rdquo;'],
     ['4 of 25', 'spots around town where you are top 3'],
     ['1 of 4', 'AI answers name you'],
     ['3', 'new reviews in 90 days (the leader: 19)'],
