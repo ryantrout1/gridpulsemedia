@@ -162,7 +162,7 @@ const EVERY_MONTH = [
   ['Reviews: asked for, answered and shown', 'Included', [
     ['Marqii', 'https://marqii.com/pricing', '$100 to $375 a month for replies, plus a platform fee'],
     ['Reviewshake', 'https://reviewshake.com/pricing', 'From $249 a month, done for you'],
-    ['Birdeye', 'https://www.capterra.com/p/152997/BirdEye/pricing', 'Price by quote only'],
+    ['Birdeye', 'https://birdeye.com/pricing/', 'Price by quote only'],
   ]],
   ['Blog articles, 2 a month, tied to your plan', 'Included', [
     ['Verblio', 'https://verblio.com/pricing', 'About $320 for two 1,000-word posts, at $0.16 a word'],
