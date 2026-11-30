@@ -377,6 +377,7 @@ p { margin: 0; }
 .week abbr { text-decoration: none; }
 .week th[scope="row"] { text-align: left; font-weight: 600; }
 .week td { padding: 0; height: 34px; background: var(--cream); border-radius: 8px; }
+.week thead td { background: none; }
 .week td.count { background: none; text-align: center; font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--forest); }
 .ch { display: flex; align-items: center; gap: 8px; line-height: 1.2; }
 .ch svg { width: 18px; height: 18px; flex: none; }
@@ -398,6 +399,8 @@ p { margin: 0; }
   .week td, .fmt { height: 28px; }
   .fmt svg { width: 15px; height: 15px; }
   .note-rows li { grid-template-columns: minmax(0, 1fr) auto; }
+  .note-rows li { row-gap: 0; }
+  .note-rows span { grid-row: span 2; }
   .note-rows em { grid-column: 2; }
 }
 
