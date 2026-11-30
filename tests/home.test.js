@@ -132,6 +132,31 @@ test('See where you stand shows a labeled sample check in the check page\'s own 
   assert.match(css, /@media \(max-width: 900px\) \{ \.see-grid \{ grid-template-columns: minmax\(0, 1fr\); \} \}/);
 });
 
+// Where we keep you showing up (Ryan, Nov 30 2026; Miloe plan claude/gpm-channels-row-plan.md): each tile says what we
+// do there, in words the pricing table already promises; AI answers replaces More coming.
+test('each channel tile says what we do there, AI answers replaces More coming, and no note line follows', () => {
+  const sec = section('<section class="channels"');
+  const tiles = [...sec.matchAll(/<div class="channel">\s*<svg[\s\S]*?<\/svg>\s*<b>([^<]*)<\/b>\s*<span class="does">([^<]*)<\/span>\s*<\/div>/g)].map((m) => [m[1], m[2]]);
+  assert.deepEqual(tiles, [
+    ['Your website', 'Kept current, 2 articles a month'],
+    ['Google', 'Profile kept right, reviews answered, map rank tracked'],
+    ['Instagram', 'Posts, graphics and short videos to your plan'],
+    ['Facebook', 'Posts, graphics and short videos to your plan'],
+    ['LinkedIn', 'Posts written to your plan'],
+    ['Business directories', 'Same details on Apple Maps, Bing, Yelp and the rest'],
+    ['AI answers', 'Checked for your name and the right details'],
+  ]);
+  assert.equal((sec.match(/<div class="channel[" ]/g) || []).length, 7, 'seven tiles, no others');
+  assert.doesNotMatch(sec, /More coming|channel more|class="note"/);
+  assert.doesNotMatch(css, /\.channel\.more|\.channels \.note/);
+  assert.match(css, /\.channel \.does \{[^}]*color: var\(--muted\)/);
+});
+
+test('See where you stand lines its text up with the top of the sample card', () => {
+  assert.match(css, /\.see-grid \{[^}]*align-items: start;/);
+  assert.doesNotMatch(css, /\.see-grid \{[^}]*align-items: center;/);
+});
+
 // What this costs elsewhere (Ryan, Nov 30 2026; Miloe plan claude/gpm-pricing-vendors-plan.md): real companies and the
 // prices they publish, each read on the company's own page or its own Clutch listing on Nov 30 2026.
 const ONE_TIME = [
