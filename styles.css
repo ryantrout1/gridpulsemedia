@@ -304,19 +304,18 @@ p { margin: 0; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 4px;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 14px;
-  padding: 12px 10px;
+  padding: 16px 12px;
   text-align: center;
 }
 .channel svg { width: 28px; height: 28px; }
 .channel b { font-size: 16px; }
 .channel small { font-size: 14px; font-weight: 600; letter-spacing: 0.4px; color: var(--muted); }
-.channel.more { background: transparent; border: 1.5px dashed #A89C84; color: var(--muted); }
-.channels .note { margin-top: 20px; color: var(--muted); font-size: 17px; }
+.channel .does { font-size: 14px; line-height: 1.35; color: var(--muted); }
 
 /* Familiar */
 .familiar { background: var(--ink); color: var(--cream); }
@@ -386,7 +385,7 @@ p { margin: 0; }
 
 /* See where you stand: a sample check in the check page's own tiles and map */
 .see { background: var(--sand); }
-.see-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 48px; align-items: center; }
+.see-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 48px; align-items: start; }
 @media (max-width: 900px) { .see-grid { grid-template-columns: minmax(0, 1fr); } }
 .see-copy { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
 .see-sample { background: var(--cream); border: 1px solid var(--line); border-radius: 20px; padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 16px; min-width: 0; }
