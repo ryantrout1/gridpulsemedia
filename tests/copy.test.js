@@ -62,10 +62,10 @@ test('the plan leads the included list and the pricing section says it is built 
   const cards = [...home.matchAll(/<article class="inc-card">\s*<h3>([^<]*)<\/h3>/g)].map((m) => m[1]);
   assert.equal(cards[0], 'A marketing plan built around your goals');
   assert.match(home, /A marketing plan built around your goals for your online presence, checked every week and refreshed every quarter\./);
-  assert.match(home, /<th scope="row">Social posts, written to your plan<\/th>/);
-  assert.match(home, /<th scope="row">Blog articles, tied to your plan<\/th>/);
-  assert.match(home, /<th scope="row">All of it, planned around your goals, from one marketing company<\/th>/);
-  assert.match(home, /<td data-label=\"Typical cost elsewhere\">\$2,500 to \$7,500 a month<\/td><td data-label=\"With us\">\$999 a month<\/td>/);
+  assert.match(home, /<th scope="row">Social posts, graphics and short videos, written to your plan<\/th>/);
+  assert.match(home, /<th scope="row">Blog articles, 2 a month, tied to your plan<\/th>/);
+  assert.match(home, /<p>Everything above, done for you, from one plan built around your goals\./);
+  assert.match(home, /<td data-label="With us">\$999 a month, one plan<\/td>/);
   assert.doesNotMatch(home, /[–—]/);
 });
 
@@ -104,13 +104,16 @@ test('the home page has a copyable, neutral prompt that lists every service in t
   const box = /<div class="diy-check"[\s\S]*?<h3 id="diy-title">Check our numbers yourself<\/h3>[\s\S]*?<pre class="diy-prompt" id="diy-prompt">([\s\S]*?)<\/pre>[\s\S]*?<button type="button" class="btn btn-sm copy-btn" data-copy="diy-prompt" hidden>Copy the question<\/button>/.exec(home);
   assert.ok(box, 'the box, prompt and copy button are there');
   const prompt = box[1];
-  for (const item of ['A custom website, built and set up', 'Keeping the website current', 'Social media posts written to a marketing plan',
-    'Local SEO, including managing our Google Business Profile', 'Blog articles tied to the plan', 'A marketing plan for our whole online presence']) {
+  for (const item of ['A custom website, built and set up', 'Keeping the website current', 'Social media posts, graphics and short videos written to a marketing plan',
+    'Local SEO, including managing our Google Business Profile and directory listings', 'Asking for, answering and showing customer reviews',
+    'Two blog articles a month tied to the plan', 'A marketing plan for our whole online presence']) {
     assert.ok(prompt.includes(item), item);
   }
   assert.match(prompt, /^I run an established business/);
   assert.match(prompt, /Start with a short summary/);
   assert.match(prompt, /in the US/);
+  assert.match(prompt, /name real US companies that publish their prices/);
+  assert.match(prompt, /setup fees and contract lengths/);
   assert.doesNotMatch(prompt, /small business|Buckeye|Arizona|Phoenix|West Valley|Grid Pulse|\$/i);
   assert.doesNotMatch(prompt, /[<>&]|[‒–—―]/);
   assert.ok(home.indexOf('class="diy-check"') > home.indexOf('class="compare"'), 'it sits under the cost table');

@@ -16,10 +16,10 @@ test('every page template has a viewport meta tag', () => {
 test('the cost table stacks on phones instead of scrolling sideways, and every cell has a label', () => {
   assert.doesNotMatch(css, /\.compare table \{ min-width: 560px; \}/);
   assert.match(css, /@media \(max-width: 640px\) \{[^@]*\.compare td::before \{ content: attr\(data-label\)/);
-  const cells = [...home.matchAll(/<tr[^>]*><th scope="row">[^<]*<\/th>(<td[^>]*>)[^<]*<\/td>(<td[^>]*>)/g)];
-  assert.equal(cells.length, 6);
+  const cells = [...home.matchAll(/<tr[^>]*><th scope="row">[^<]*<\/th>(<td[^>]*>)[\s\S]*?<\/td>(<td[^>]*>)/g)];
+  assert.equal(cells.length, 8);
   for (const [, a, b] of cells) {
-    assert.equal(a, '<td data-label="Typical cost elsewhere">');
+    assert.equal(a, '<td class="who" data-label="Who sells it">');
     assert.equal(b, '<td data-label="With us">');
   }
 });

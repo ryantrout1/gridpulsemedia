@@ -132,6 +132,100 @@ test('See where you stand shows a labeled sample check in the check page\'s own 
   assert.match(css, /@media \(max-width: 900px\) \{ \.see-grid \{ grid-template-columns: minmax\(0, 1fr\); \} \}/);
 });
 
+// What this costs elsewhere (Ryan, Nov 30 2026; Miloe plan claude/gpm-pricing-vendors-plan.md): real companies and the
+// prices they publish, each read on the company's own page or its own Clutch listing on Nov 30 2026.
+const ONE_TIME = [
+  ['Website, built', 'In your $999 setup', [
+    ["Jamie's Design", 'https://jamiesdesign.squarespace.com/website-design-and-hosting-services', '$2,500 to design, build and set up'],
+    ['Oneupweb', 'https://www.oneupweb.com/pricing/', '$35,000 to $40,000 for a smaller site'],
+  ]],
+  ['Setup and contract', '$999 once, then 3 months and month to month', [
+    ['BrightLocal', 'https://www.brightlocal.com/learn/local-seo/management/local-seo-services/', '$0 setup, 12-month campaign'],
+    ['Cube Creative', 'https://cubecreative.design/pricing', '$0 setup, 1-year agreement that renews'],
+    ['Oneupweb', 'https://www.oneupweb.com/pricing/', '$500 or $1,000 setup for ads, 12-month SEO agreements'],
+  ]],
+];
+const EVERY_MONTH = [
+  ['Website, kept current', 'Included', [
+    ['WP Buffs', 'https://wpbuffs.com/pricing', '$89 to $359 a month'],
+    ['Redefine Web', 'https://redefineweb.com/blog/best-small-business-website-design-packages-compare/', '$199 to $499 a month'],
+  ]],
+  ['Social posts, graphics and short videos, written to your plan', 'Included', [
+    ['LYFE Marketing', 'https://clutch.co/profile/lyfe-marketing/smm-package', '$750 to $1,150 a month for 12 to 40 posts'],
+    ['Moonshot Social', 'https://clutch.co/profile/moonshot-social-media-seo-london-ontario/smm-package', '$900 to $2,700 a month for 24 to 72 posts'],
+    ['Lasting Media', 'https://clutch.co/profile/lasting-media/smm-package', '$3,000 to $7,500 a month'],
+  ]],
+  ['Local SEO: Google profile, listings, map rank and AI answers', 'Included', [
+    ['Whitespark', 'https://whitespark.ca/localspark-local-seo-service', '$499 a month, $0 setup, no lock-in'],
+    ['BrightLocal', 'https://www.brightlocal.com/learn/local-seo/management/local-seo-services/', '$499 to $1,299 a month'],
+  ]],
+  ['Reviews: asked for, answered and shown', 'Included', [
+    ['Marqii', 'https://marqii.com/pricing', '$100 to $375 a month for replies, plus a platform fee'],
+    ['Reviewshake', 'https://reviewshake.com/pricing', 'From $249 a month, done for you'],
+    ['Birdeye', 'https://www.capterra.com/p/152997/BirdEye/pricing', 'Price by quote only'],
+  ]],
+  ['Blog articles, 2 a month, tied to your plan', 'Included', [
+    ['Verblio', 'https://verblio.com/pricing', 'About $320 for two 1,000-word posts, at $0.16 a word'],
+    ['Content Cucumber', 'https://www.contentcucumber.com/pricing', '$590 a month'],
+    ['Embarque', 'https://www.embarque.io/seo-services/premium-monthly-seo-services-packages', '$1,500 a month, for 3 months or more'],
+  ]],
+];
+const dollars = (s) => Number(s.replace(/,/g, ''));
+
+test('the cost table runs one time, then every month, then the cheapest of each added up, each row with real companies', () => {
+  const box = home.slice(at('<div class="compare">'), at('<div class="diy-check"'));
+  assert.match(box, /<h3>What this costs elsewhere<\/h3>\s*<p class="compare-lede">Real companies and the prices they publish\. Click a name to check it yourself\.<\/p>/);
+  assert.match(box, /<h4 class="compare-part">1\. Buy it piece by piece<\/h4>/);
+  assert.match(box, /<thead><tr><th scope="col">What you need<\/th><th scope="col">Who sells it, and for how much<\/th><th scope="col">With us<\/th><\/tr><\/thead>/);
+  const body = /<tbody>([\s\S]*?)<\/tbody>/.exec(box)[1];
+  const groups = [...body.matchAll(/<tr class="group"><th scope="rowgroup" colspan="3">([^<]*)<\/th><\/tr>/g)].map((m) => m[1]);
+  assert.deepEqual(groups, ['One time', 'Every month']);
+  const rows = [...body.matchAll(/<tr( class="total")?><th scope="row">([^<]*)<\/th><td class="who" data-label="Who sells it">([\s\S]*?)<\/td><td data-label="With us">([^<]*)<\/td><\/tr>/g)];
+  assert.equal(rows.length, 8);
+  assert.ok(body.indexOf('Every month') > body.indexOf(ONE_TIME.at(-1)[0]) && body.indexOf('Every month') < body.indexOf(EVERY_MONTH[0][0]));
+  const want = [...ONE_TIME, ...EVERY_MONTH];
+  const lows = [];
+  want.forEach(([need, withUs, vendors], i) => {
+    const [, total, name, who, us] = rows[i];
+    assert.equal(total, undefined, need);
+    assert.equal(name, need);
+    assert.equal(us, withUs, need);
+    const items = [...who.matchAll(/<li( data-low="(\d+)")?><a href="([^"]+)" target="_blank" rel="noopener">([^<]+)<\/a> ([^<]+)<\/li>/g)];
+    assert.match(who, /^<ul class="vendors">[\s\S]*<\/ul>$/, need);
+    assert.deepEqual(items.map((m) => [m[4], m[3], m[5]]), vendors, need);
+    const monthly = i >= ONE_TIME.length;
+    for (const m of items) {
+      const first = /\$([\d,]+)/.exec(m[5]);
+      if (monthly && first) assert.equal(m[2], String(dollars(first[1])), `${need}: ${m[4]} carries its lowest price`);
+      if (!monthly || !first) assert.equal(m[2], undefined, `${need}: ${m[4]} carries no price to add up`);
+    }
+    if (monthly) lows.push(Math.min(...items.filter((m) => m[2]).map((m) => Number(m[2]))));
+  });
+  const sum = lows.reduce((a, b) => a + b, 0);
+  const [, total, name, who, us] = rows[7];
+  assert.equal(total, ' class="total"');
+  assert.equal(name, 'Cheapest of each, added up');
+  assert.equal(who, `At least $${(Math.floor(sum / 50) * 50).toLocaleString('en-US')} a month from five companies, plus building the website`);
+  assert.equal(us, '$999 a month, one plan');
+});
+
+test('then one company that bundles it, then Grid Pulse Media, then where the prices come from', () => {
+  const box = home.slice(at('<div class="compare">'), at('<div class="diy-check"'));
+  assert.ok(box.indexOf('2. Or one company that bundles it') > box.indexOf('</table>'));
+  const bundles = [...box.matchAll(/<article class="bundle"><h5><a href="([^"]+)" target="_blank" rel="noopener">([^<]+)<\/a><\/h5><p>([^<]+)<\/p><\/article>/g)].map((m) => [m[2], m[1], m[3]]);
+  assert.deepEqual(bundles, [
+    ['Cube Creative', 'https://cubecreative.design/pricing', 'From $1,500 a month. Website included. 1-year agreement that renews.'],
+    ['The Media Captain', 'https://www.themediacaptain.com/services/marketing', '$1,000 to $5,000+ a month. Website not included. No long-term contract.'],
+    ['Thryv', 'https://www.thryv.com/?p=94393', 'Software from $244 a month plus an onboarding fee. 6 months to start.'],
+  ]);
+  assert.match(box, /<h4 class="compare-part">2\. Or one company that bundles it<\/h4>\s*<div class="bundles">/);
+  assert.match(box, /<h4 class="compare-part">3\. Or here<\/h4>\s*<div class="bundle bundle-us"><div class="bundle-head"><span>Grid Pulse Media<\/span><span>\$999 a month, \$999 setup<\/span><\/div><p>Everything above, done for you, from one plan built around your goals\. Website included and yours to keep\. Three months, then month to month\.<\/p><\/div>/);
+  assert.match(box, /<p class="compare-note">Prices from each company's own page or listing, checked November 2026\. Yours will vary\.<\/p>/);
+  assert.doesNotMatch(home, /pricing guides|Sources: <a/);
+  assert.match(css, /\.bundles \{ display: grid; grid-template-columns: repeat\(auto-fit, minmax\(min\(100%, 220px\), 1fr\)\);/);
+  assert.match(css, /@media \(max-width: 640px\) \{[^@]*\.compare td\.who \{ display: block; text-align: left; \}/);
+});
+
 test('the home page has no long dashes and names no town or client', () => {
   assert.doesNotMatch(home, /[‒–—―]/);
   assert.doesNotMatch(home, /Buckeye|West Valley|small business/i);
