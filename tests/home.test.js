@@ -150,6 +150,7 @@ test('each channel tile says what we do there, AI answers replaces More coming, 
   assert.doesNotMatch(sec, /More coming|channel more|class="note"/);
   assert.doesNotMatch(css, /\.channel\.more|\.channels \.note/);
   assert.match(css, /\.channel \.does \{[^}]*color: var\(--muted\)/);
+  assert.match(css, /@media \(max-width: 480px\) \{\s*\.channel \{ display: grid; grid-template-columns: 28px minmax\(0, 1fr\);[^}]*text-align: left;/, 'on small phones the icon sits beside the words');
 });
 
 test('See where you stand lines its text up with the top of the sample card', () => {
