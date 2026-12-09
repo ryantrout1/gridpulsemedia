@@ -87,3 +87,11 @@ test('the page uses no em or en dashes and names no client', () => {
   assert.doesNotMatch(html, /[‒–—―]/);
   assert.doesNotMatch(html, /Ironstone|51 Flats|Fifty One|Megan|Tulsa/i);
 });
+
+// Photos and a sample listing in the hero (Ryan, Dec 9 2026): the made-up Cedar Park Apartments, labeled as a sample.
+test('the hero shows a building photo with a labeled sample listing, and the owners block has a photo', () => {
+  assert.match(html, /<div class="pm-pic" role="img" aria-label="Sample: a made-up community, Cedar Park Apartments/);
+  assert.match(html, /<span class="hp-tag" aria-hidden="true">Sample: a made-up community<\/span>/);
+  assert.match(html, /<img src="https:\/\/images\.unsplash\.com\/photo-[^"]+" alt="" width="1100"/);
+  assert.match(html, /<img class="pm-owners-pic" src="https:\/\/images\.unsplash\.com\/photo-/);
+});
