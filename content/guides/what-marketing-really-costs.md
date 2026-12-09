@@ -6,6 +6,10 @@ date: "2026-10-06"
 topic: hiring
 minutes: 20
 keywords: "price, pricing, budget, how much, cost of marketing, agency, hire"
+type: explainer
+updated: "2026-12-09"
+takeaways: ["Marketing costs show up in four places: your own time, tools, someone to do it, and photos.", "Your own time is a cost even when no money changes hands, and it is usually the biggest.", "A post tool helps with a task, but it does not plan your quarter or fix your listings.", "Add up your own numbers on one sheet of paper before you decide."]
+faqs: [{"question": "Is doing my own marketing free?", "answer": "No. Writing, posting and answering messages take hours, and hours are a cost even when no money changes hands."}, {"question": "Is a cheap post tool enough?", "answer": "It can be, if you already write your posts and just need them to go out on time. Most do not plan your quarter, fix your Google profile and listings, or answer to anyone when something stops working."}, {"question": "Do I need a professional photographer?", "answer": "Not usually. Phone photos can be enough. A clear, honest picture of your place or your work works harder than a polished stock image."}, {"question": "What does Grid Pulse Media charge?", "answer": "$999 a month, plus a one-time $999 setup fee. Start with three months, and after that it is month to month."}]
 ---
 
 # What Marketing Really Costs for a Local Business
@@ -36,12 +40,16 @@ Some owners should use one, and they will do fine. If you already write your pos
 
 ## Add it up for your business
 
-Take ten minutes with a sheet of paper:
+Take ten minutes with a sheet of paper and fill in one line for each:
 
-1. How many hours a month do you spend on marketing, and what is an hour of your time worth?
-2. What do you pay each month for scheduling, design or listing tools?
-3. What do you pay anyone else to help?
-4. What would it cost to have each piece done right?
+| Where it goes | What to write down |
+|---|---|
+| Your own time | How many hours a month you spend on marketing, and what an hour of your time is worth |
+| Tools | What you pay each month for scheduling, design or listing tools |
+| Someone to do it | What you pay anyone else to help |
+| Photos | Whether you have real, recent photos, or what it would take to get them |
+
+Then ask one more question: what would it cost to have each piece done right?
 
 Be honest about the first one. It is usually the biggest.
 

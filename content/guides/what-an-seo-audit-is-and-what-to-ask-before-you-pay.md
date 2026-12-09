@@ -6,6 +6,10 @@ date: "2026-10-08"
 topic: hiring
 minutes: 20
 keywords: "seo, audit, agency, hire, scam, report, website audit, seo company"
+type: explainer
+updated: "2026-12-09"
+takeaways: ["An SEO audit is a checklist review of your website and listings. The report is the cheap part; the fixing is what matters.", "An audit is not a result, not a ranking and not instant.", "Before you pay, ask what you get, who makes the fixes, what changes each month, what is measured and what you own if you stop.", "You can check the biggest local problems yourself in about 10 minutes."]
+faqs: [{"question": "What does an SEO audit check?", "answer": "Things like page titles and descriptions, whether pages work on a phone, broken links, whether each service has a page, whether your name, address and phone match across the internet, and whether Google can read your pages."}, {"question": "Can an audit guarantee me a first place ranking?", "answer": "No. Google has said nobody can promise a first place ranking. Be wary of a guaranteed ranking or a guaranteed number of customers."}, {"question": "How long until SEO changes show up?", "answer": "Google says some changes show up in a few hours and others can take several months, and suggests waiting a few weeks before deciding whether a change helped."}, {"question": "What should I leave to someone else?", "answer": "Technical problems, such as pages Google cannot read, server settings and site speed. Send those to whoever built your site and ask what it will cost."}]
 ---
 
 # What an SEO Audit Is, and What to Ask Before You Pay for One
