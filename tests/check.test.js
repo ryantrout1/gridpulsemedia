@@ -467,3 +467,24 @@ test('the competitors they name go to the engine and sit first in the table, mar
   assert.match(body, /<h2>You and the businesses you compete with<\/h2><p class="compare-note">The ones you named first, then the rest from your own Google Maps search/);
   assert.match(body, /<th scope="row">Nash Powersports - Phoenix <span class="compare-note">\(you named\)<\/span><\/th><td data-label="Maps rank">Not in top 100<\/td>/);
 });
+
+// Miloe plan: claude/competitor-gaps-plan.md, Phase 2 (criterion 7): the four v5 cards and their numbers.
+test('the v5 cards name AI tools reading the site, business details for AI, Instagram posts and the review score', async () => {
+  const site = { url: 'https://glow.com/', read: true, https: true, phoneReady: true, phones: [], instagram: true, facebook: false, answerBlocked: ['OAI-SearchBot', 'PerplexityBot'], markup: [], instagramAccount: 'glow.studio' };
+  const instagram = { handle: 'glow.studio', followers: 812, posts30: 1, lastDays: 12, read: 25 };
+  const reviewScore = { total: 19, parts: [{ key: 'sentiment', label: 'Stars', points: 18, words: 'x' }, { key: 'recency', label: 'Fresh reviews', points: 0, words: 'x' }, { key: 'replies', label: 'Replies', points: 0, words: 'x' }, { key: 'consistency', label: 'Same details everywhere', points: 1, words: 'x' }] };
+  const fix = (key, area, line) => ({ key, area, state: 'fix', line, guide: null, does: 'We build your website as part of setup, matching your Google listing.', service: { title: 'Local business website design', path: '/local-business-website-design/' } });
+  const findings = [
+    ...CHECK.findings,
+    fix('ai_crawlers', 'ai', "Your website tells ChatGPT search and Perplexity not to read it, so those tools can't use your pages when they answer."),
+    fix('ai_markup', 'ai', "Your home page doesn't spell out your business name, phone and address in the form search engines and AI tools read."),
+    fix('instagram_activity', 'social', 'Your Instagram (@glow.studio) posted 1 time in the last 30 days. About once a week keeps you in front of the people who follow you.'),
+    fix('review_score', 'google', 'Your review score is 19 out of 100. What holds it down most: fresh reviews. 0 new Google reviews in the last 90 days, against a goal of 1 (what nearby businesses get).'),
+  ];
+  installFetch({ answer: { ...ANSWER, check: { ...CHECK, version: 5, site, instagram, reviewScore, findings } } });
+  const { body } = await post(GOOD);
+  assert.match(body, /<h3>AI tools reading your site<\/h3><span class="cr-stat">2 blocked<\/span>/);
+  assert.match(body, /<h3>Business details for AI<\/h3><span class="cr-stat">Missing<\/span>/);
+  assert.match(body, /<h3>Instagram posts<\/h3><span class="cr-stat">1 in 30 days<\/span>/);
+  assert.match(body, /<h3>Review score<\/h3><span class="cr-stat">19 of 100<\/span>/);
+});

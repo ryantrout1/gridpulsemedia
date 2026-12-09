@@ -151,6 +151,8 @@ const TITLES = {
   listing_missing: 'Google listing', maps_rank: 'Google Maps rank', ai: 'AI answers', review_pace: 'New reviews', reviews: 'Total reviews',
   review_replies: 'Answering reviews', google_posts: 'Posts on Google', photos: 'Photos', no_website: 'Website', listing_website: 'Website on your listing',
   review_themes: 'What reviews say', site_speed: 'Speed on a phone', directories: 'Directory listings', map_reach: 'Across town', organic: 'Regular Google results', hours: 'Hours', listing_phone: 'Phone on your listing', https: 'Secure website', phone_ready: 'Website on a phone', site_phone: 'Phone number match', social: 'Instagram and Facebook',
+  // v5 (Miloe plan: claude/competitor-gaps-plan.md, Phase 2).
+  ai_crawlers: 'AI tools reading your site', ai_markup: 'Business details for AI', instagram_activity: 'Instagram posts', review_score: 'Review score',
 };
 
 function middle(values) {
@@ -212,6 +214,19 @@ function statFor(f, check) {
     }
     case 'map_reach': return check.grid && typeof check.grid.top3 === 'number' ? check.grid.top3 + ' of ' + check.grid.answered + ' spots' : null;
     case 'organic': return check.organic ? (typeof check.organic.rank === 'number' ? '#' + check.organic.rank : 'Not in top 20') : null;
+    case 'ai_crawlers': {
+      const blocked = check.site && Array.isArray(check.site.answerBlocked) ? check.site.answerBlocked.length : null;
+      return blocked ? blocked + ' blocked' : null;
+    }
+    case 'ai_markup': {
+      const nodes = check.site && Array.isArray(check.site.markup) ? check.site.markup : null;
+      if (!nodes) return null;
+      if (!nodes.length) return 'Missing';
+      if (!nodes.some((n) => n && (n.telephone || n.street))) return 'No phone or address';
+      return f.state === 'fix' ? 'Differs' : 'Matches';
+    }
+    case 'instagram_activity': return check.instagram && typeof check.instagram.posts30 === 'number' ? check.instagram.posts30 + ' in 30 days' : null;
+    case 'review_score': return check.reviewScore && typeof check.reviewScore.total === 'number' ? check.reviewScore.total + ' of 100' : null;
     default: return null;
   }
 }
