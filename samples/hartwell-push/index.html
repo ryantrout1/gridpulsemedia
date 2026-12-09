@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hartwell Injury Law | Sample design by Grid Pulse Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #0e0f10; --ink-2: #1b1d1f; --paper: #f4f1ea; --loud: #ff5b2e; --loud-2: #ff7a52; --muted: #9a9890; --line: rgba(255,255,255,.16); --display: "Big Shoulders Display", Impact, sans-serif; --body: "Work Sans", system-ui, sans-serif; --ease: cubic-bezier(.16,1,.3,1); }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ink); color: var(--paper); font: 400 1.125rem/1.55 var(--body); overflow-x: clip; }
+:focus-visible { outline: 4px solid var(--loud); outline-offset: 3px; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 900; line-height: .9; letter-spacing: 0; text-wrap: balance; }
+p { margin: 0; }
+img { display: block; max-width: 100%; }
+.wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 56px); }
+.btn { display: inline-flex; align-items: center; min-height: 56px; padding: 0 24px; border: 3px solid var(--loud); background: var(--loud); color: var(--ink); font: 600 1.0625rem/1 var(--body); text-decoration: none; cursor: pointer; transition: transform .2s var(--ease), background .2s; }
+.btn:hover { background: var(--loud-2); transform: translateY(-2px); }
+.btn--line { background: transparent; color: var(--paper); border-color: var(--paper); }
+.btn--line:hover { background: var(--paper); color: var(--ink); }
+
+/* bar */
+.bar { position: absolute; inset: 0 0 auto; z-index: 5; }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 84px; border-bottom: 2px solid var(--line); }
+.mark { display: inline-flex; align-items: baseline; gap: 10px; text-decoration: none; }
+.mark b { font: 900 1.9rem/1 var(--display); letter-spacing: .02em; text-transform: uppercase; }
+.mark span { font-size: .8125rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--loud); }
+.nav { display: flex; align-items: center; gap: 28px; }
+.nav a:not(.btn) { font-weight: 600; text-decoration: none; }
+.nav .btn { min-height: 46px; font-size: .9375rem; }
+
+/* hero */
+.hero { position: relative; isolation: isolate; min-height: 100svh; display: flex; align-items: flex-end; padding: 140px 0 72px; overflow: hidden; }
+.hero__photo { position: absolute; inset: -6%; z-index: -2; background: url("https://images.unsplash.com/photo-1780445333332-3abb7dde9ad1?auto=format&fit=crop&w=2200&q=70") center 35% / cover; filter: grayscale(1) contrast(1.25) brightness(.55); animation: drift 30s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: scale(1.02) translateX(0); } to { transform: scale(1.12) translateX(-2%); } }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgba(14,15,16,.94) 0%, rgba(14,15,16,.7) 46%, rgba(14,15,16,.35) 100%); }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--loud); transform-origin: left; animation: wipe 1.4s .3s var(--ease) both; }
+@keyframes wipe { from { transform: scaleX(0); } }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 64px; align-items: end; }
+.hero h1 { font-size: clamp(4rem, 1rem + 8vw, 9.5rem); max-width: 7ch; }
+.hero h1 .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .04em; }
+.hero h1 .w > span { display: inline-block; animation: up .9s var(--ease) both; animation-delay: calc(var(--i) * 110ms + 150ms); }
+.hero h1 em { font-style: normal; color: var(--loud); }
+@keyframes up { from { transform: translateY(105%); } }
+.lead { margin-top: 26px; max-width: 32ch; font-size: 1.3125rem; font-weight: 600; animation: fade 1s .8s both; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; animation: fade 1s 1s both; }
+@keyframes fade { from { opacity: 0; transform: translateY(14px); } }
+.against { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--paper); perspective: 900px; }
+.against li { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 3px solid var(--paper); animation: flip .8s var(--ease) both; animation-delay: calc(var(--i) * 120ms + 500ms); transform-origin: 50% 100%; }
+@keyframes flip { from { opacity: 0; transform: rotateX(-80deg); } }
+.against b { font: 900 clamp(2.25rem, 1rem + 3.2vw, 4.4rem)/.95 var(--display); transition: color .25s, transform .35s var(--ease); }
+.against span { font-weight: 600; color: var(--muted); text-align: end; transition: color .25s; }
+.against li:hover b { color: var(--loud); transform: translateX(10px); }
+.against li:hover span { color: var(--paper); }
+.against li.is-lit b { color: var(--loud); }
+
+/* ticker */
+.ticker { background: var(--loud); color: var(--ink); overflow: hidden; border-block: 3px solid var(--ink); }
+.ticker__track { display: flex; width: max-content; animation: run 38s linear infinite; }
+.ticker span { padding: 16px 28px; font: 900 1.6rem/1 var(--display); text-transform: uppercase; white-space: nowrap; }
+.ticker span::after { content: "/"; margin-left: 56px; opacity: .45; }
+@keyframes run { to { transform: translateX(-50%); } }
+
+/* who */
+.sect { padding-block: clamp(88px, 10vw, 136px); }
+.sect h2 { font-size: clamp(2.6rem, 1rem + 4vw, 5.2rem); max-width: 16ch; }
+.targets { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.target { position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: 12px; padding: 28px; border: 2px solid var(--line); background: var(--ink-2); overflow: hidden; transition: border-color .3s, transform .4s var(--ease); }
+.target::before { content: ""; position: absolute; inset: 0; background: var(--loud); transform: translateY(101%); transition: transform .45s var(--ease); z-index: 0; }
+.target > * { position: relative; z-index: 1; }
+.target:hover { transform: translateY(-6px); border-color: var(--loud); }
+.target:hover::before { transform: none; }
+.target:hover, .target:hover h3, .target:hover p, .target:hover .go { color: var(--ink); }
+.target .num { font: 900 1rem/1 var(--display); color: var(--loud); letter-spacing: .1em; }
+.target:hover .num { color: var(--ink); }
+.target h3 { font-size: 2rem; font-weight: 700; line-height: 1; }
+.target p { color: #c9c6bd; }
+.go { justify-self: start; min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+
+/* results */
+.results { background: var(--paper); color: var(--ink); }
+.results h2 { color: var(--ink); }
+.res { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.res li { display: grid; gap: 10px; padding-top: 18px; border-top: 4px solid var(--ink); }
+.res b { font: 900 clamp(3rem, 1rem + 3.4vw, 5rem)/.9 var(--display); color: var(--ink); }
+.res b i { font-style: normal; color: var(--loud); }
+.res span { color: #47463f; font-weight: 600; }
+.res-note { margin-top: 28px; color: #6b6960; font-size: .9375rem; }
+
+/* start */
+.start__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 64px; align-items: start; }
+.start__grid > div > p { margin-top: 16px; font-size: 1.25rem; color: #c9c6bd; max-width: 26ch; }
+.form { display: grid; gap: 24px; padding: 36px; border: 2px solid var(--line); background: var(--ink-2); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips p { width: 100%; margin-bottom: 8px; font: 900 1.75rem/1 var(--display); }
+.chip { min-height: 52px; padding: 0 16px; border: 2px solid var(--line); background: transparent; color: var(--paper); font: 600 1rem/1.2 var(--body); cursor: pointer; transition: background .2s, border-color .2s, transform .15s; }
+.chip:hover { border-color: var(--loud); }
+.chip[aria-pressed="true"] { background: var(--loud); border-color: var(--loud); color: var(--ink); transform: scale(1.03); }
+.fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; }
+.fields label { font-weight: 600; }
+.fields input { width: 100%; min-height: 52px; padding: 12px 16px; border: 2px solid var(--line); background: var(--ink); color: var(--paper); font: 400 1.0625rem var(--body); }
+.fields div { display: grid; gap: 6px; }
+
+/* lawyers */
+.lawyers { background: var(--loud); color: var(--ink); }
+.lawyers h2 { color: var(--ink); }
+.lawyers .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: end; }
+.lawyers p { font-size: 1.25rem; }
+.lawyers .btn { margin-top: 20px; background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+.foot { padding-block: 56px; color: var(--muted); font-size: .9375rem; }
+.foot .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.foot b { color: var(--paper); display: block; }
+
+.rise { opacity: 0; transform: translateY(34px); transition: opacity .8s, transform .9s var(--ease); }
+.rise.is-in { opacity: 1; transform: none; }
+.sample-tag { position: fixed; left: 16px; bottom: 16px; z-index: 9; margin: 0; background: var(--paper); color: var(--ink); font: 600 13px var(--body); padding: 8px 14px; border-radius: 999px; }
+
+@media (max-width: 64rem) { .hero__grid, .start__grid, .lawyers .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; } .targets { grid-template-columns: repeat(2, minmax(0, 1fr)); } .res { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .nav a:not(.btn) { display: none; } .targets, .foot .wrap, .fields { grid-template-columns: minmax(0, 1fr); } .form { padding: 22px; } .mark span { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rise { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top"><b>Hartwell</b><span>Injury Law</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#who">Who we take on</a>
+      <a href="#lawyers">For lawyers</a>
+      <a class="btn" href="#start">Call 1-888-555-0142</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__photo" role="img" aria-label="Stone columns of a courthouse"></div>
+    <div class="wrap hero__grid">
+      <div>
+        <h1 id="hero-title"><span class="w"><span style="--i:0">We</span></span> <span class="w"><span style="--i:1">don't</span></span> <span class="w"><span style="--i:2">settle</span></span> <span class="w"><span style="--i:3"><em>quietly.</em></span></span></h1>
+        <p class="lead">Catastrophic injury trial lawyers, taking on hospitals, airlines and the companies that cut corners.</p>
+        <div class="actions">
+          <a class="btn" href="#start">Tell us what happened</a>
+          <a class="btn btn--line" href="#start">Call 1-888-555-0142</a>
+        </div>
+      </div>
+      <ol class="against" aria-label="Who we take on">
+        <li style="--i:0"><b>Hospitals</b><span>Pressure injuries</span></li>
+        <li style="--i:1"><b>Airlines</b><span>Broken wheelchairs</span></li>
+        <li style="--i:2"><b>Suppliers</b><span>Chairs and repairs</span></li>
+        <li style="--i:3"><b>Product makers</b><span>Defects</span></li>
+        <li style="--i:4"><b>Drivers</b><span>Wrecks</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker__track">
+    <span>Pressure injuries</span><span>Airline wheelchair damage</span><span>Truck wrecks</span><span>Defective products</span><span>Medical negligence</span><span>Turned away at the door</span>
+    <span>Pressure injuries</span><span>Airline wheelchair damage</span><span>Truck wrecks</span><span>Defective products</span><span>Medical negligence</span><span>Turned away at the door</span>
+  </div></div>
+
+  <section class="sect wrap" id="who" aria-labelledby="who-title">
+    <h2 id="who-title" class="rise">Who we take on.</h2>
+    <ul class="targets">
+      <li class="target rise"><span class="num">01</span><h3>Hospitals and care facilities</h3><p>Pressure injuries that start during a stay and should never have happened.</p><a class="go" href="#start" data-pick="pressure">Tell us about a pressure injury</a></li>
+      <li class="target rise"><span class="num">02</span><h3>Airlines</h3><p>A wheelchair damaged, lost or delayed on a flight.</p><a class="go" href="#start" data-pick="airline">Tell us about a flight</a></li>
+      <li class="target rise"><span class="num">03</span><h3>Wheelchair suppliers</h3><p>Repairs that take months. Parts that never come.</p><a class="go" href="#start" data-pick="supplier">Tell us about a supplier</a></li>
+      <li class="target rise"><span class="num">04</span><h3>Product makers</h3><p>Seatbelts, airbags and equipment that failed when it mattered.</p><a class="go" href="#start" data-pick="product">Tell us about a product</a></li>
+      <li class="target rise"><span class="num">05</span><h3>Drivers and trucking companies</h3><p>Car and truck wrecks, the leading cause of spinal cord injury.</p><a class="go" href="#start" data-pick="wreck">Tell us about a wreck</a></li>
+      <li class="target rise"><span class="num">06</span><h3>Anyone who shuts you out</h3><p>Rides refused, doors that don't open, services that won't serve you.</p><a class="go" href="#start" data-pick="access">Tell us what happened</a></li>
+    </ul>
+  </section>
+
+  <section class="sect results" aria-labelledby="res-title">
+    <div class="wrap">
+      <h2 id="res-title" class="rise">What pushing gets you.</h2>
+      <ul class="res">
+        <li class="rise"><b><i>$</i><span data-count="4.2">0</span>M</b><span>Pressure injury, hospital stay</span></li>
+        <li class="rise"><b><i>$</i><span data-count="2.8">0</span>M</b><span>Truck wreck, interstate</span></li>
+        <li class="rise"><b><i>$</i><span data-count="1.1">0</span>M</b><span>Defective seat restraint</span></li>
+        <li class="rise"><b><span data-count="31" data-int>0</span></b><span>States we've taken cases in</span></li>
+      </ul>
+      <p class="res-note">Sample figures for this design.</p>
+    </div>
+  </section>
+
+  <section class="sect wrap" id="start" aria-labelledby="start-title">
+    <div class="start__grid">
+      <div class="rise">
+        <h2 id="start-title">Start here.</h2>
+        <p>Pick what happened. We call you back the same day.</p>
+        <p>No fee unless you recover.</p>
+      </div>
+      <form class="form rise" action="#" onsubmit="return false">
+        <div class="chips" role="group" aria-labelledby="what-label">
+          <p id="what-label">What happened?</p>
+          <button type="button" class="chip" data-what="pressure" aria-pressed="false">Pressure injury</button>
+          <button type="button" class="chip" data-what="airline" aria-pressed="false">Wheelchair damaged on a flight</button>
+          <button type="button" class="chip" data-what="supplier" aria-pressed="false">Wheelchair supplier</button>
+          <button type="button" class="chip" data-what="product" aria-pressed="false">Defective product</button>
+          <button type="button" class="chip" data-what="wreck" aria-pressed="false">Car or truck wreck</button>
+          <button type="button" class="chip" data-what="access" aria-pressed="false">Turned away</button>
+          <button type="button" class="chip" data-what="other" aria-pressed="false">Something else</button>
+        </div>
+        <div class="fields">
+          <div><label for="f-name">Your name</label><input id="f-name" autocomplete="name"></div>
+          <div><label for="f-phone">Best number</label><input id="f-phone" type="tel" autocomplete="tel"></div>
+          <div><label for="f-state">State</label><input id="f-state" autocomplete="address-level1"></div>
+        </div>
+        <button class="btn" type="submit" style="justify-self:start">Send it</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="sect lawyers" id="lawyers" aria-labelledby="lawyers-title">
+    <div class="wrap">
+      <h2 id="lawyers-title" class="rise">Lawyers: send us the hard case.</h2>
+      <div class="rise">
+        <p>We co-counsel catastrophic injury cases across the country and carry the cost of the fight.</p>
+        <a class="btn" href="#start">Refer a case</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Hartwell Injury Law</b>Denver, Colorado. Cases nationwide.</p>
+    <p>No fee unless you recover.<br>Attorney advertising.</p>
+    <p>Sample design by Grid Pulse Media.</p>
+  </div>
+</footer>
+<p class="sample-tag">Sample design. Business and figures made up.</p>
+
+<script>
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+  document.querySelectorAll('.rise').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el); });
+  // Results count up when they come into view
+  const cio = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return; cio.unobserve(e.target);
+    const el = e.target, to = parseFloat(el.dataset.count), int = 'int' in el.dataset;
+    if (calm) { el.textContent = int ? to : to.toFixed(1); return; }
+    const t0 = performance.now(), d = 1600;
+    const tick = (t) => { const p = Math.min(1, (t - t0) / d), v = to * (1 - Math.pow(1 - p, 3)); el.textContent = int ? Math.round(v) : v.toFixed(1); if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }), { threshold: 0.4 });
+  document.querySelectorAll('[data-count]').forEach((el) => cio.observe(el));
+  // The against list lights one row at a time
+  const rows = [...document.querySelectorAll('.against li')];
+  let k = 0;
+  if (!calm) setInterval(() => { rows.forEach((r, i) => r.classList.toggle('is-lit', i === k)); k = (k + 1) % rows.length; }, 1600);
+  // Chips are buttons, so Tab and Enter alone pick one
+  const chips = [...document.querySelectorAll('.chip')];
+  const pick = (v) => chips.forEach((c) => c.setAttribute('aria-pressed', c.dataset.what === v));
+  chips.forEach((c) => c.addEventListener('click', () => pick(c.getAttribute('aria-pressed') === 'true' ? '' : c.dataset.what)));
+  document.querySelectorAll('[data-pick]').forEach((a) => a.addEventListener('click', () => pick(a.dataset.pick)));
+})();
+</script>
+</body>
+</html>

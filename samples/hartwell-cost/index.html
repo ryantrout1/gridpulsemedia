@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>What care costs, for life | Sample design by Grid Pulse Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root { --navy: #0f1d33; --navy-2: #182a47; --paper: #f5f1e8; --card: #fffdf8; --ink: #121a2a; --ink-2: #33405a; --muted: #6a7489; --rule: #dcd5c6; --amber: #e3a33b; --amber-2: #f2c06b; --serif: "Fraunces", Georgia, serif; --sans: "Inter", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace; --ease: cubic-bezier(.16,1,.3,1); }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink-2); font: 400 1.0625rem/1.6 var(--sans); overflow-x: clip; }
+:focus-visible { outline: 4px solid var(--amber); outline-offset: 3px; }
+h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; color: var(--ink); line-height: 1.02; letter-spacing: -0.01em; text-wrap: balance; }
+p { margin: 0; }
+img { display: block; max-width: 100%; }
+.wrap { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 48px); }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+.hero { position: relative; background: var(--navy); color: #dfe5f0; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 80% at 85% 20%, rgba(227,163,59,.18), transparent 60%), radial-gradient(50% 60% at 10% 100%, rgba(120,150,210,.16), transparent 60%); animation: breathe 14s ease-in-out infinite alternate; }
+@keyframes breathe { to { transform: scale(1.12) translate(-2%, 2%); } }
+.bar { position: relative; }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 80px; border-bottom: 1px solid rgba(255,255,255,.12); }
+.mark { color: #fff; text-decoration: none; font: 600 1.375rem/1 var(--serif); }
+.mark span { color: var(--amber); }
+.bar nav { display: flex; gap: 24px; align-items: center; }
+.bar nav a { color: #dfe5f0; text-decoration: none; font-weight: 600; font-size: .9375rem; }
+.bar nav .call { padding: 12px 18px; background: var(--amber); color: var(--navy); }
+.hero__grid { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; padding-block: 72px 96px; align-items: start; }
+.hero h1 { color: #fff; font-size: clamp(3.2rem, 1rem + 5vw, 6.2rem); }
+.hero h1 em { font-style: italic; color: var(--amber-2); }
+.hero h1, .lead { animation: in 1s var(--ease) both; }
+.lead { margin-top: 22px; max-width: 30ch; font-size: 1.1875rem; animation-delay: .15s; }
+@keyframes in { from { opacity: 0; transform: translateY(18px); } }
+
+.calc { position: relative; padding: 32px; background: var(--card); color: var(--ink-2); box-shadow: 0 50px 90px -50px rgba(0,0,0,.8); animation: in 1.1s .25s var(--ease) both; transform-style: preserve-3d; transition: transform .5s var(--ease); }
+.calc::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--amber); }
+.calc__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; }
+.legend { font-size: .8125rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.opts { display: grid; gap: 8px; }
+.opt { min-height: 46px; padding: 10px 14px; border: 1px solid var(--rule); background: #fff; color: var(--ink); font: 400 .9375rem/1.25 var(--sans); text-align: left; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+.opt:hover { border-color: var(--navy); }
+.opt[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.ages .opt { width: 72px; text-align: center; font-family: var(--mono); }
+.out { display: block; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--rule); }
+.out__label { font-size: .875rem; color: var(--muted); }
+.out__big { display: block; margin-top: 6px; font: 500 clamp(2.6rem, 1rem + 3.6vw, 4.4rem)/1 var(--mono); color: var(--ink); letter-spacing: -0.02em; }
+.out__rows { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+.out__rows span { display: grid; gap: 2px; font-size: .8125rem; color: var(--muted); }
+.out__rows b { font: 500 1.25rem/1.2 var(--mono); color: var(--ink); }
+
+/* forty years, one bar per year */
+.years { margin-top: 24px; }
+.years__bars { display: flex; align-items: flex-end; gap: 3px; height: 96px; }
+.years__bars i { flex: 1; background: var(--navy-2); opacity: .85; height: var(--h); transform-origin: bottom; transition: height .7s var(--ease); animation: grow .9s var(--ease) both; animation-delay: calc(var(--i) * 18ms + 600ms); }
+.years__bars i:first-child { background: var(--amber); opacity: 1; }
+@keyframes grow { from { transform: scaleY(0); } }
+.years__axis { display: flex; justify-content: space-between; margin-top: 8px; font: 500 .75rem/1 var(--mono); color: var(--muted); }
+.src { margin-top: 18px; font-size: .75rem; color: var(--muted); }
+
+.notice { padding-block: 48px; border-bottom: 1px solid var(--rule); }
+.notice p { max-width: 60ch; font: 400 clamp(1.3rem, 1rem + 1vw, 1.75rem)/1.35 var(--serif); color: var(--ink); }
+.notice b { font-weight: 600; }
+
+.sect { padding-block: clamp(80px, 9vw, 120px); }
+.sect h2 { font-size: clamp(2.4rem, 1rem + 3vw, 4rem); }
+.table__wrap { margin-top: 36px; overflow-x: auto; background: var(--card); border: 1px solid var(--rule); }
+table { width: 100%; border-collapse: collapse; min-width: 760px; }
+caption { text-align: left; padding: 18px 22px; font-size: .9375rem; color: var(--muted); }
+th, td { padding: 16px 22px; border-top: 1px solid var(--rule); text-align: left; }
+thead th { font-size: .8125rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; }
+tbody th { font-weight: 600; color: var(--ink); }
+tbody tr { transition: background .25s; }
+tbody tr:hover, tbody tr.is-on { background: #fbf3e2; }
+tbody tr.is-on th { box-shadow: inset 4px 0 0 var(--amber); }
+.source { margin-top: 14px; font-size: .8125rem; color: var(--muted); max-width: 90ch; }
+
+.why { background: var(--navy); color: #dfe5f0; }
+.why h2 { color: #fff; }
+.why__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 56px; align-items: center; margin-top: 40px; }
+.frame { position: relative; overflow: hidden; aspect-ratio: 4 / 5; }
+.frame img { position: absolute; inset: -12% 0; width: 100%; height: 124%; object-fit: cover; will-change: transform; }
+.frame figcaption { position: absolute; left: 18px; bottom: 18px; padding: 12px 16px; background: rgba(15,29,51,.82); backdrop-filter: blur(8px); color: #fff; font-size: .875rem; }
+.frame figcaption b { display: block; font: 500 1.25rem/1.2 var(--mono); color: var(--amber-2); }
+.why ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; counter-reset: w; }
+.why li { display: grid; gap: 6px; padding-left: 64px; position: relative; counter-increment: w; }
+.why li::before { content: "0" counter(w); position: absolute; left: 0; top: 2px; font: 500 1rem/1 var(--mono); color: var(--amber); }
+.why li b { font: 400 1.75rem/1.15 var(--serif); color: #fff; }
+
+.talk { text-align: center; }
+.talk .phone { display: inline-block; margin-top: 18px; font: 500 clamp(2rem, 1rem + 3vw, 3.6rem)/1 var(--mono); color: var(--ink); text-decoration: none; border-bottom: 4px solid var(--amber); }
+.talk p { margin-top: 18px; color: var(--muted); }
+
+.foot { padding-block: 40px; border-top: 1px solid var(--rule); font-size: .875rem; color: var(--muted); }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.rise { opacity: 0; transform: translateY(28px); transition: opacity .8s, transform .9s var(--ease); }
+.rise.is-in { opacity: 1; transform: none; }
+.sample-tag { position: fixed; right: 16px; bottom: 16px; z-index: 9; margin: 0; background: var(--amber); color: var(--navy); font: 600 13px var(--sans); padding: 8px 14px; border-radius: 999px; }
+
+@media (max-width: 64rem) { .hero__grid, .why__grid { grid-template-columns: minmax(0, 1fr); } .frame { aspect-ratio: 16 / 10; } }
+@media (max-width: 40rem) { .bar nav a:not(.call) { display: none; } .calc { padding: 22px; } .calc__top { grid-template-columns: minmax(0, 1fr); } .ages .opts { grid-auto-flow: column; justify-content: start; } .why li { padding-left: 44px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rise { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<section class="hero" aria-labelledby="hero-title">
+  <header class="bar">
+    <div class="wrap">
+      <a class="mark" href="#top">Hartwell <span>Injury Law</span></a>
+      <nav aria-label="Main"><a href="#table">The table</a><a href="#why">Why it matters</a><a class="call" href="#talk">1-888-555-0142</a></nav>
+    </div>
+  </header>
+  <div class="wrap hero__grid" id="top">
+    <div>
+      <h1 id="hero-title">What care costs, <em>for life.</em></h1>
+      <p class="lead">Pick a level of injury and an age. National data, not a guess.</p>
+    </div>
+    <div class="calc" role="group" aria-label="Cost of care">
+      <div class="calc__top">
+        <div>
+          <p class="legend" id="lvl">Level of injury</p>
+          <div class="opts" role="group" aria-labelledby="lvl">
+            <button type="button" class="opt" data-level="high" aria-pressed="false">High tetraplegia, C1 to C4</button>
+            <button type="button" class="opt" data-level="low" aria-pressed="false">Low tetraplegia, C5 to C8</button>
+            <button type="button" class="opt" data-level="para" aria-pressed="true">Paraplegia</button>
+            <button type="button" class="opt" data-level="motor" aria-pressed="false">Motor functional, any level (AIS D)</button>
+          </div>
+        </div>
+        <div class="ages">
+          <p class="legend" id="age">Age at injury</p>
+          <div class="opts" role="group" aria-labelledby="age">
+            <button type="button" class="opt" data-age="25" aria-pressed="true">25</button>
+            <button type="button" class="opt" data-age="50" aria-pressed="false">50</button>
+          </div>
+        </div>
+      </div>
+      <output class="out" aria-live="polite">
+        <span class="out__label">Lifetime cost of care</span>
+        <span class="out__big" data-out="life">$0</span>
+        <span class="out__rows">
+          <span>First year<b data-out="first">$0</b></span>
+          <span>Every year after<b data-out="later">$0</b></span>
+        </span>
+      </output>
+      <div class="years" aria-hidden="true">
+        <div class="years__bars" data-bars></div>
+        <div class="years__axis"><span>Year 1</span><span>Year 20</span><span>Year 40</span></div>
+      </div>
+      <p class="src">NSCISC 2026 data sheet. 2025 dollars; lifetime costs discounted at 2%.</p>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="notice wrap rise" aria-label="What this number is">
+    <p><b>This is the cost of care, not what a case is worth.</b> It leaves out lost wages, which average $97,787 a year.</p>
+  </section>
+
+  <section class="sect wrap" id="table" aria-labelledby="table-title">
+    <h2 id="table-title" class="rise">The full table.</h2>
+    <div class="table__wrap rise">
+      <table>
+        <caption>Average yearly expenses and estimated lifetime costs of a traumatic spinal cord injury, by severity</caption>
+        <thead><tr><th scope="col">Severity of injury</th><th scope="col" class="num">First year</th><th scope="col" class="num">Each year after</th><th scope="col" class="num">Lifetime, injured at 25</th><th scope="col" class="num">Lifetime, injured at 50</th></tr></thead>
+        <tbody>
+          <tr data-row="high"><th scope="row">High tetraplegia, C1 to C4, AIS A, B or C</th><td class="num">$1,446,827</td><td class="num">$251,246</td><td class="num">$6,419,617</td><td class="num">$3,528,112</td></tr>
+          <tr data-row="low"><th scope="row">Low tetraplegia, C5 to C8, AIS A, B or C</th><td class="num">$1,045,459</td><td class="num">$154,128</td><td class="num">$4,690,573</td><td class="num">$2,885,122</td></tr>
+          <tr data-row="para"><th scope="row">Paraplegia, AIS A, B or C</th><td class="num">$705,131</td><td class="num">$93,409</td><td class="num">$3,139,165</td><td class="num">$2,060,139</td></tr>
+          <tr data-row="motor"><th scope="row">Motor functional at any level, AIS D</th><td class="num">$472,190</td><td class="num">$57,353</td><td class="num">$2,144,693</td><td class="num">$1,513,784</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="source">National Spinal Cord Injury Statistical Center, Traumatic Spinal Cord Injury Facts and Figures at a Glance, 2026. Indirect costs such as lost wages are not included.</p>
+  </section>
+
+  <section class="sect why" id="why" aria-labelledby="why-title">
+    <div class="wrap">
+      <h2 id="why-title" class="rise">Why the number matters.</h2>
+      <div class="why__grid">
+        <figure class="frame rise" style="margin:0">
+          <img data-parallax src="https://images.unsplash.com/photo-1756312177391-021928b460c8?auto=format&fit=crop&w=1100&h=1400&q=70" alt="A woman in a wheelchair at the doorway of her home">
+          <figcaption><b class="num">$93,409</b>a year, every year after the first, with paraplegia</figcaption>
+        </figure>
+        <ol>
+          <li class="rise"><b>It runs for decades.</b><span>Ramps, wider doors, a van, caregivers, supplies. The first year is the smallest part of the bill.</span></li>
+          <li class="rise"><b>A settlement can pay over time.</b><span>Structured payments can match the money to the years of care.</span></li>
+          <li class="rise"><b>Ask before you sign anything.</b><span>An early offer rarely counts the years after the first.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect wrap talk" id="talk" aria-labelledby="talk-title">
+    <h2 id="talk-title" class="rise">Questions about your own numbers?</h2>
+    <a class="phone rise" href="#talk">1-888-555-0142</a>
+    <p class="rise">No fee unless you recover.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><p>Hartwell Injury Law · Denver, Colorado · Cases nationwide</p><p>Sample design by Grid Pulse Media.</p></div>
+</footer>
+<p class="sample-tag">Sample design. Firm made up; national data real.</p>
+
+<script>
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const data = {
+    high: { first: 1446827, later: 251246, 25: 6419617, 50: 3528112 },
+    low: { first: 1045459, later: 154128, 25: 4690573, 50: 2885122 },
+    para: { first: 705131, later: 93409, 25: 3139165, 50: 2060139 },
+    motor: { first: 472190, later: 57353, 25: 2144693, 50: 1513784 },
+  };
+  const calc = document.querySelector('.calc');
+  const state = { level: 'para', age: '25' };
+  const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+  const shown = { life: 0, first: 0, later: 0 };
+  const roll = (k, to) => {
+    const el = calc.querySelector('[data-out="' + k + '"]');
+    if (calm) { el.textContent = fmt(to); shown[k] = to; return; }
+    const from = shown[k], t0 = performance.now(), d = 900;
+    const tick = (t) => { const p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(from + (to - from) * e); if (p < 1) requestAnimationFrame(tick); else shown[k] = to; };
+    requestAnimationFrame(tick);
+  };
+  // Forty bars, year one against the years after, scaled to the worst case
+  const bars = document.querySelector('[data-bars]');
+  for (let i = 0; i < 40; i++) { const b = document.createElement('i'); b.style.setProperty('--i', i); bars.appendChild(b); }
+  const max = data.high.first;
+  const update = () => {
+    const row = data[state.level];
+    roll('life', row[state.age]); roll('first', row.first); roll('later', row.later);
+    [...bars.children].forEach((b, i) => b.style.setProperty('--h', Math.max(3, (i === 0 ? row.first : row.later) / max * 100) + '%'));
+    calc.querySelectorAll('[data-level]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.level === state.level));
+    calc.querySelectorAll('[data-age]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.age === state.age));
+    document.querySelectorAll('[data-row]').forEach((r) => r.classList.toggle('is-on', r.dataset.row === state.level));
+  };
+  calc.addEventListener('click', (e) => { const b = e.target.closest('.opt'); if (!b) return; if (b.dataset.level) state.level = b.dataset.level; if (b.dataset.age) state.age = b.dataset.age; update(); });
+  update();
+
+  // The card tilts toward the pointer
+  if (!calm && matchMedia('(pointer: fine)').matches) {
+    calc.addEventListener('pointermove', (e) => { const r = calc.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; calc.style.transform = `perspective(1200px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`; });
+    calc.addEventListener('pointerleave', () => { calc.style.transform = ''; });
+  }
+  // When shown inside a frame, walk through the levels on its own
+  if (!calm && window.self !== window.top) { const order = ['high', 'low', 'para', 'motor']; let n = 0; setInterval(() => { state.level = order[n++ % order.length]; update(); }, 2600); }
+
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+  document.querySelectorAll('.rise').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el); });
+  const img = document.querySelector('[data-parallax]');
+  if (!calm) addEventListener('scroll', () => { const r = img.parentElement.getBoundingClientRect(); const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; img.style.transform = `translateY(${p * -8}%)`; }, { passive: true });
+})();
+</script>
+</body>
+</html>
