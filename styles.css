@@ -1097,7 +1097,7 @@ html:not(.js) .flip-btn { display: none; }
 .guide-finder { background: var(--surface); border: 2px solid var(--line); border-radius: 24px; }
 .start-here { margin-top: 64px; padding: clamp(28px, 4vw, 48px); border-top: 0; background: var(--tint); border-radius: 32px; }
 .start-here h2, .topic h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.05; letter-spacing: -0.03em; }
-.path-cards { grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 18px; }
+.path-cards { grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr)); gap: 16px; }
 .path-card { border: 0; background: var(--surface); border-radius: 22px; padding: 0 20px 22px; overflow: hidden; transition: transform 0.25s ease, box-shadow 0.25s ease; }
 .path-card::before { content: ""; display: block; margin: 0 -20px 14px; aspect-ratio: 16 / 9; background-color: var(--art, var(--good-tint)); background-image: var(--icon); background-repeat: no-repeat; background-position: center; background-size: 64px; }
 .guide-cards { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 18px; }
