@@ -159,7 +159,7 @@ section + section { margin-top: var(--section-gap); }
   :root { --gutter: 24px; --gap: 28px; --section-gap: 104px; }
   .hero, .head, .plans, .turn, .says, .buy, .talk .container, .foot .container { grid-template-columns: minmax(0, 1fr); }
   .bar nav a:not(.btn) { display: none; }
-  .bar .brand span { display: none; }
+  .bar .brand span:not(.wm-text) { display: none; }
   .statement { padding: var(--space-lg); }
 }
 @media (max-width: 40rem) {

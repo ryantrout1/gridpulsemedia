@@ -25,7 +25,8 @@ img { display: block; max-width: 100%; }
 .btn--line:hover { background: var(--paper); color: var(--ink); }
 
 /* bar */
-.bar { position: absolute; inset: 0 0 auto; z-index: 5; }
+.bar { position: absolute; top: 30px; left: 0; right: 0; z-index: 5; }
+.call-short { display: none; }
 .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 84px; border-bottom: 2px solid var(--line); }
 .mark { display: inline-flex; align-items: baseline; gap: 10px; text-decoration: none; }
 .mark b { font: 900 1.9rem/1 var(--display); letter-spacing: .02em; text-transform: uppercase; }
@@ -119,21 +120,22 @@ img { display: block; max-width: 100%; }
 
 .rise { opacity: 0; transform: translateY(34px); transition: opacity .8s, transform .9s var(--ease); }
 .rise.is-in { opacity: 1; transform: none; }
-.sample-tag { position: fixed; left: 16px; bottom: 16px; z-index: 9; margin: 0; background: var(--paper); color: var(--ink); font: 600 13px var(--body); padding: 8px 14px; border-radius: 999px; }
+.sample-tag { position: relative; z-index: 60; display: block; margin: 0; padding: 7px 16px; border-radius: 0; text-align: center; font: 600 12px/1.3 system-ui, sans-serif; letter-spacing: .02em; } .sample-tag { background: #ff5b2e; color: #0e0f10; }
 
 @media (max-width: 64rem) { .hero__grid, .start__grid, .lawyers .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; } .targets { grid-template-columns: repeat(2, minmax(0, 1fr)); } .res { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 40rem) { .nav a:not(.btn) { display: none; } .targets, .foot .wrap, .fields { grid-template-columns: minmax(0, 1fr); } .form { padding: 22px; } .mark span { display: none; } }
+@media (max-width: 40rem) { .nav a:not(.btn) { display: none; } .targets, .foot .wrap, .fields { grid-template-columns: minmax(0, 1fr); } .form { padding: 22px; } .mark span { display: none; } .call-long { display: none; } .call-short { display: inline; } .against b { font-size: 2.1rem; } .against span { font-size: .875rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rise { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
+<p class="sample-tag">Sample design. Business and figures made up.</p>
 <header class="bar">
   <div class="wrap">
     <a class="mark" href="#top"><b>Hartwell</b><span>Injury Law</span></a>
     <nav class="nav" aria-label="Main">
       <a href="#who">Who we take on</a>
       <a href="#lawyers">For lawyers</a>
-      <a class="btn" href="#start">Call 1-888-555-0142</a>
+      <a class="btn" href="#start"><span class="call-long">Call 1-888-555-0142</span><span class="call-short">Call us</span></a>
     </nav>
   </div>
 </header>
@@ -144,36 +146,36 @@ img { display: block; max-width: 100%; }
     <div class="wrap hero__grid">
       <div>
         <h1 id="hero-title"><span class="w"><span style="--i:0">We</span></span> <span class="w"><span style="--i:1">don't</span></span> <span class="w"><span style="--i:2">settle</span></span> <span class="w"><span style="--i:3"><em>quietly.</em></span></span></h1>
-        <p class="lead">Catastrophic injury trial lawyers, taking on hospitals, airlines and the companies that cut corners.</p>
+        <p class="lead">Catastrophic injury trial lawyers, taking on trucking companies, hospitals, insurers and anyone who cut corners.</p>
         <div class="actions">
           <a class="btn" href="#start">Tell us what happened</a>
           <a class="btn btn--line" href="#start">Call 1-888-555-0142</a>
         </div>
       </div>
       <ol class="against" aria-label="Who we take on">
-        <li style="--i:0"><b>Hospitals</b><span>Pressure injuries</span></li>
-        <li style="--i:1"><b>Airlines</b><span>Broken wheelchairs</span></li>
-        <li style="--i:2"><b>Suppliers</b><span>Chairs and repairs</span></li>
+        <li style="--i:0"><b>Truckers</b><span>Wrecks</span></li>
+        <li style="--i:1"><b>Hospitals</b><span>Medical mistakes</span></li>
+        <li style="--i:2"><b>Insurers</b><span>Denied claims</span></li>
         <li style="--i:3"><b>Product makers</b><span>Defects</span></li>
-        <li style="--i:4"><b>Drivers</b><span>Wrecks</span></li>
+        <li style="--i:4"><b>Property owners</b><span>Falls</span></li>
       </ol>
     </div>
   </section>
 
   <div class="ticker" aria-hidden="true"><div class="ticker__track">
-    <span>Pressure injuries</span><span>Airline wheelchair damage</span><span>Truck wrecks</span><span>Defective products</span><span>Medical negligence</span><span>Turned away at the door</span>
-    <span>Pressure injuries</span><span>Airline wheelchair damage</span><span>Truck wrecks</span><span>Defective products</span><span>Medical negligence</span><span>Turned away at the door</span>
+    <span>Truck wrecks</span><span>Car crashes</span><span>Medical mistakes</span><span>Denied claims</span><span>Defective products</span><span>Falls on unsafe property</span><span>Worksite injuries</span>
+    <span>Truck wrecks</span><span>Car crashes</span><span>Medical mistakes</span><span>Denied claims</span><span>Defective products</span><span>Falls on unsafe property</span><span>Worksite injuries</span>
   </div></div>
 
   <section class="sect wrap" id="who" aria-labelledby="who-title">
     <h2 id="who-title" class="rise">Who we take on.</h2>
     <ul class="targets">
-      <li class="target rise"><span class="num">01</span><h3>Hospitals and care facilities</h3><p>Pressure injuries that start during a stay and should never have happened.</p><a class="go" href="#start" data-pick="pressure">Tell us about a pressure injury</a></li>
-      <li class="target rise"><span class="num">02</span><h3>Airlines</h3><p>A wheelchair damaged, lost or delayed on a flight.</p><a class="go" href="#start" data-pick="airline">Tell us about a flight</a></li>
-      <li class="target rise"><span class="num">03</span><h3>Wheelchair suppliers</h3><p>Repairs that take months. Parts that never come.</p><a class="go" href="#start" data-pick="supplier">Tell us about a supplier</a></li>
-      <li class="target rise"><span class="num">04</span><h3>Product makers</h3><p>Seatbelts, airbags and equipment that failed when it mattered.</p><a class="go" href="#start" data-pick="product">Tell us about a product</a></li>
-      <li class="target rise"><span class="num">05</span><h3>Drivers and trucking companies</h3><p>Car and truck wrecks, the leading cause of spinal cord injury.</p><a class="go" href="#start" data-pick="wreck">Tell us about a wreck</a></li>
-      <li class="target rise"><span class="num">06</span><h3>Anyone who shuts you out</h3><p>Rides refused, doors that don't open, services that won't serve you.</p><a class="go" href="#start" data-pick="access">Tell us what happened</a></li>
+      <li class="target rise"><span class="num">01</span><h3>Drivers and trucking companies</h3><p>Car and truck wrecks, from the crash to the last insurance call.</p><a class="go" href="#start" data-pick="wreck">Tell us about a wreck</a></li>
+      <li class="target rise"><span class="num">02</span><h3>Hospitals and doctors</h3><p>A missed diagnosis, a surgery gone wrong, a mistake nobody owned up to.</p><a class="go" href="#start" data-pick="medical">Tell us about your care</a></li>
+      <li class="target rise"><span class="num">03</span><h3>Insurance companies</h3><p>Lowball offers, slow answers and claims denied for no good reason.</p><a class="go" href="#start" data-pick="insurer">Tell us about a claim</a></li>
+      <li class="target rise"><span class="num">04</span><h3>Product makers</h3><p>Airbags, tires, tools and equipment that failed when it mattered.</p><a class="go" href="#start" data-pick="product">Tell us about a product</a></li>
+      <li class="target rise"><span class="num">05</span><h3>Property owners</h3><p>Falls on wet floors, broken stairs and parking lots nobody fixed.</p><a class="go" href="#start" data-pick="fall">Tell us about a fall</a></li>
+      <li class="target rise"><span class="num">06</span><h3>Contractors and worksites</h3><p>Injuries on the job when someone else's carelessness caused them.</p><a class="go" href="#start" data-pick="work">Tell us what happened</a></li>
     </ul>
   </section>
 
@@ -181,10 +183,10 @@ img { display: block; max-width: 100%; }
     <div class="wrap">
       <h2 id="res-title" class="rise">What pushing gets you.</h2>
       <ul class="res">
-        <li class="rise"><b><i>$</i><span data-count="4.2">0</span>M</b><span>Pressure injury, hospital stay</span></li>
-        <li class="rise"><b><i>$</i><span data-count="2.8">0</span>M</b><span>Truck wreck, interstate</span></li>
-        <li class="rise"><b><i>$</i><span data-count="1.1">0</span>M</b><span>Defective seat restraint</span></li>
-        <li class="rise"><b><span data-count="31" data-int>0</span></b><span>States we've taken cases in</span></li>
+        <li class="rise"><b><i>$</i><span data-count="4.2">4.2</span>M</b><span>Medical mistake, surgery</span></li>
+        <li class="rise"><b><i>$</i><span data-count="2.8">2.8</span>M</b><span>Truck wreck, interstate</span></li>
+        <li class="rise"><b><i>$</i><span data-count="1.1">1.1</span>M</b><span>Defective airbag</span></li>
+        <li class="rise"><b><span data-count="31" data-int>31</span></b><span>States we've taken cases in</span></li>
       </ul>
       <p class="res-note">Sample figures for this design.</p>
     </div>
@@ -200,12 +202,12 @@ img { display: block; max-width: 100%; }
       <form class="form rise" action="#" onsubmit="return false">
         <div class="chips" role="group" aria-labelledby="what-label">
           <p id="what-label">What happened?</p>
-          <button type="button" class="chip" data-what="pressure" aria-pressed="false">Pressure injury</button>
-          <button type="button" class="chip" data-what="airline" aria-pressed="false">Wheelchair damaged on a flight</button>
-          <button type="button" class="chip" data-what="supplier" aria-pressed="false">Wheelchair supplier</button>
-          <button type="button" class="chip" data-what="product" aria-pressed="false">Defective product</button>
           <button type="button" class="chip" data-what="wreck" aria-pressed="false">Car or truck wreck</button>
-          <button type="button" class="chip" data-what="access" aria-pressed="false">Turned away</button>
+          <button type="button" class="chip" data-what="medical" aria-pressed="false">Medical mistake</button>
+          <button type="button" class="chip" data-what="insurer" aria-pressed="false">Claim denied</button>
+          <button type="button" class="chip" data-what="product" aria-pressed="false">Defective product</button>
+          <button type="button" class="chip" data-what="fall" aria-pressed="false">Fall on property</button>
+          <button type="button" class="chip" data-what="work" aria-pressed="false">Hurt at work</button>
           <button type="button" class="chip" data-what="other" aria-pressed="false">Something else</button>
         </div>
         <div class="fields">
@@ -236,7 +238,6 @@ img { display: block; max-width: 100%; }
     <p>Sample design by Grid Pulse Media.</p>
   </div>
 </footer>
-<p class="sample-tag">Sample design. Business and figures made up.</p>
 
 <script>
 (() => {
