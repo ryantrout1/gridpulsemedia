@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-theme="teal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Oakline Residential | Sample design by Grid Pulse Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.wm-text { font-family: var(--font-display); font-weight: 700; font-size: 26px; letter-spacing: 0.14em; color: var(--color-ink); text-decoration: none; }
+.wm-text span { color: var(--color-accent); }
+/* 2027 motion layer: the desk lifts in, the open door's answer slides, homes rise as you scroll, cards tilt toward the cursor */
+@keyframes s-up { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes s-in { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+.desk-wrap h1, .desk-wrap .lead { animation: s-up 0.9s var(--ease-out) both; }
+.desk-wrap .lead { animation-delay: 0.1s; }
+.desk { animation: s-up 1s var(--ease-out) 0.2s both; }
+.door { transition: transform 0.25s var(--ease-out), background 0.2s; }
+.door:hover { transform: translateX(6px); }
+.answer:not([hidden]) { animation: s-in 0.5s var(--ease-out) both; }
+.answers { transform-style: preserve-3d; transition: transform 0.4s var(--ease-out); box-shadow: 0 40px 80px -30px rgba(0,0,0,0.45); }
+.rise { opacity: 0; transform: translateY(30px); transition: opacity 0.7s var(--ease-out), transform 0.8s var(--ease-out); transition-delay: var(--d); }
+.rise.is-in { opacity: 1; transform: none; }
+.open .thumb { overflow: hidden; }
+.open .thumb img { transition: transform 0.6s var(--ease-out); }
+.open li:hover .thumb img { transform: scale(1.06); }
+.sample-tag { position: fixed; right: 16px; bottom: 16px; z-index: 9; background: var(--color-ink); color: var(--color-paper); font: 600 13px var(--font-body); padding: 8px 14px; border-radius: 999px; }
+@media (prefers-reduced-motion: reduce) { .desk-wrap h1, .desk-wrap .lead, .desk, .answer:not([hidden]) { animation: none; } .rise { opacity: 1; transform: none; transition: none; } .answers { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="container">
+    <a class="wm-text" href="#main">OAK<span>LINE</span></a>
+    <a class="btn" href="#reach">Call or text<span class="long">&nbsp;the office</span></a>
+  </div>
+</header>
+<main id="main">
+  <section class="desk-wrap container" aria-labelledby="hero-title">
+    <h1 id="hero-title">What can we help with today?</h1>
+    <p class="lead">Pick one. Each has one next step.</p>
+    <div class="desk">
+      <div class="doors" role="tablist" aria-label="What brings you here">
+        <button class="door" role="tab" id="d-rent" aria-controls="a-rent" aria-selected="true">Find a place to rent <small>Homes open now</small></button>
+        <button class="door" role="tab" id="d-live" aria-controls="a-live" aria-selected="false" tabindex="-1">I live here <small>Rent and repairs</small></button>
+        <button class="door" role="tab" id="d-own" aria-controls="a-own" aria-selected="false" tabindex="-1">I own a rental <small>Management</small></button>
+        <button class="door" role="tab" id="d-buy" aria-controls="a-buy" aria-selected="false" tabindex="-1">Buy or sell <small>Sales</small></button>
+      </div>
+      <div class="answers on-desk">
+        <section class="answer" role="tabpanel" id="a-rent" aria-labelledby="d-rent">
+          <h2>Studios, flats and townhomes, with the rent up front.</h2>
+          <p>Each home lists its rent and what comes with it. Apply online.</p>
+          <div class="actions"><a class="btn" href="#open">See what’s open</a><a class="btn btn--quiet" href="#open">Apply online</a></div>
+          <p class="aside"><b>Housing vouchers welcome</b> on many homes.</p>
+        </section>
+        <section class="answer" role="tabpanel" id="a-live" aria-labelledby="d-live">
+          <h2>Pay rent or ask for a repair.</h2>
+          <p>Both live in your resident portal, open any time.</p>
+          <div class="actions"><a class="btn" href="#open">Resident portal</a><a class="btn btn--quiet" href="#reach">Text the office</a></div>
+          <p class="aside"><b>A repair that can’t wait?</b> Call the after hours line.</p>
+        </section>
+        <section class="answer" role="tabpanel" id="a-own" aria-labelledby="d-own">
+          <h2>Tenant placement is free.</h2>
+          <p>Lease only, or full management. The owner will walk you through both.</p>
+          <div class="actions"><a class="btn" href="#reach">Talk to the owner</a><a class="btn btn--quiet" href="#reach">Owner portal</a></div>
+          <p class="aside"><b>Already an owner with us?</b> Sign in to your owner portal.</p>
+        </section>
+        <section class="answer" role="tabpanel" id="a-buy" aria-labelledby="d-buy">
+          <h2>Buying or selling a rental?</h2>
+          <p>Homes and investor properties, with a licensed agent on our team.</p>
+          <div class="actions"><a class="btn" href="#reach">Call about a sale</a><a class="btn btn--quiet" href="#open">See the listings</a></div>
+        </section>
+      </div>
+    </div>
+  </section>
+  <section class="container" id="open" aria-labelledby="open-title">
+    <div class="head rise" style="--d:0ms">
+      <h2 id="open-title">Open now.</h2>
+      <p>Every home we list, with what the rent includes.</p>
+    </div>
+    <ul class="open"><li class="rise" style="--d:0ms"><div class="thumb"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&h=450&q=60" width="600" height="450" alt="" loading="lazy"></div><div><b>The Birchwood, studio</b><span class="sub">Old Town</span></div><span class="rent">$[rent]</span><span class="util">Flat fee covers water, sewer, trash</span><a class="more" href="#open">Details</a></li><li class="rise" style="--d:70ms"><div class="thumb"><img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=600&h=450&q=60" width="600" height="450" alt="" loading="lazy"></div><div><b>The Birchwood, 1 bed</b><span class="sub">Old Town</span></div><span class="rent">$[rent]</span><span class="util">Flat fee covers water, sewer, trash</span><a class="more" href="#open">Details</a></li><li class="rise" style="--d:140ms"><div class="thumb"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=600&h=450&q=60" width="600" height="450" alt="" loading="lazy"></div><div><b>Mill Street Flats, studio</b><span class="sub">Riverside, washer and dryer</span></div><span class="rent">$[rent]</span><span class="util">Flat fee covers water, sewer, trash, pest control</span><a class="more" href="#open">Details</a></li><li class="rise" style="--d:210ms"><div class="thumb"><img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=600&h=450&q=60" width="600" height="450" alt="" loading="lazy"></div><div><b>Cedar Court, 2 bed</b><span class="sub">Near Elm Park</span></div><span class="rent">$[rent]</span><span class="util">Utilities included, electric extra</span><a class="more" href="#open">Details</a></li><li class="rise" style="--d:280ms"><div class="thumb"><img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=600&h=450&q=60" width="600" height="450" alt="" loading="lazy"></div><div><b>Furnished 1 bed, mid term</b><span class="sub">Off Market Street</span></div><span class="rent">$[rent]</span><span class="util">Every bill and internet included</span><a class="more" href="#open">Details</a></li><li class="rise" style="--d:350ms"><div class="thumb"><img src="https://images.unsplash.com/photo-1576375801517-45814f908aa4?auto=format&fit=crop&w=600&h=450&q=60" width="600" height="450" alt="" loading="lazy"></div><div><b>House, 3 bed</b><span class="sub">North side, 2-car garage</span></div><span class="rent">$[rent]</span><span class="util">You pay utilities</span><a class="more" href="#open">Details</a></li></ul>
+  </section>
+</main>
+<p class="sample-tag">Sample design. Business and details made up.</p>
+<script>
+(() => {
+  document.documentElement.classList.add('js');
+  const tabs = [...document.querySelectorAll('.door')];
+  const show = (tab, focus) => { tabs.forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).hidden = !on; }); if (focus) tab.focus(); };
+  show(tabs[0], false);
+  tabs.forEach((t, i) => { t.addEventListener('click', () => show(t, false)); t.addEventListener('keydown', (e) => { const k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!k) return; e.preventDefault(); show(tabs[(i + k + tabs.length) % tabs.length], true); }); });
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+  document.querySelectorAll('.rise').forEach((el) => io.observe(el));
+  // In a preview frame nothing scrolls, so cycle the doors on their own to show the desk working.
+  if (window.self !== window.top && !calm) { let n = 0; setInterval(() => { n = (n + 1) % tabs.length; show(tabs[n], false); }, 2600); }
+  const desk = document.querySelector('.answers');
+  if (!calm && desk) { addEventListener('pointermove', (e) => { const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5; desk.style.transform = `perspective(1200px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`; }); }
+})();
+</script>
+</body>
+</html>

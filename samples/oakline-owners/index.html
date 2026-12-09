@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Oakline Residential for owners | Sample design by Grid Pulse Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@400;600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.wm-text { font-family: "Besley", serif; font-weight: 600; font-size: 25px; color: var(--color-ink, #1b2a24); letter-spacing: 0.02em; }
+/* 2027 motion layer: the statement floats in 3D and tilts toward the cursor, each line fills in like it is being written, the net figure counts up */
+@keyframes s-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.hero h1, .hero .lead, .hero .actions, .hero .free { animation: s-up 0.9s cubic-bezier(.16,1,.3,1) both; }
+.hero .lead { animation-delay: .1s; } .hero .actions { animation-delay: .2s; } .hero .free { animation-delay: .3s; }
+.stage { perspective: 1400px; }
+.statement { transform: rotateY(-10deg) rotateX(6deg); transform-style: preserve-3d; transition: transform .5s cubic-bezier(.16,1,.3,1); box-shadow: 30px 50px 90px -40px rgba(20,40,30,.45), 0 1px 0 rgba(0,0,0,.04); animation: s-float 7s ease-in-out infinite; }
+@keyframes s-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+.statement dl > div { opacity: 0; transform: translateX(-14px); transition: opacity .5s, transform .6s cubic-bezier(.16,1,.3,1); transition-delay: calc(var(--i) * 180ms + 500ms); }
+.statement.is-on dl > div { opacity: 1; transform: none; }
+.statement .net dd { font-variant-numeric: tabular-nums; }
+.plan { transition: transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s; }
+.plan:hover { transform: translateY(-6px); box-shadow: 0 24px 50px -24px rgba(20,40,30,.35); }
+.rise { opacity: 0; transform: translateY(30px); transition: opacity .7s, transform .8s cubic-bezier(.16,1,.3,1); }
+.rise.is-in { opacity: 1; transform: none; }
+.sample-tag { position: fixed; right: 16px; bottom: 16px; z-index: 9; background: #1b2a24; color: #fff; font: 600 13px "Public Sans", sans-serif; padding: 8px 14px; border-radius: 999px; }
+@media (prefers-reduced-motion: reduce) { .hero h1, .hero .lead, .hero .actions, .hero .free, .statement { animation: none; } .statement dl > div, .rise { opacity: 1; transform: none; transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="container">
+    <a class="brand" href="#main"><span class="wm-text">Oakline</span><span>For owners</span></a>
+    <nav aria-label="Main">
+      <a href="#get">What you get</a>
+      <a href="#get">Owners say</a>
+      <a class="btn" href="#get">Talk to the owner</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero container" aria-labelledby="hero-title">
+    <div>
+      <h1 id="hero-title">Steady rent. No surprises.</h1>
+      <p class="lead">We run your rental for you, whether you live across town or across the country.</p>
+      <div class="actions">
+        <a class="btn" href="#get">Talk to the owner</a>
+        <a class="btn btn--quiet" href="#get">What you get</a>
+      </div>
+      <p class="free"><span>Tenant placement is free.</span></p>
+    </div>
+    <div class="stage">
+    <article class="statement" aria-labelledby="st-title">
+      <header>
+        <h2 id="st-title">Owner statement</h2>
+        <p>Sample rental, 3 bed house<br>Period: last month</p>
+      </header>
+      <dl>
+        <div style="--i:0"><dt>Rent collected</dt><dd>$1,850.00</dd></div>
+        <div style="--i:1"><dt>Repairs<small>Each with the work order and photos</small></dt><dd>&minus;$140.00</dd></div>
+        <div style="--i:2"><dt>Management fee</dt><dd>&minus;$148.00</dd></div>
+        <div class="free-row" style="--i:3"><dt>Tenant placement</dt><dd>Free</dd></div>
+        <div class="net" style="--i:4"><dt>Net to you</dt><dd data-count="1562">$1,562.00</dd></div>
+        <div style="--i:5"><dt>Paid to your bank on</dt><dd>the 10th</dd></div>
+      </dl>
+      <footer>
+        <q>Clear reports, every month, on time.</q>
+        <span>Sample owner quote. Every figure on this statement is made up.</span>
+      </footer>
+    </article>
+    </div>
+  </section>
+  <section class="container rise" id="get" aria-labelledby="get-title">
+    <div class="head">
+      <h2 id="get-title">Two ways to hand it over.</h2>
+      <p>Lease it and keep the rest, or give us the whole job.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Lease only</h3>
+        <p class="fee">One flat fee</p>
+        <ul>
+          <li>Listed on the big rental sites <span>listings</span></li>
+          <li>Showings and screening <span>leasing</span></li>
+          <li>Lease signed with your new resident <span>leasing</span></li>
+        </ul>
+      </div>
+      <div class="plan plan--full">
+        <h3>Full management</h3>
+        <p class="fee">A share of the rent</p>
+        <ul>
+          <li>Everything in lease only <span>leasing</span></li>
+          <li>Rent collected and reported to you <span>money</span></li>
+          <li>Repairs and work orders <span>upkeep</span></li>
+          <li>Resident questions answered <span>residents</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<p class="sample-tag">Sample design. Business and figures made up.</p>
+<script>
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const st = document.querySelector('.statement');
+  requestAnimationFrame(() => st.classList.add('is-on'));
+  const net = st.querySelector('[data-count]');
+  if (!calm) { const end = +net.dataset.count; const t0 = performance.now() + 1400; const tick = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / 1200)); net.textContent = '$' + Math.round(end * (1 - Math.pow(1 - k, 3))).toLocaleString() + '.00'; if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+  if (!calm) addEventListener('pointermove', (e) => { const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5; st.style.transform = `rotateY(${-10 + x * 12}deg) rotateX(${6 - y * 10}deg)`; });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+  document.querySelectorAll('.rise').forEach((el) => io.observe(el));
+})();
+</script>
+</body>
+</html>
