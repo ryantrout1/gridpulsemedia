@@ -345,6 +345,8 @@ p { margin: 0; }
 .pm .owners .inc-card p { max-width: 760px; }
 .pm .how-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px 32px; }
 .pm .how-step { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.pm .how-copy h3 { font-size: 24px; text-wrap: balance; }
+.pm .book .cta-row { justify-content: center; }
 .how-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .how-copy .num { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--clay); }
 .how-copy h3 { font-family: var(--serif); font-size: clamp(24px, 2.8vw, 30px); line-height: 1.2; }
