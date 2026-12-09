@@ -5,7 +5,7 @@ description: "The plain-language terms for using the Grid Pulse Media site and f
 
 # Terms of Service
 
-Last updated November 29, 2026.
+Last updated December 9, 2026.
 
 These terms cover this website and the marketing service Grid Pulse Media provides. A client's written agreement, if there is one, controls where it differs from this page.
 
@@ -17,11 +17,11 @@ We use AI tools to help write and organize the work. Everything starts from fact
 
 ## Price and billing
 
-The price is $999 per month plus a one-time $999 setup fee, unless we agree something different with you in writing. The setup fee covers your custom website and the setup call.
+The price is $999 per month plus a one-time $999 setup fee, unless we agree something different with you in writing. The setup fee covers your custom website and the setup call. We charge nothing until you approve your website and your first 90-day plan (see [Our guarantees](#guarantees)).
 
 ## Minimum term and canceling
 
-There is a three-month minimum. After that the service is month to month and you can cancel at any time by telling us. We stop at the end of the period you have paid for.
+There is a three-month minimum, starting on the day of your first charge. After that the service is month to month and you can cancel at any time by telling us. We stop at the end of the period you have paid for.
 
 After the first three months you can switch to hosting only for $99 a month. Your website stays up, and the posting, weekly check and replies stop until you return to the full service.
 
@@ -32,6 +32,16 @@ Your website is yours to keep, whether you stay or leave, and your domain is reg
 ## What we need from you
 
 Accurate information about your business, tell us when something changes (hours, closures, specials), and access to the accounts we are to manage. We cannot be responsible for something we were not told or could not reach.
+
+<h2 id="guarantees">Our guarantees</h2>
+
+**See it before you pay.** We do not charge the setup fee or the first month until you approve your website and your first 90-day plan. If you do not approve them, you can walk away and owe nothing. Your three-month minimum starts on the day of your first charge.
+
+**Fixed by day 30, or next month free.** We run our free check on your business when you start and again 30 days later. Every item the first check marks to fix that is in our control will be fixed by the second check, or we do not charge your next month. In our control means the hours, phone number and website link on your Google listing, a Google post in the last 30 days, an answer to every Google review, and, when we build your website, the check's website items: having a website, loading securely, fitting a phone screen, showing the same phone number as your listing, linking to your Instagram or Facebook, and its speed on a phone. It does not cover making a new Google listing, which Google verifies on its own schedule, directory listings, photos, rankings, review counts, or what AI tools say. An item the check could not read on either day does not count as missed. This guarantee applies to clients who start on or after December 9, 2026, and the free month is the one billed after the day 30 check.
+
+## Your numbers
+
+With your OK, we may show your free check numbers from before and after, such as the day you start and 90 days later, without your name or anything that identifies your business.
 
 ## What we do not promise
 
