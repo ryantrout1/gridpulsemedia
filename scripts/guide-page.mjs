@@ -66,6 +66,8 @@ export function shapeBody(html) {
     return `<h2 id="${id}">${inner}</h2>`;
   });
   out = out.replace(/<table>([\s\S]*?)<\/table>/g, '<div class="table-wrap guide-table"><table>$1</table></div>');
+  // A cell that is only a number, a share, a price or "N of M" stays on one line in a narrow column (styles.css td.num).
+  out = out.replace(/<td>(\$?[\d,.]+%?(?: of [\d,]+)?)<\/td>/g, '<td class="num">$1</td>');
   const sources = [];
   for (const m of out.matchAll(/<a href="(https?:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
     let host = "";

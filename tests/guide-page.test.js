@@ -170,3 +170,17 @@ test('nothing new on a guide page has a dash, and the build log stays quiet abou
   assert.equal(repo.status, 0);
   assert.doesNotMatch(repo.log, /takeaways|faqs|updated|type "/);
 });
+
+// A number cell ("33 of 43", "76%", "$1,750") stays on one line and its column shrinks to fit, so the words column gets
+// the width (Ryan, Dec 9 2026: the study table wrapped "33 of" over "43").
+test('number cells in a guide table get class num, words cells do not, and num cells never wrap', async () => {
+  const { shapeBody } = await import(pathToFileURL(resolve('scripts/guide-page.mjs')).href);
+  const { html } = shapeBody('<table>\n<tbody><tr>\n<td>No Google post in the last 30 days</td>\n<td>37 of 49</td>\n<td>75%</td>\n<td>$1,750</td>\n<td>2 a week</td>\n</tr>\n</tbody></table>');
+  assert.match(html, /<td>No Google post in the last 30 days<\/td>/);
+  assert.match(html, /<td class="num">37 of 49<\/td>/);
+  assert.match(html, /<td class="num">75%<\/td>/);
+  assert.match(html, /<td class="num">\$1,750<\/td>/);
+  assert.match(html, /<td>2 a week<\/td>/);
+  const css = readFileSync('styles.css', 'utf8');
+  assert.match(css, /\.guide-body td\.num \{[^}]*white-space: nowrap;[^}]*width: 1%;/);
+});
