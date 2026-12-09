@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Build Book | Sample design by Grid Pulse Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root { --paper: #f6f4ef; --card: #ffffff; --ink: #1c1a17; --ink-2: #3b3833; --muted: #77726a; --rule: #dedad1; --rust: #b4471c; --rust-2: #d35a29; --display: "Archivo Black", Impact, sans-serif; --body: "Inter", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; --ease: cubic-bezier(.16,1,.3,1); }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink-2); font: 400 1.0625rem/1.6 var(--body); overflow-x: clip; }
+:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 400; color: var(--ink); line-height: 1; letter-spacing: -0.015em; text-wrap: balance; }
+p { margin: 0; }
+img { display: block; max-width: 100%; }
+.wrap { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 48px); }
+.cs { display: none; }
+.sample-tag { position: relative; z-index: 60; display: block; margin: 0; padding: 7px 16px; text-align: center; font: 600 12px/1.3 system-ui, sans-serif; background: var(--ink); color: #fff; }
+.progress { position: fixed; left: 0; top: 0; z-index: 70; height: 4px; width: 100%; background: var(--rust); transform-origin: left; transform: scaleX(var(--p, 0)); }
+.btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; background: var(--rust); color: #fff; font: 600 1rem/1 var(--body); text-decoration: none; transition: background .2s, transform .2s var(--ease); }
+.btn:hover { background: var(--rust-2); transform: translateY(-2px); }
+
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 84px; border-bottom: 2px solid var(--ink); }
+.mark { display: inline-flex; align-items: baseline; gap: 12px; text-decoration: none; color: var(--ink); }
+.mark b { font: 400 1.5rem/1 var(--display); }
+.mark span { font: 500 .8125rem/1 var(--mono); color: var(--rust); text-transform: uppercase; letter-spacing: .1em; }
+.bar nav { display: flex; align-items: center; gap: 22px; }
+.bar nav a:not(.btn) { color: var(--ink); font-weight: 600; text-underline-offset: .25em; }
+
+.cover { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; padding-block: 48px 96px; align-items: start; }
+.frame { position: relative; margin: 0; overflow: hidden; aspect-ratio: 4 / 5; background: #ddd; }
+.frame img { width: 100%; height: 100%; object-fit: cover; }
+.cover .frame { aspect-ratio: 5 / 6; }
+.cover .frame img { animation: kb 24s ease-in-out infinite alternate; }
+@keyframes kb { from { transform: scale(1.02); } to { transform: scale(1.12) translate(-2%, -1%); } }
+.issue { position: absolute; left: 18px; top: 18px; padding: 8px 12px; background: var(--paper); font: 500 .8125rem/1 var(--mono); color: var(--ink); text-transform: uppercase; letter-spacing: .08em; }
+.cover h1 { font-size: clamp(2.8rem, 1rem + 3.8vw, 4.8rem); animation: in .9s var(--ease) both; }
+.cover h1 .n { color: var(--rust); }
+.lead { margin-top: 18px; font-size: 1.1875rem; animation: in .9s .1s var(--ease) both; }
+.cover .btn { margin-top: 26px; animation: in .9s .2s var(--ease) both; }
+@keyframes in { from { opacity: 0; transform: translateY(16px); } }
+.contents { list-style: none; margin: 40px 0 0; padding: 0; border-top: 2px solid var(--ink); }
+.contents li { border-bottom: 1px solid var(--rule); animation: in .7s var(--ease) both; animation-delay: calc(var(--i) * 80ms + 300ms); }
+.contents a { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 12px; min-height: 58px; color: var(--ink); text-decoration: none; transition: padding .3s var(--ease), color .2s; }
+.contents a span { font: 500 .875rem var(--mono); color: var(--rust); }
+.contents a i { font-style: normal; color: var(--muted); transition: transform .3s var(--ease); }
+.contents a:hover { padding-left: 8px; color: var(--rust); }
+.contents a:hover i { transform: translateX(4px); }
+
+.case { padding-block: clamp(72px, 8vw, 112px); border-top: 2px solid var(--ink); }
+.case-head { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; align-items: baseline; }
+.case-head .no { font: 400 4.4rem/1 var(--display); color: transparent; -webkit-text-stroke: 1.5px var(--rust); }
+.case-head h2 { font-size: clamp(2.2rem, 1rem + 3vw, 3.8rem); }
+.case-head p { margin-top: 10px; font-size: 1.125rem; }
+.spread { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; margin-top: 44px; align-items: start; }
+.spread--flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.spread--flip > :first-child { order: 2; }
+.cap { margin-top: 10px; font: 500 .8125rem/1.4 var(--mono); color: var(--muted); }
+.spec { margin: 0; border-top: 2px solid var(--ink); }
+.spec div { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.spec dt { font: 500 .8125rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.spec dd { margin: 0; color: var(--ink); font-weight: 600; }
+.gauge { margin-top: 28px; padding: 22px; background: var(--card); border: 1px solid var(--rule); }
+.gauge p { font: 500 .8125rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.gauge__row { display: flex; align-items: flex-end; gap: 28px; margin-top: 14px; }
+.tire { display: grid; justify-items: center; gap: 8px; }
+.tire i { display: block; width: var(--s); aspect-ratio: 1; border-radius: 50%; border: 12px solid var(--ink); box-shadow: inset 0 0 0 6px #555; transition: width 1.2s var(--ease); }
+.gauge.is-in .tire--after i { animation: grow 1.2s .2s var(--ease) both; }
+@keyframes grow { from { width: 92px; } }
+.tire b { font: 400 1.75rem/1 var(--display); color: var(--ink); }
+.tire--after b { color: var(--rust); }
+.pull { margin: 28px 0 0; padding-left: 20px; border-left: 4px solid var(--rust); }
+.pull p { font: 400 1.5rem/1.2 var(--display); color: var(--ink); }
+.pull footer { margin-top: 10px; font: 500 .8125rem var(--mono); color: var(--muted); }
+.case-call { margin-top: 32px; }
+.case-call a { color: var(--rust); font-weight: 600; text-underline-offset: .25em; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pair .frame { aspect-ratio: 3 / 4; }
+.compare { position: relative; overflow: hidden; aspect-ratio: 4 / 3; }
+.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.compare .after { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--x, 50%)); }
+.compare .after-img { filter: none; }
+.compare .before-img { filter: grayscale(1) contrast(.9) brightness(.8); }
+.compare .handle { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 3px; background: #fff; transform: translateX(-50%); pointer-events: none; }
+.compare .handle::after { content: "\2194"; position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--rust); color: #fff; font-size: 1.25rem; transform: translate(-50%, -50%); }
+.compare label { position: absolute; bottom: 14px; padding: 6px 10px; background: rgba(28,26,23,.8); color: #fff; font: 500 .75rem var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+.compare .lb { left: 14px; } .compare .la { right: 14px; }
+.compare input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+
+.bench { background: var(--ink); color: #e9e5dc; }
+.bench .case-head h2, .bench .case-head p { color: #fff; }
+.bench .spec { border-color: #fff; }
+.bench .spec div { border-color: rgba(255,255,255,.15); }
+.bench .spec dd { color: #fff; }
+.bench .cap { color: #a59f94; }
+.ticks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; margin-top: 36px; }
+.ticks div { padding: 22px; background: #2a2723; }
+.ticks b { display: block; font: 400 2.6rem/1 var(--display); color: var(--rust-2); }
+.ticks span { font-size: .9375rem; color: #cfc9bd; }
+
+.talk { padding-block: clamp(72px, 8vw, 112px); text-align: center; }
+.talk h2 { font-size: clamp(2.4rem, 1rem + 3vw, 4rem); }
+.talk p { margin: 14px auto 0; max-width: 40ch; font-size: 1.125rem; }
+.talk .btn { margin-top: 24px; }
+.foot { padding-block: 36px; border-top: 2px solid var(--ink); color: var(--muted); font-size: .9375rem; }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.rise { opacity: 0; transform: translateY(28px); transition: opacity .8s, transform .9s var(--ease); }
+.rise.is-in { opacity: 1; transform: none; }
+@media (max-width: 64rem) { .cover, .spread, .spread--flip { grid-template-columns: minmax(0, 1fr); gap: 32px; } .spread--flip > :first-child { order: 0; } .ticks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cover .frame { aspect-ratio: 4 / 3; } }
+@media (max-width: 40rem) { .cl, .mark span { display: none; } .cs { display: inline; } .bar nav a:not(.btn) { display: none; } .case-head { grid-template-columns: minmax(0, 1fr); gap: 4px; } .case-head .no { font-size: 3rem; } .spec div { grid-template-columns: minmax(0, 1fr); gap: 2px; } .pair { grid-template-columns: minmax(0, 1fr); } .bar .btn { min-height: 44px; padding: 0 14px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rise { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<p class="sample-tag">Sample design. Business and builds made up.</p>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top"><b>The Build Book</b><span>Ridgeback Off-Road</span></a>
+    <nav aria-label="Main"><a href="#contents">Contents</a><a class="btn" href="#talk">Call (435) 555-0163</a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap cover" aria-labelledby="hero-title">
+    <figure class="frame"><img src="https://images.unsplash.com/photo-1753376295626-becbc3765aaa?auto=format&fit=crop&w=1400&h=1680&q=70" alt="A built orange and black off-road machine crawling over rocks"><figcaption class="issue">Issue 04 · Fall</figcaption></figure>
+    <div>
+      <h1 id="hero-title">From rubbing <span class="n">32s</span> to clearing <span class="n">35s.</span></h1>
+      <p class="lead">Real southern Utah jobs: what came in and what rolled out.</p>
+      <a class="btn" href="#talk">Talk about your build</a>
+      <ol class="contents" id="contents" aria-label="In this book">
+        <li style="--i:0"><a href="#ranger"><span>01</span><b>The Ranger long travel</b><i>&rarr;</i></a></li>
+        <li style="--i:1"><a href="#vegas"><span>02</span><b>Vegas to St. George for a turbo</b><i>&rarr;</i></a></li>
+        <li style="--i:2"><a href="#rolled"><span>03</span><b>Rolled, then rebuilt</b><i>&rarr;</i></a></li>
+        <li style="--i:3"><a href="#bench"><span>04</span><b>On the engine bench</b><i>&rarr;</i></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <article class="wrap case" id="ranger" aria-labelledby="ranger-title">
+    <header class="case-head rise"><span class="no">01</span><div><h2 id="ranger-title">The Ranger long travel.</h2><p>It rubbed on stock tires. It left on a long travel kit.</p></div></header>
+    <div class="spread">
+      <div class="rise">
+        <figure class="frame"><img src="https://images.unsplash.com/photo-1777354845976-b4113fb91512?auto=format&fit=crop&w=1300&h=1625&q=70" alt="An off-road machine climbing a rocky hill" loading="lazy"></figure>
+        <p class="cap">First ride after the install.</p>
+      </div>
+      <div class="rise">
+        <dl class="spec">
+          <div><dt>Machine</dt><dd>Utility side-by-side, 1000cc</dd></div>
+          <div><dt>Came in</dt><dd>Rubbing on stock tires</dd></div>
+          <div><dt>Work</dt><dd>Long travel kit, new shocks</dd></div>
+          <div><dt>Shop time</dt><dd>3 days</dd></div>
+        </dl>
+        <div class="gauge" data-gauge>
+          <p>Tire size</p>
+          <div class="gauge__row">
+            <div class="tire"><i style="--s:92px"></i><b>32"</b></div>
+            <div class="tire tire--after"><i style="--s:118px"></i><b>35"</b></div>
+          </div>
+        </div>
+        <blockquote class="pull"><p>"Went from rubbing on 32s to clearing 35s."</p><footer>Shop post</footer></blockquote>
+      </div>
+    </div>
+    <p class="case-call"><a href="#talk">Call about your build</a></p>
+  </article>
+
+  <article class="wrap case" id="vegas" aria-labelledby="vegas-title">
+    <header class="case-head rise"><span class="no">02</span><div><h2 id="vegas-title">Vegas to St. George for a turbo.</h2><p>Engine, turbo and lights, done in one visit.</p></div></header>
+    <div class="spread spread--flip">
+      <div class="rise">
+        <figure class="frame" style="aspect-ratio:4/3"><img src="https://images.unsplash.com/photo-1780982907234-1ba4530b52b3?auto=format&fit=crop&w=1300&h=975&q=70" alt="An engine bay opened up in the shop" loading="lazy"></figure>
+        <p class="cap">"All wired in and lighting up his nights."</p>
+      </div>
+      <div class="rise">
+        <dl class="spec">
+          <div><dt>Came from</dt><dd>Las Vegas, Nevada</dd></div>
+          <div><dt>Work</dt><dd>New engine, new turbo</dd></div>
+          <div><dt>Extras</dt><dd>Whips and wheel lights, wired in</dd></div>
+          <div><dt>Drive</dt><dd>2 hours each way, worth it</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="case-call"><a href="#talk">Call about your engine</a></p>
+  </article>
+
+  <article class="wrap case" id="rolled" aria-labelledby="rolled-title">
+    <header class="case-head rise"><span class="no">03</span><div><h2 id="rolled-title">Rolled, then rebuilt.</h2><p>They come in bent and leave built the owner's way. Drag to see.</p></div></header>
+    <div class="spread">
+      <div class="rise">
+        <div class="compare" data-compare>
+          <img class="before-img" src="https://images.unsplash.com/photo-1767651871489-146f3815f310?auto=format&fit=crop&w=1300&h=975&q=70" alt="Damaged machines on a trailer, before" loading="lazy">
+          <div class="after"><img class="after-img" src="https://images.unsplash.com/photo-1765542280777-968ae7dc9368?auto=format&fit=crop&w=1300&h=975&q=70" alt="A rebuilt side-by-side in the air, after" loading="lazy"></div>
+          <span class="handle" aria-hidden="true"></span>
+          <label class="lb">Came in</label><label class="la">Rolled out</label>
+          <input type="range" min="0" max="100" value="50" aria-label="Before and after">
+        </div>
+      </div>
+      <dl class="spec rise">
+        <div><dt>Damage</dt><dd>Rolled on a ledge, frame and cage bent</dd></div>
+        <div><dt>Work</dt><dd>Frame up repair, new cage, paint</dd></div>
+        <div><dt>Pickup</dt><dd>Collision jobs get pickup anywhere in southern Utah</dd></div>
+        <div><dt>Shop time</dt><dd>3 weeks</dd></div>
+      </dl>
+    </div>
+    <p class="case-call"><a href="#talk">Call about your repair</a></p>
+  </article>
+
+  <section class="case bench" id="bench" aria-labelledby="bench-title">
+    <div class="wrap">
+      <header class="case-head rise"><span class="no">04</span><div><h2 id="bench-title">On the engine bench.</h2><p>What's apart on the bench right now.</p></div></header>
+      <div class="ticks">
+        <div class="rise"><b data-n="6">6</b><span>Engines being rebuilt</span></div>
+        <div class="rise"><b data-n="3">3</b><span>Turbos on order</span></div>
+        <div class="rise"><b data-n="11">11</b><span>Machines in the shop</span></div>
+        <div class="rise"><b data-n="6">6</b><span>Month warranty on rebuilt engines</span></div>
+      </div>
+      <div class="spread" style="margin-top:40px">
+        <div class="rise"><figure class="frame" style="aspect-ratio:16/9"><img src="https://images.unsplash.com/photo-1760310936486-4dd450aab2a8?auto=format&fit=crop&w=1300&h=731&q=70" alt="The shop workbench and tool wall" loading="lazy"></figure><p class="cap">The bench, this week.</p></div>
+        <dl class="spec rise">
+          <div><dt>Rebuilds</dt><dd>Engines, transmissions and differentials</dd></div>
+          <div><dt>Parts</dt><dd>New and used, in stock or ordered same day</dd></div>
+          <div><dt>Finish</dt><dd>Sandblasting and powder coat in house</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap talk" id="talk" aria-labelledby="talk-title">
+    <h2 id="talk-title" class="rise">Your build goes in the next issue.</h2>
+    <p class="rise">Tell us what you ride and what you want out of it. Financing available.</p>
+    <a class="btn rise" href="#talk"><span class="cl">Call (435) 555-0163</span><span class="cs">Call us</span></a>
+  </section>
+</main>
+<footer class="foot"><div class="wrap"><p>Ridgeback Off-Road · St. George, Utah</p><p>Sample design by Grid Pulse Media.</p></div></footer>
+
+<script>
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.2 });
+  document.querySelectorAll('.rise, [data-gauge]').forEach((r, i) => { r.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(r); });
+  const bar = document.querySelector('.progress');
+  addEventListener('scroll', () => { const h = document.documentElement; bar.style.setProperty('--p', h.scrollTop / (h.scrollHeight - h.clientHeight)); }, { passive: true });
+  // Before and after: drag, or Tab to the slider and use the arrow keys
+  const cmp = document.querySelector('[data-compare]'), range = cmp.querySelector('input');
+  const set = (v) => cmp.style.setProperty('--x', v + '%');
+  range.addEventListener('input', () => { set(range.value); swept = true; });
+  let swept = false;
+  // Sweep once on its own when it comes into view
+  if (!calm) new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); let t0 = 0; const go = (t) => { if (swept) return; if (!t0) t0 = t; const p = Math.min(1, (t - t0) / 2200); const v = 50 + 35 * Math.sin(p * Math.PI * 2); set(v); range.value = v; if (p < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); }, { threshold: 0.5 }).observe(cmp);
+})();
+</script>
+</body>
+</html>

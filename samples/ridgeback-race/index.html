@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ridgeback Off-Road | Sample design by Grid Pulse Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #0c0c0b; --ink-2: #191917; --bone: #efe9dc; --muted: #a39d90; --red: #e2231a; --red-2: #ff3b2f; --line: rgba(239,233,220,.16); --display: "Oswald", Impact, sans-serif; --cond: "Barlow Condensed", sans-serif; --body: "Barlow", system-ui, sans-serif; --ease: cubic-bezier(.16,1,.3,1); }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ink); color: var(--bone); font: 400 1.125rem/1.55 var(--body); overflow-x: clip; }
+:focus-visible { outline: 3px solid var(--red-2); outline-offset: 3px; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 700; text-transform: uppercase; line-height: .92; letter-spacing: .005em; text-wrap: balance; }
+p { margin: 0; }
+img { display: block; max-width: 100%; }
+.wrap { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 56px); }
+.sample-tag { position: relative; z-index: 60; display: block; margin: 0; padding: 7px 16px; text-align: center; font: 600 12px/1.3 system-ui, sans-serif; background: var(--red); color: #fff; }
+.btn { display: inline-flex; align-items: center; min-height: 54px; padding: 0 24px; background: var(--red); color: #fff; font: 700 1.125rem/1 var(--cond); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%); transition: background .2s, transform .2s var(--ease); }
+.btn:hover { background: var(--red-2); transform: translateX(3px); }
+.link { color: var(--bone); font-weight: 600; text-underline-offset: .25em; }
+
+.bar { position: absolute; top: 30px; left: 0; right: 0; z-index: 5; }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 88px; }
+.mark { display: inline-grid; padding: 8px 14px 6px; background: var(--bone); color: var(--ink); text-decoration: none; transform: skewX(-8deg); }
+.mark b { font: 700 1.5rem/1 var(--display); text-transform: uppercase; letter-spacing: .02em; transform: skewX(8deg); }
+.mark span { font: 700 .75rem/1.2 var(--cond); letter-spacing: .24em; text-transform: uppercase; color: var(--red); transform: skewX(8deg); }
+
+.poster { position: relative; isolation: isolate; min-height: min(100svh, 920px); display: flex; align-items: flex-end; padding: 180px 0 80px; overflow: hidden; }
+.poster__bg { position: absolute; inset: -6%; z-index: -2; background: url("https://images.unsplash.com/photo-1765542358420-848a3ec1e4ea?auto=format&fit=crop&w=2200&q=70") center 45% / cover; animation: push 22s ease-in-out infinite alternate; }
+@keyframes push { from { transform: scale(1.03) translate(0, 0); } to { transform: scale(1.14) translate(-2.5%, 1%); } }
+.poster::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(12,12,11,.92) 0%, rgba(12,12,11,.55) 50%, rgba(12,12,11,.15) 100%), linear-gradient(0deg, rgba(12,12,11,.9) 0%, transparent 45%); }
+.dust { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(40% 30% at 70% 80%, rgba(239,200,150,.22), transparent 70%); animation: dust 9s ease-in-out infinite alternate; }
+@keyframes dust { to { transform: translateX(-6%) scale(1.15); opacity: .6; } }
+.poster h1 { font-size: clamp(4rem, 1rem + 8vw, 9.5rem); max-width: 8ch; }
+.poster h1 .ln { display: block; overflow: hidden; }
+.poster h1 .ln > span { display: block; animation: slam .8s var(--ease) both; animation-delay: calc(var(--i) * 120ms + 100ms); }
+.poster h1 .ln:last-child > span { color: var(--red); }
+@keyframes slam { from { transform: translateY(100%) skewY(6deg); } }
+.lead { margin-top: 22px; max-width: 34ch; font-size: 1.25rem; animation: fade .9s .6s both; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 30px; animation: fade .9s .75s both; }
+.hours { margin-top: 18px; color: var(--muted); font-size: .9375rem; animation: fade .9s .9s both; }
+@keyframes fade { from { opacity: 0; transform: translateY(12px); } }
+.speed { position: absolute; right: clamp(20px, 4vw, 56px); bottom: 80px; display: grid; justify-items: end; gap: 4px; font-family: var(--cond); text-transform: uppercase; animation: fade 1s 1.1s both; }
+.speed b { font: 700 clamp(3rem, 1rem + 4vw, 5.5rem)/1 var(--display); color: var(--bone); }
+.speed span { letter-spacing: .2em; color: var(--muted); font-size: .875rem; }
+
+.stripe { display: flex; overflow: hidden; background: var(--bone); color: var(--ink); }
+.stripe__track { display: flex; width: max-content; animation: run 30s linear infinite; }
+.stripe span { padding: 14px 26px; font: 700 1.5rem/1 var(--cond); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.stripe span:nth-child(odd) { color: var(--red); }
+@keyframes run { to { transform: translateX(-50%); } }
+
+.sect { padding-block: clamp(88px, 10vw, 136px); }
+.sect h2 { font-size: clamp(2.8rem, 1rem + 4.4vw, 5.6rem); }
+.racer { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 64px; align-items: center; }
+.shot { position: relative; margin: 0; overflow: hidden; aspect-ratio: 4 / 5; }
+.shot img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 1.4s var(--ease); }
+.shot.is-in img { transform: scale(1); }
+.shot::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 2px var(--line); }
+.plate { display: inline-flex; align-items: center; gap: 16px; margin-top: 28px; padding: 14px 22px 14px 14px; background: var(--bone); color: var(--ink); transform: skewX(-8deg); }
+.plate > * { transform: skewX(8deg); }
+.plate b { display: grid; place-items: center; width: 68px; height: 56px; background: var(--red); color: #fff; font: 700 2.4rem/1 var(--display); }
+.plate span { font: 700 1.125rem/1.1 var(--cond); text-transform: uppercase; letter-spacing: .06em; }
+.results { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 2px; }
+.results li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+.results b { font: 700 1.25rem/1.2 var(--cond); text-transform: uppercase; color: var(--red); letter-spacing: .04em; }
+.results span { color: #d8d2c5; }
+
+.board { background: var(--ink-2); }
+.board .sub { margin-top: 16px; max-width: 46ch; color: var(--muted); font-size: 1.1875rem; }
+.board ol { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; counter-reset: p; }
+.board li { position: relative; display: grid; align-content: start; gap: 12px; min-height: 280px; padding: 26px 22px; background: var(--ink); counter-increment: p; overflow: hidden; transition: transform .4s var(--ease); }
+.board li::before { content: "0" counter(p); font: 700 3.6rem/1 var(--display); color: transparent; -webkit-text-stroke: 1.5px var(--red); }
+.board li::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
+.board li:hover { transform: translateY(-8px); }
+.board li:hover::after { transform: none; }
+.board b { font: 700 1.6rem/1 var(--display); text-transform: uppercase; }
+.board span { color: #cfc9bc; font-size: 1rem; }
+
+.season { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: center; }
+.season blockquote { margin: 0; }
+.season blockquote p { font: 700 clamp(2.6rem, 1rem + 4vw, 5.2rem)/.95 var(--display); text-transform: uppercase; }
+.season blockquote p em { font-style: normal; color: var(--red); }
+.season footer { margin-top: 20px; color: var(--muted); font: 700 1rem/1 var(--cond); letter-spacing: .14em; text-transform: uppercase; }
+.count { display: flex; gap: 10px; margin-top: 30px; }
+.count div { display: grid; justify-items: center; min-width: 88px; padding: 12px 8px; border: 2px solid var(--line); }
+.count b { font: 700 2.6rem/1 var(--display); }
+.count span { font: 700 .75rem/1 var(--cond); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+
+.call { background: var(--red); color: #fff; }
+.call .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: end; }
+.call p { margin-top: 18px; font-size: 1.25rem; max-width: 36ch; }
+.call .btn { margin-top: 26px; background: var(--ink); }
+.call address { font-style: normal; font-size: 1.0625rem; line-height: 1.7; }
+.foot { padding-block: 40px; color: var(--muted); font-size: .9375rem; }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+.rise { opacity: 0; transform: translateY(34px); transition: opacity .8s, transform .9s var(--ease); }
+.rise.is-in { opacity: 1; transform: none; }
+@media (max-width: 64rem) { .racer, .season, .call .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; } .board ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } .board li:last-child { grid-column: 1 / -1; min-height: 0; } .speed { display: none; } .shot { aspect-ratio: 16 / 11; } }
+@media (max-width: 40rem) { .board ol { grid-template-columns: minmax(0, 1fr); } .board li { min-height: 0; } .board li:last-child { grid-column: auto; } .results li { grid-template-columns: minmax(0, 1fr); gap: 4px; } .count div { min-width: 0; flex: 1; } .bar .btn { min-height: 44px; padding: 0 16px; font-size: 1rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rise { opacity: 1; transform: none; } .shot img { transform: none; } }
+</style>
+</head>
+<body>
+<p class="sample-tag">Sample design. Business and details made up.</p>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top"><b>Ridgeback</b><span>Off-Road</span></a>
+    <a class="btn" href="#call">Book a build</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="poster" aria-labelledby="hero-title">
+    <div class="poster__bg" role="img" aria-label="A side-by-side in the air over a dirt track"></div>
+    <div class="dust" aria-hidden="true"></div>
+    <div class="wrap">
+      <h1 id="hero-title"><span class="ln"><span style="--i:0">We build</span></span><span class="ln"><span style="--i:1">what</span></span><span class="ln"><span style="--i:2">we race.</span></span></h1>
+      <p class="lead">Engines, long travel and lighting from the shop that lines up on race day too.</p>
+      <div class="actions">
+        <a class="btn" href="#call">Call (435) 555-0163</a>
+        <a class="link" href="#call">Text a photo</a>
+      </div>
+      <p class="hours">Open Mon to Fri 8 to 5, Sat 9 to noon.</p>
+    </div>
+    <div class="speed" aria-hidden="true"><b data-count="140">140</b><span>Builds out the door this year</span></div>
+  </section>
+
+  <div class="stripe" aria-hidden="true"><div class="stripe__track">
+    <span>Long travel</span><span>Turbo rebuilds</span><span>Clutch tuning</span><span>Light bars</span><span>Collision</span><span>Race prep</span>
+    <span>Long travel</span><span>Turbo rebuilds</span><span>Clutch tuning</span><span>Light bars</span><span>Collision</span><span>Race prep</span>
+  </div></div>
+
+  <section class="sect wrap" aria-labelledby="racer-title">
+    <div class="racer">
+      <figure class="shot rise"><img src="https://images.unsplash.com/photo-1788178243361-a26510a3816f?auto=format&fit=crop&w=1100&h=1375&q=70" alt="A red off-road machine cutting across a pale sand dune" loading="lazy"></figure>
+      <div class="rise">
+        <h2 id="racer-title">Tested where it counts.</h2>
+        <div class="plate"><b>27</b><span>Ridgeback<br>race team</span></div>
+        <ul class="results">
+          <li><b>Season opener</b><span>Fresh engine and rear end, on the line before sunrise.</span></li>
+          <li><b>Round 3</b><span>Good hole shot, 4th on a very technical course.</span></li>
+          <li><b>Dune series</b><span>Everything we learn out there goes into your machine.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect board" aria-labelledby="board-title">
+    <div class="wrap">
+      <h2 id="board-title" class="rise">The pit board.</h2>
+      <p class="sub rise">What comes through the shop for riders who want more out of the machine.</p>
+      <ol>
+        <li class="rise"><b>Long travel</b><span>A Ranger went from rubbing on 32s to clearing 35s.</span></li>
+        <li class="rise"><b>Engines and turbos</b><span>A rider drove up from Las Vegas and left with a new engine and turbo.</span></li>
+        <li class="rise"><b>Transmissions</b><span>Rebuilt and warrantied, so the next hill isn't the last one.</span></li>
+        <li class="rise"><b>Suspension</b><span>Shocks, sway bars and radius rods. Bent one? Time to upgrade.</span></li>
+        <li class="rise"><b>Lights and wiring</b><span>Bars, whips and wheel lights, wired with nothing showing.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sect wrap" aria-labelledby="season-title">
+    <h2 id="season-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Dune season</h2>
+    <div class="season">
+      <blockquote class="rise">
+        <p>Don't be the one that shows up <em>still stock.</em></p>
+        <footer>Dune season is coming</footer>
+        <div class="count" data-countdown>
+          <div><b data-d>0</b><span>Days</span></div>
+          <div><b data-h>0</b><span>Hours</span></div>
+          <div><b data-m>0</b><span>Min</span></div>
+        </div>
+      </blockquote>
+      <figure class="shot rise"><img src="https://images.unsplash.com/photo-1782187859791-8d79c2b2d121?auto=format&fit=crop&w=1000&h=1250&q=70" alt="Two red ATVs parked on top of a desert dune" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="sect call" id="call" aria-labelledby="call-title">
+    <div class="wrap">
+      <div class="rise">
+        <h2 id="call-title">Get it race ready.</h2>
+        <p>Tell us what you ride and where you're taking it. Financing available.</p>
+        <a class="btn" href="#call">Call (435) 555-0163</a>
+      </div>
+      <address class="rise">Ridgeback Off-Road<br>St. George, Utah<br>Mon to Fri 8 to 5, Sat 9 to noon</address>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap"><p>Ridgeback Off-Road · St. George, Utah</p><p>Sample design by Grid Pulse Media.</p></div></footer>
+
+<script>
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+  document.querySelectorAll('.rise').forEach((el, i) => { el.style.transitionDelay = (i % 5) * 80 + 'ms'; io.observe(el); });
+  // Countdown to the first of next October, dune season
+  const box = document.querySelector('[data-countdown]');
+  const now = new Date(); let t = new Date(now.getFullYear(), 9, 1); if (t <= now) t = new Date(now.getFullYear() + 1, 9, 1);
+  const tick = () => { const ms = t - new Date(); box.querySelector('[data-d]').textContent = Math.floor(ms / 864e5); box.querySelector('[data-h]').textContent = Math.floor(ms / 36e5) % 24; box.querySelector('[data-m]').textContent = Math.floor(ms / 6e4) % 60; };
+  tick(); setInterval(tick, 30000);
+  // Builds counter rolls up on load
+  const n = document.querySelector('[data-count]');
+  if (!calm) { const to = +n.dataset.count; let t0 = 0; const step = (x) => { if (!t0) t0 = x; const p = Math.min(1, (x - t0) / 1800); n.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }; n.textContent = '0'; setTimeout(() => requestAnimationFrame(step), 1100); }
+})();
+</script>
+</body>
+</html>
