@@ -950,3 +950,11 @@ html:not(.js) .flip-btn { display: none; }
 .guarantees li { font-size: 16px; line-height: 1.5; color: var(--muted); padding-left: 16px; border-left: 3px solid var(--good); }
 .guarantees b { color: var(--ink); }
 .guarantees a { color: var(--ink); white-space: nowrap; }
+
+/* The featured guide that opens /guides/ (claude/gpm-compete-citevantage-plan.md, Phase 5b). */
+.featured-guide { background: var(--tint); border-radius: 14px; padding: clamp(20px, 4vw, 32px); margin: 8px 0 32px; display: grid; gap: 10px; }
+.featured-guide h2 { margin: 0; font-size: clamp(22px, 3vw, 28px); }
+.featured-guide h2 a { color: var(--ink); }
+.featured-guide p { margin: 0; }
+.featured-stat { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; color: var(--muted); }
+.featured-stat b { font-family: var(--display); font-size: clamp(44px, 7vw, 64px); line-height: 1; color: var(--ink); }

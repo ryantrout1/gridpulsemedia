@@ -23,16 +23,17 @@ const DASH = new RegExp('[\\u2010-\\u2015\\u2212]');
 // its own copy next to a config that has those PATHS (and the real topics), so a fixture can have paths made of fixture guides.
 const made = [];
 after(() => { for (const d of made) rmSync(d, { recursive: true, force: true }); });
-function build(fixture, paths) {
+function build(fixture, paths, featured = null) {
   const dir = mkdtempSync(join(tmpdir(), 'gpm-guides-'));
   made.push(dir);
-  if (paths) {
+  // A fixture never has the real featured guide, so a fixture build always gets its own FEATURED (none unless given).
+  if (paths || fixture) {
     mkdirSync(join(dir, 'scripts'));
     copyFileSync(join(ROOT, 'scripts', 'build-guides.mjs'), join(dir, 'scripts', 'build-guides.mjs'));
     copyFileSync(join(ROOT, 'scripts', 'guide-page.mjs'), join(dir, 'scripts', 'guide-page.mjs'));
     const real = JSON.stringify(pathToFileURL(join(ROOT, 'scripts', 'guide-config.mjs')).href);
-    // Everything from the real config, with this fixture's PATHS in place of the real ones (a local export wins over export *).
-    writeFileSync(join(dir, 'scripts', 'guide-config.mjs'), `export * from ${real};\nexport const PATHS = ${JSON.stringify(paths)};\n`);
+    // Everything from the real config, with this fixture's PATHS and FEATURED in place of the real ones (a local export wins over export *).
+    writeFileSync(join(dir, 'scripts', 'guide-config.mjs'), `export * from ${real};\n${paths ? `export const PATHS = ${JSON.stringify(paths)};\n` : ''}export const FEATURED = ${JSON.stringify(featured)};\n`);
     symlinkSync(join(ROOT, 'node_modules'), join(dir, 'node_modules'), 'junction');
   } else {
     symlinkSync(join(ROOT, 'scripts'), join(dir, 'scripts'), 'junction');
@@ -482,4 +483,30 @@ test('with no guides there are no controls to show', () => {
   const none = build({});
   assert.equal(none.status, 0, none.log);
   assert.equal(finderOf(none.read('guides/index.html')), null);
+});
+
+// Featured guide (Miloe plan claude/gpm-compete-citevantage-plan.md, Phase 5b): FEATURED {slug, stat, label} in
+// scripts/guide-config.mjs opens /guides/ with that guide and its stat, before the search and Start here. A slug with no
+// guide stops the build, naming the slug; FEATURED null shows no block.
+test('FEATURED opens /guides/ with its guide, stat and label, before the search', () => {
+  const fx = build(FIXTURE, null, { slug: 'reviews-b', stat: '62%', label: 'of the firms we checked had no Google post in 30 days' });
+  assert.equal(fx.status, 0, fx.log);
+  const html = fx.read('guides/index.html');
+  const block = /<section class="featured-guide"[\s\S]*?<\/section>/.exec(html)?.[0] ?? '';
+  assert.match(block, /<p class="featured-stat"><b>62%<\/b> <span>of the firms we checked had no Google post in 30 days<\/span><\/p>/);
+  assert.match(block, /<a href="\/guides\/reviews-b\/">Reviews B<\/a>/);
+  assert.match(block, /Reviews B, a short description\./);
+  assert.ok(html.indexOf('class="featured-guide"') < html.indexOf('class="guide-finder"'), 'before the search');
+  assert.ok(html.indexOf('<h1>Guides</h1>') < html.indexOf('class="featured-guide"'), 'under the title');
+});
+
+test('FEATURED with a slug that has no guide stops the build, and none shows no block', () => {
+  const bad = build(FIXTURE, null, { slug: 'no-such-guide', stat: '5%', label: 'of nothing' });
+  assert.notEqual(bad.status, 0);
+  assert.match(bad.log, /FEATURED.*no-such-guide/);
+  const none = build(FIXTURE);
+  assert.equal(none.status, 0, none.log);
+  assert.doesNotMatch(none.read('guides/index.html'), /featured-guide/);
+  const blank = build(FIXTURE, null, { slug: 'reviews-b', stat: '', label: 'x' });
+  assert.notEqual(blank.status, 0);
 });

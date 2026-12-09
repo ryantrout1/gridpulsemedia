@@ -49,6 +49,11 @@ export function pathLabel(steps, minutes) {
 
 // Learning paths: a few guides in a set order, with a page of their own at /guides/paths/<id>/.
 // "steps" are guide slugs (the file name in content/guides, without .md), in the order to do them.
+// The featured guide that opens /guides/ (Miloe plan claude/gpm-compete-citevantage-plan.md, Phase 5b): a slug in
+// content/guides, the stat shown big (as the guide states it) and the words after it. A slug with no guide stops the
+// build. null shows no featured block.
+export const FEATURED = null;
+
 // A guide can be in one path only. The time shown for a path is the sum of its guides' minutes, so every step needs minutes.
 // A new guide does not have to be in a path. To add it to one, put its slug in the list. To add a path, add an entry here.
 // A slug that has no guide, or a guide already in an earlier path, is left out and named in the build log.

@@ -85,6 +85,22 @@ export function byline(meta, x) {
 export const typeTag = (x) => (x.type ? `<p class="guide-type">${esc(x.type.label)}</p>\n` : "");
 export const cardTag = (x) => (x.type ? `<p class="guide-type">${esc(x.type.label)}</p>` : "");
 
+/** The featured guide block on /guides/, or "" when FEATURED is null. A bad FEATURED stops the build. */
+export function featuredBlock(f, guides) {
+  if (!f) return "";
+  const g = guides.find((x) => x.slug === f.slug);
+  if (!g) throw new Error(`FEATURED in scripts/guide-config.mjs names ${f.slug}, which has no guide in content/guides`);
+  for (const k of ["stat", "label"]) {
+    if (typeof f[k] !== "string" || !f[k].trim()) throw new Error(`FEATURED in scripts/guide-config.mjs needs a ${k}`);
+  }
+  return `<section class="featured-guide" aria-labelledby="featured-heading">
+<p class="featured-stat"><b>${esc(f.stat)}</b> <span>${esc(f.label)}</span></p>
+<h2 id="featured-heading"><a href="/guides/${g.slug}/">${esc(g.heading)}</a></h2>
+<p>${esc(g.meta.description)}</p>${cardTag(g.x)}
+</section>
+`;
+}
+
 export function takeawaysBox(x) {
   if (!x.takeaways.length) return "";
   return `<aside class="guide-takeaways" aria-labelledby="takeaways"><h2 id="takeaways">Key takeaways</h2><ul>${x.takeaways.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></aside>\n`;

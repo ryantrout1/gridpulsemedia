@@ -7,8 +7,8 @@
 // /guides/ has a search box and chips (guides.js and guides-filter.js at the site root). They ship hidden and the script shows them.
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from "node:fs";
 import { marked } from "marked";
-import { TOPICS, TIME_CHIPS, PATHS, timeLabel, pathLabel } from "./guide-config.mjs";
-import { extras, shapeBody, byline, typeTag, cardTag, takeawaysBox, toc, questions, sourcesList, pageData, dateText, CHECK_BOX } from "./guide-page.mjs";
+import { TOPICS, TIME_CHIPS, PATHS, FEATURED, timeLabel, pathLabel } from "./guide-config.mjs";
+import { extras, shapeBody, byline, typeTag, cardTag, featuredBlock, takeawaysBox, toc, questions, sourcesList, pageData, dateText, CHECK_BOX } from "./guide-page.mjs";
 
 // www is the primary host: Vercel redirects the bare domain to it, so canonicals and the sitemap name www.
 const SITE = "https://www.gridpulsemedia.com";
@@ -230,7 +230,7 @@ const list = guides.length
 writeFileSync("guides/index.html", `${head("Local Business Marketing Guides | Grid Pulse Media", "Plain-language guides for local business owners on getting found online, keeping listings matching and posting on a 90-day plan.", "/guides/", '<script type="module" src="/guides.js"></script>\n')}<section class="wrap guide guide-index">
 <h1>Guides</h1>
 <p class="lede">Plain-language help for local business owners on getting found online and keeping your marketing going.</p>
-${finder}${startHere}${list}
+${featuredBlock(FEATURED, guides)}${finder}${startHere}${list}
 <div class="guide-body guide-about"><p>These guides cover the everyday parts of marketing a local business: setting up and keeping your Google Business Profile accurate, getting found when customers search nearby, asking for and answering reviews, deciding how often to post, and knowing what to write on your blog. Each one is written for owners who are short on time, with plain steps you can act on this week.</p><p>If you would rather not do any of it yourself, Grid Pulse Media plans, writes and posts all of this for you on a 90-day plan. See <a href="/services/">what we run for you</a> or <a href="/start/">get started</a>.</p></div>
 </section>
 ${foot}`);
