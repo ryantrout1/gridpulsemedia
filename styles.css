@@ -690,6 +690,33 @@ p { margin: 0; }
 .guide-cta .btn { margin-top: 16px; }
 .guide-meta { color: var(--muted); font-size: 16px; font-weight: 600; margin: 0 0 24px; }
 .guide-date + .guide-meta { margin-top: -18px; }
+/* A guide's byline, updated date, type tag, takeaways, On this page, Questions, Sources and free check box (Miloe plan: claude/gpm-compete-citevantage-plan.md) */
+.guide-byline { font-weight: 700; font-size: 17px; margin: 0 0 4px; }
+.guide-byline + .guide-date { margin-bottom: 24px; }
+.guide-updated { margin-left: 12px; padding-left: 12px; border-left: 1px solid var(--line); }
+.guide-type { display: inline-block; align-self: flex-start; margin: 0 0 20px; padding: 4px 12px; border-radius: 999px; background: var(--sand-deep); color: var(--forest); font-size: 14px; font-weight: 700; letter-spacing: .02em; }
+.guide-meta + .guide-type { margin-top: -10px; }
+.guide-card .guide-type { margin: 4px 0 0; padding: 2px 10px; font-size: 13px; }
+.guide-takeaways { margin: 0 0 24px; padding: 20px 24px; background: var(--sand); border: 1px solid var(--line); border-left: 4px solid var(--forest); border-radius: 0 12px 12px 0; }
+.guide-takeaways h2, .guide-toc h2 { font-family: var(--serif); font-size: 20px; line-height: 1.25; margin: 0 0 8px; }
+.guide-takeaways ul { margin: 0; padding-left: 22px; }
+.guide-takeaways li { font-size: 18px; line-height: 1.55; margin: 0 0 6px; }
+.guide-toc { margin: 0 0 32px; padding: 0 0 20px; border-bottom: 1px solid var(--line); }
+.guide-toc ol { margin: 0; padding-left: 24px; }
+.guide-toc a { display: inline-flex; align-items: center; min-height: 44px; font-size: 18px; color: var(--clay-dark); text-underline-offset: 4px; }
+.guide-faqs, .guide-sources { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+.guide-faqs h2, .guide-sources h2 { font-family: var(--serif); font-size: 24px; line-height: 1.25; margin: 0 0 8px; }
+.guide-faqs h3 { font-size: 20px; margin: 20px 0 6px; }
+.guide-faqs p { font-size: 18px; line-height: 1.6; margin: 0; }
+.guide-sources ol { margin: 0; padding-left: 24px; }
+.guide-sources li { font-size: 16px; line-height: 1.5; margin: 0 0 6px; overflow-wrap: anywhere; }
+.guide-table { max-width: 100%; margin: 0 0 1.4em; }
+.guide-table table { margin: 0; }
+.guide-check { margin-top: 48px; padding: 28px; background: #fff; border: 2px solid var(--forest); border-radius: 12px; }
+.guide-check h2 { font-family: var(--serif); font-size: 24px; margin: 0 0 8px; }
+.guide-check p { margin: 0; }
+.guide-check .btn { margin-top: 16px; }
+.guide-check + .guide-cta { margin-top: 24px; }
 .guide-related { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); }
 .guide-related h2 { font-family: var(--serif); font-size: 22px; line-height: 1.25; margin: 0 0 8px; }
 .guide-related ul { list-style: none; margin: 0; padding: 0; }

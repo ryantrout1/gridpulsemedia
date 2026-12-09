@@ -29,8 +29,10 @@ function build(fixture, paths) {
   if (paths) {
     mkdirSync(join(dir, 'scripts'));
     copyFileSync(join(ROOT, 'scripts', 'build-guides.mjs'), join(dir, 'scripts', 'build-guides.mjs'));
+    copyFileSync(join(ROOT, 'scripts', 'guide-page.mjs'), join(dir, 'scripts', 'guide-page.mjs'));
     const real = JSON.stringify(pathToFileURL(join(ROOT, 'scripts', 'guide-config.mjs')).href);
-    writeFileSync(join(dir, 'scripts', 'guide-config.mjs'), `export { TOPICS, TIME_CHIPS, timeLabel, pathLabel } from ${real};\nexport const PATHS = ${JSON.stringify(paths)};\n`);
+    // Everything from the real config, with this fixture's PATHS in place of the real ones (a local export wins over export *).
+    writeFileSync(join(dir, 'scripts', 'guide-config.mjs'), `export * from ${real};\nexport const PATHS = ${JSON.stringify(paths)};\n`);
     symlinkSync(join(ROOT, 'node_modules'), join(dir, 'node_modules'), 'junction');
   } else {
     symlinkSync(join(ROOT, 'scripts'), join(dir, 'scripts'), 'junction');

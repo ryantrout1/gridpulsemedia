@@ -56,3 +56,12 @@ test('the chips wrap on a phone instead of running off the side, and nothing in 
   assert.match(css, /\.finder-chips \{[^}]*flex-wrap: wrap/);
   assert.doesNotMatch(css, /\.(chip|finder-input|guide-finder|finder-chips)\s*\{[^}]*[^-]width: \d+px/);
 });
+
+// A table written in a guide sits in a box that scrolls on its own (scripts/guide-page.mjs wraps it), so a 320 px phone
+// never scrolls the whole page sideways. The links in On this page are tap sized too.
+test('guide tables scroll inside their own box, and On this page links are at least 44 px tall', () => {
+  assert.match(css, /\.table-wrap \{ overflow-x: auto; \}/);
+  assert.match(css, /\.guide-table \{ max-width: 100%;/);
+  assert.match(readFileSync('scripts/guide-page.mjs', 'utf8'), /<div class="table-wrap guide-table"><table>\$1<\/table><\/div>/);
+  assert.match(css, /\.guide-toc a \{[^}]*min-height: 44px/);
+});

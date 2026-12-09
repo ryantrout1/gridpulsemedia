@@ -15,6 +15,15 @@ export const TOPICS = [
   { id: "hiring", label: "Before you spend money", short: "Before you pay", blurb: "What things cost, and what to ask before you pay anyone." },
 ];
 
+// What kind of guide it is, set with one line of front matter:  type: how-to
+// The label is the tag shown on the guide and its card. A guide with no type shows no tag; an unknown type stops the build.
+export const TYPES = [
+  { id: "how-to", label: "How-to" },
+  { id: "explainer", label: "Explainer" },
+  { id: "comparison", label: "Comparison" },
+  { id: "statistics", label: "Statistics" },
+];
+
 // The time chips above the list. A chip means "up to": the 60 chip shows guides of 60 minutes or less.
 // A guide with no minutes is hidden while a time chip is on. Keep them in order, smallest first.
 export const TIME_CHIPS = [

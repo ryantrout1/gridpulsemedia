@@ -1,12 +1,14 @@
 // Turns content/guides/*.md into /guides/ pages and sitemap.xml. Runs on every Vercel deploy.
 // The engine writes each guide as markdown with front matter (title, description, path, date,
 // optional image and imageAlt), then one "# heading", the body, and "## question" answers.
-// Optional lines the engine does not write yet: topic, minutes and keywords (see scripts/guide-config.mjs and the README).
+// Optional lines the engine does not write yet: topic, minutes and keywords (see scripts/guide-config.mjs and the README),
+// and type, updated, takeaways and faqs (see scripts/guide-page.mjs, which also adds the byline, On this page, Sources and the free check box).
 // Learning paths (ordered guides, listed in PATHS in guide-config.mjs) get a page each at /guides/paths/<id>/.
 // /guides/ has a search box and chips (guides.js and guides-filter.js at the site root). They ship hidden and the script shows them.
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from "node:fs";
 import { marked } from "marked";
 import { TOPICS, TIME_CHIPS, PATHS, timeLabel, pathLabel } from "./guide-config.mjs";
+import { extras, shapeBody, byline, typeTag, cardTag, takeawaysBox, toc, questions, sourcesList, pageData, dateText, CHECK_BOX } from "./guide-page.mjs";
 
 // www is the primary host: Vercel redirects the bare domain to it, so canonicals and the sitemap name www.
 const SITE = "https://www.gridpulsemedia.com";
@@ -103,11 +105,9 @@ const foot = `</main>
 </html>
 `;
 
-const dateText = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
-
 const files = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith(".md")) : [];
 // Newest first, then by title, so the order never depends on the file system.
-const guides = files.map((f) => parse(f)).sort((a, b) => (a.meta.date < b.meta.date ? 1 : a.meta.date > b.meta.date ? -1 : a.heading.localeCompare(b.heading)));
+const guides = files.map((f) => { const g = parse(f); g.x = extras(g.meta, `${DIR}/${f}`); return g; }).sort((a, b) => (a.meta.date < b.meta.date ? 1 : a.meta.date > b.meta.date ? -1 : a.heading.localeCompare(b.heading)));
 
 // /guides/paths/ is where the learning path pages live, so no guide can use that slug.
 if (guides.some((g) => g.slug === "paths")) throw new Error('content/guides/paths.md cannot be used: /guides/paths/ is reserved for learning paths. Rename the guide.');
@@ -171,21 +171,16 @@ mkdirSync("guides", { recursive: true });
 
 for (const g of guides) {
   const path = `/guides/${g.slug}/`;
-  const ld = `<script type="application/ld+json">${JSON.stringify({
-    "@context": "https://schema.org", "@type": "Article", headline: g.heading, description: g.meta.description,
-    datePublished: g.meta.date, ...(g.meta.image ? { image: SITE + g.meta.image } : {}),
-    author: { "@type": "Organization", name: "Grid Pulse Media" }, publisher: { "@type": "Organization", name: "Grid Pulse Media" },
-    mainEntityOfPage: SITE + path,
-  }).replace(/</g, "\\u003c")}</script>\n`;
+  const ld = pageData(SITE, path, g, g.x);
+  const body = shapeBody(g.html);
   const hero = g.meta.image ? `<img class="guide-hero" src="${esc(g.meta.image)}" alt="${esc(g.meta.imageAlt || "")}" width="1200" height="630">\n` : "";
   mkdirSync(`guides${path.slice(7)}`, { recursive: true });
   writeFileSync(`guides/${g.slug}/index.html`, `${head(g.meta.seoTitle || `${g.heading} | Grid Pulse Media`, g.meta.description, path, ld)}<article class="wrap guide">
 <p class="guide-crumb"><a href="/guides/">All guides</a></p>
 <h1>${esc(g.heading)}</h1>
-<p class="guide-date"><time datetime="${g.meta.date}">${dateText(g.meta.date)}</time></p>
-${g.minutes ? `<p class="guide-meta">${timeLabel(g.minutes)}</p>\n` : ""}${stepLine(g)}${hero}<div class="guide-body">
-${g.html}</div>
-${pathNav(g)}${relatedNav(g)}<aside class="guide-cta"><h2>Want this handled for you?</h2><p>We plan, write and publish your marketing every month, so none of it falls on you.</p><a class="btn" href="/start/">Get started</a></aside>
+${byline(g.meta, g.x)}${g.minutes ? `<p class="guide-meta">${timeLabel(g.minutes)}</p>\n` : ""}${typeTag(g.x)}${stepLine(g)}${hero}${takeawaysBox(g.x)}${toc(body, g.x)}<div class="guide-body">
+${body.html}</div>
+${questions(g.x)}${sourcesList(body)}${pathNav(g)}${relatedNav(g)}${CHECK_BOX}<aside class="guide-cta"><h2>Want this handled for you?</h2><p>We plan, write and publish your marketing every month, so none of it falls on you.</p><a class="btn" href="/start/">Get started</a></aside>
 </article>
 ${foot}`);
 }
@@ -203,7 +198,7 @@ for (const p of paths) {
 ${p.steps.map(pathStep).join("\n")}
 </ol>
 <p class="path-start"><a class="btn" href="/guides/${p.steps[0].slug}/">Start with step 1</a></p>
-<aside class="guide-cta"><h2>Want this handled for you?</h2><p>We plan, write and publish your marketing every month, so none of it falls on you.</p><a class="btn" href="/start/">Get started</a></aside>
+${CHECK_BOX}<aside class="guide-cta"><h2>Want this handled for you?</h2><p>We plan, write and publish your marketing every month, so none of it falls on you.</p><a class="btn" href="/start/">Get started</a></aside>
 </section>
 ${foot}`);
 }
@@ -214,7 +209,7 @@ const startHere = paths.length ? `<section class="start-here" id="start" aria-la
 
 // One section per topic, in the order set in guide-config.mjs. Guides with no known topic go last under "More guides".
 const cardData = (g) => ` data-topic="${g.topic ? g.topic.id : "more"}"${g.minutes ? ` data-minutes="${g.minutes}"` : ""}${g.meta.keywords ? ` data-keywords="${esc(g.meta.keywords)}"` : ""}`;
-const card = (g) => `<li class="guide-card"${cardData(g)}><a href="/guides/${g.slug}/"><h3>${esc(g.heading)}</h3></a><p>${esc(g.meta.description)}</p>${g.minutes ? `<p class="guide-meta">${timeLabel(g.minutes)}</p>` : ""}</li>`;
+const card = (g) => `<li class="guide-card"${cardData(g)}><a href="/guides/${g.slug}/"><h3>${esc(g.heading)}</h3></a><p>${esc(g.meta.description)}</p>${cardTag(g.x)}${g.minutes ? `<p class="guide-meta">${timeLabel(g.minutes)}</p>` : ""}</li>`;
 const topicSection = (id, label, blurb, items) => `<section class="topic" id="${id}">\n<h2>${esc(label)}</h2>\n<p class="topic-blurb">${esc(blurb)}</p>\n<ul class="guide-cards">\n${items.map(card).join("\n")}\n</ul>\n</section>`;
 const groups = [
   ...TOPICS.map((t) => ({ id: t.id, label: t.label, blurb: t.blurb, items: guides.filter((g) => g.topic === t) })),
