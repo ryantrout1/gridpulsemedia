@@ -52,7 +52,7 @@ test('How it works has five steps, each with what the owner does and a sample pi
   ]);
   assert.deepEqual(steps.map((s) => text(/<p class="your-part">([\s\S]*?)<\/p>/.exec(s)[1])), [
     'Your part: one call, then read the plan and ask for changes. It arrives within a couple of days, and nothing is charged until you approve it and your website.',
-    'Your part: look it over and ask for changes before anything goes live.',
+    'Your part: about an hour to give us access to your Google profile and social accounts. We show you exactly how.',
     'Your part: tell us when something changes, like new hours or an event.',
     'Your part: read it.',
     'Your part: one hour, then approve the next plan.',
@@ -383,4 +383,13 @@ test('design D hero shows a labeled sample week, real goal buttons, and no clien
   assert.doesNotMatch(hero, /Heaven Sent|Casa de Leyva|Cardinal Oak|Precision Window|Full Bolt|Buckeye Premier|Ironstone/i);
   assert.match(css, /\.hero \.goal \{ min-height: 44px;/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{\s*\.hero-tag i, \.hero-pulse path, \.hp-phone, \.hp-note \{ animation: none; \}/);
+});
+
+// Fast launch (Ryan, Dec 9 2026): live in two weeks, custom not templated, no design counts or "pick from".
+test('the site says live in two weeks, in the hero and How it works, without template words', () => {
+  assert.match(section('<section class="hero"'), /<p class="hero-fine">Live in two weeks\./);
+  const how = section('<section class="section" id="how"');
+  assert.match(how, /it's live within two weeks/);
+  assert.deepEqual([...how.matchAll(/<li><b>([^<]*)<\/b><span>([^<]*)<\/span><\/li>/g)].map((m) => m[1] + ': ' + m[2]), ['Day 1: Our call', 'Next: Your first design', "Day 14: You're live"]);
+  assert.doesNotMatch(how, /pick from|5 or 6|designs to choose/i);
 });
