@@ -6,6 +6,10 @@ date: "2026-10-06"
 topic: posting
 minutes: 90
 keywords: "content calendar, quarterly plan, posting plan, themes, social media plan"
+type: how-to
+updated: "2026-12-09"
+takeaways: ["Pick three themes for the quarter and write every post under one of them.", "Rotate the themes week by week until the quarter is full.", "Start with one post a week on each place you post. A small plan you follow beats a big one you drop.", "Write the whole quarter in one sitting, then check after a few weeks and change one thing at a time."]
+faqs: [{"question": "How many posts is a 90 day plan?", "answer": "At one post a week, about thirteen posts each on Facebook, Instagram and your Google profile, since a quarter is about thirteen weeks."}, {"question": "What is a theme?", "answer": "What a post is about, such as a tip, a look behind the scenes or a customer question. Three themes keep your posts sounding like one business."}, {"question": "Can I take a holiday off from posting?", "answer": "Yes. Write your posts ahead of time, set your holiday hours on your Google listing and social pages, and answer any reviews before you step away."}, {"question": "What do I do at the end of the 90 days?", "answer": "Look back on the whole quarter: what went out, what got a response and whether anyone called or clicked. Then plan the next one."}]
 ---
 
 # A 90 Day Posting Plan You Can Copy

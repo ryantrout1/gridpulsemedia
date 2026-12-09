@@ -5,6 +5,10 @@ date: "2026-10-06"
 topic: posting
 minutes: 10
 keywords: "content ideas, writer's block, what to post, social media ideas, post ideas"
+type: how-to
+updated: "2026-12-09"
+takeaways: ["Seven prompts work any week: something you fixed, a question you got, a customer moment, what is on the bench or menu, a tip, a thank you, and your hours.", "Two plain sentences and one real photo count as a post.", "Share a customer moment only with their permission.", "Write your next four posts in one sitting, then schedule them."]
+faqs: [{"question": "What do I post when I have nothing to say?", "answer": "Pick one of the seven prompts in this guide, such as a question a customer asked you or something you fixed this week, and write two plain sentences."}, {"question": "Can I post about a customer?", "answer": "Only with their permission. Ask first, and leave out anything they would not want public."}, {"question": "How often should I post?", "answer": "On a schedule you can keep. One post a week is a fine place to start, and a pace you can hold beats a burst that fades."}]
 ---
 
 # Nothing to Say? Post One of These Seven

@@ -6,6 +6,10 @@ date: "2026-10-08"
 topic: posting
 minutes: 45
 keywords: "chatgpt, claude, gemini, ai writing, prompts, ai content, facts sheet, projects, gems, custom gpt, custom instructions, artificial intelligence"
+type: how-to
+updated: "2026-12-09"
+takeaways: ["The one rule: the AI may only use facts you gave it, and it asks you for anything else.", "Make a one page facts sheet of what is true about your business today.", "Put your facts in a saved workspace's files and your rules in its instructions.", "Read every draft line by line before it goes anywhere."]
+faqs: [{"question": "Which AI tool should I use?", "answer": "Any of the common ones, such as ChatGPT, Claude or Gemini. Pick one and stay with it, since everything you set up lives inside the tool you choose. A free version is fine to start."}, {"question": "What is a saved workspace?", "answer": "A home for your business inside the AI tool. ChatGPT and Claude call it a project, and Gemini calls it a Gem. Files hold your facts and instructions hold your rules."}, {"question": "Can AI write reviews or testimonials for me?", "answer": "No. Fake reviews put your listing at risk, and Google's policy does not allow them. Only real customers write reviews."}, {"question": "What should I never paste into an AI tool?", "answer": "Card or bank account numbers, Social Security numbers, passwords, employee records, and anything a customer told you in confidence."}]
 ---
 
 # How to Use AI to Write Your Marketing Without It Making Things Up

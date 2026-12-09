@@ -6,6 +6,10 @@ date: "2026-10-05"
 topic: posting
 minutes: 60
 keywords: "facebook, instagram, how often, schedule, batch, consistency"
+type: how-to
+updated: "2026-12-09"
+takeaways: ["The right number of posts is the one you can keep up in your busiest week.", "About 30 minutes a week is enough for one post a week on Facebook and Instagram plus a Google update.", "Write a month of posts in one sitting, and end each one with one next step.", "If you fall behind more than twice, your pace is too fast, so lower it."]
+faqs: [{"question": "How often should a small business post?", "answer": "As often as you can keep up in a bad week. One post a week on Facebook and Instagram, plus one update on your Google profile, is a fine start."}, {"question": "Is posting every day better?", "answer": "Not if you cannot keep it up. A steady pace beats a burst of posts followed by months of silence, because people who check your page notice the gap."}, {"question": "When should I move up to more posts?", "answer": "Do not go above three posts a week until you have kept three going for a full quarter."}, {"question": "How do I make posting easier?", "answer": "Block out an hour once a month, draft every post in one sitting, and schedule them. Posts written ahead are calmer and more accurate than posts written between jobs."}]
 ---
 
 # How Often Should a Small Business Post on Social Media?
@@ -18,9 +22,11 @@ Look at your last busy month and be honest. How many minutes a week can you give
 
 ## Step 2. Choose a pace to match
 
-- **About 30 minutes a week:** one post a week on Facebook and Instagram, and one update on your Google profile.
-- **About an hour a week:** two posts a week, plus replies to comments and reviews.
-- **More than an hour:** three posts a week. Do not go higher until you have kept three going for a full quarter.
+| Time you have each week | What to post |
+|---|---|
+| About 30 minutes | One post a week on Facebook and Instagram, and one update on your Google profile |
+| About an hour | Two posts a week, plus replies to comments and reviews |
+| More than an hour | Three posts a week. Do not go higher until you have kept three going for a full quarter |
 
 If even one a week sounds like too much, start with one every two weeks and keep it going.
 

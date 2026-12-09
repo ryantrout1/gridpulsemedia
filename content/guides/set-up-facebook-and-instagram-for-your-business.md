@@ -6,6 +6,10 @@ date: "2026-10-08"
 topic: posting
 minutes: 45
 keywords: "facebook page, instagram business account, meta, create page, professional account, social media setup"
+type: how-to
+updated: "2026-12-09"
+takeaways: ["Create a Facebook Page for the business from your personal account, and fill it in right away.", "Switch Instagram to a professional Business account. It is free.", "Connect the two so you can manage and post to both in one place.", "Make your name, phone, address or service area, hours and website match your Google profile."]
+faqs: [{"question": "Do I need a personal Facebook account to make a business Page?", "answer": "Yes. You create the Page from your personal account, but the Page is separate and is for the business."}, {"question": "Should I pick Business or Creator on Instagram?", "answer": "Business. It gives you contact buttons and numbers about your posts, and it is free."}, {"question": "Where should my Instagram bio link go?", "answer": "To your website or your booking page. That is where link in bio sends people, so it should go somewhere useful."}, {"question": "Why add a second admin to my Facebook Page?", "answer": "So you are not locked out if something happens to your login. Add a trusted person as an admin."}]
 ---
 
 # How to Set Up Facebook and Instagram for Your Business

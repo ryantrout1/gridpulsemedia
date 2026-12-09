@@ -6,6 +6,10 @@ date: "2026-10-13"
 topic: posting
 minutes: 30
 keywords: "content strategy, post goals, intent, purpose, what to post, social media plan, weekly plan, call to action"
+type: how-to
+updated: "2026-12-09"
+takeaways: ["Every post does one of six jobs: Reach, Found, Engage, Trust, Offer or Return.", "If you cannot name a post's job in one word, it is not ready.", "Keep Offers to about one post in four, and end every post with one question or one next step.", "Judge results by job after about four weeks, not post by post."]
+faqs: [{"question": "What is the difference between a theme and a job?", "answer": "A theme is what a post is about. A job is what it is for. You can keep your themes and add a job to each post."}, {"question": "What if a post seems to have two jobs?", "answer": "Split it into two posts, or pick the stronger job."}, {"question": "How many of my posts should sell something?", "answer": "Our rule of thumb is no more than about one post in four as an Offer. If every post asks for money, your page reads like an ad."}, {"question": "How do I tell if a post worked?", "answer": "One post's numbers are mostly noise. After about four weeks, group your posts by job and compare each job's number to the month before."}]
 ---
 
 # Give Every Post One Job: Plan a Week of Posts in 30 Minutes

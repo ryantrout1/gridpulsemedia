@@ -5,6 +5,10 @@ date: "2026-10-05"
 topic: posting
 minutes: 60
 keywords: "blog, articles, topic ideas, content marketing, writing"
+type: how-to
+updated: "2026-12-09"
+takeaways: ["Your best topics are the questions customers already ask you.", "Use the customer's words as the title, and put a two sentence answer at the top.", "End every article with one next step and a link to the related service page.", "One article a month is a good pace for most local businesses."]
+faqs: [{"question": "What should I write about on my business blog?", "answer": "Questions customers ask, how you handle a job, seasonal topics, each service in plain words, changes that matter to customers, and how to choose."}, {"question": "How long does one article take?", "answer": "About an hour if you follow the six steps in this guide: question as the title, a short answer first, three to five points, a next step, a real photo, and a fact check."}, {"question": "How often should I post on my blog?", "answer": "One article a month is a good pace for most. A steady one beats a burst of five and then silence."}, {"question": "Can I include prices in an article?", "answer": "Only numbers, prices and promises you can back up. Every date, price and hour should match your Google profile and website."}]
 ---
 
 # What to Write on a Small Business Blog

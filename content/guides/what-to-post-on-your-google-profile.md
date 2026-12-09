@@ -6,6 +6,10 @@ date: "2026-10-06"
 topic: posting
 minutes: 10
 keywords: "google posts, gmb posts, updates, offers, events"
+type: how-to
+updated: "2026-12-09"
+takeaways: ["Rotate four kinds of post: a news or update, an event, a seasonal note and a reminder of your hours or services.", "About once a week is a steady pace, roughly thirteen posts a quarter.", "One idea, plain words, a real photo and one next step make a good post.", "Posts are not a ranking button. They show you are open and give people a reason to call."]
+faqs: [{"question": "How do I add a post to my Google profile?", "answer": "On a computer, open your profile at business.google.com, select Posts, then Add post. Choose Update, Offer or Event, add your text and a real photo, and select Post."}, {"question": "Can I schedule Google posts ahead of time?", "answer": "Yes. Turn on Schedule this post and pick a date and time, or use the Repeats menu for something that comes up each week."}, {"question": "How long do Google posts stay up?", "answer": "Google says posts older than 6 months are archived unless you set a date range."}, {"question": "What is not allowed in a Google post?", "answer": "Google lists some content that is not allowed, such as a phone number it cannot verify as connected to your business, and posts about regulated products like alcohol or tobacco."}]
 ---
 
 # What to Post on Your Google Business Profile
@@ -73,7 +77,14 @@ Read it against your facts before you post.
 
 ## A month you can copy
 
-Week one: a news or update. Week two: a seasonal note. Week three: an event, or a reminder of your services if nothing is coming up. Week four: a reminder of your hours, especially if a holiday is near. Then start again.
+| Week | What to post |
+|---|---|
+| One | A news or update |
+| Two | A seasonal note |
+| Three | An event, or a reminder of your services if nothing is coming up |
+| Four | A reminder of your hours, especially if a holiday is near |
+
+Then start again.
 
 ## Check your work
 

@@ -6,6 +6,10 @@ date: "2026-11-18"
 topic: posting
 minutes: 45
 keywords: "chatgpt, claude, gemini, ai writing, brand voice, writing style, style guide, tone of voice, sound like me, sounds like ai, prompts, artificial intelligence"
+type: how-to
+updated: "2026-12-09"
+takeaways: ["A voice guide is one page that describes how you write, built from your own writing.", "Give the AI 10 to 20 things you wrote yourself, or a two minute recording of you talking.", "Save the guide where the AI uses it every time, such as a project or a Gem.", "Check every draft for AI tells like pet words, long dashes and canned openers."]
+faqs: [{"question": "What is a voice guide?", "answer": "A one page description of how you write: your sentence length, the words you use and avoid, how you start and end messages, and how formal you are. The AI writes it from your samples, and you check it."}, {"question": "I do not write much. Can I still make one?", "answer": "Yes. Talk for two minutes as if a new customer asked what you do, use the microphone on your phone to turn it into text, and give the AI the transcript."}, {"question": "Can I use my website text as a sample?", "answer": "Only if you wrote it yourself. If an agency, a web designer or a past employee wrote it, leave it out, or the AI learns their voice instead of yours."}, {"question": "What should I never let AI send without reading?", "answer": "A reply to a complaint or bad review, anything about money or refunds, anything with a legal side, and a personal note where it matters that you wrote it."}]
 ---
 
 # How to Make AI Sound Like You
