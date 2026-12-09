@@ -3,6 +3,10 @@ title: "Fix Mismatched Hours and Addresses on Listings"
 description: "Wrong hours or address showing up across Google and directory listings? Here's how to find every mismatch and get it fixed for good."
 path: "/guides/help-fix-mismatched-hours-and-addresses-across-my-google-and-directory-listings"
 date: 2026-12-07
+type: explainer
+updated: "2026-12-09"
+takeaways: ["Mismatched hours and addresses happen when your details were entered in different places, at different times, by different people.", "Your details usually live in more places than you remember: Google, Yelp, Facebook, Instagram, Apple Maps, Bing Places and your own website.", "Updating one listing does not update the others. None of them talk to each other.", "Search your business name plus your city and write down anything that does not match."]
+faqs: [{"question": "Why do my hours show differently on Google and Yelp?", "answer": "Each listing was set up separately, and updating one does not change the others. If you changed your hours on Google, Yelp does not know that happened."}, {"question": "Where should I look for mismatches?", "answer": "Google Business Profile, Yelp, Facebook and Instagram, Apple Maps, Bing Places, any directory for your industry, and your own website footer and contact page."}, {"question": "How can I see where things stand?", "answer": "Search your business name plus your city, compare the hours and address on each result against what is true, and write down anything that does not match."}]
 ---
 
 # Fixing Mismatched Hours and Addresses Across Your Listings
