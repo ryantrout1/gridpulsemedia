@@ -25,17 +25,18 @@
 .plan:hover { transform: translateY(-6px); box-shadow: 0 24px 50px -24px rgba(20,40,30,.35); }
 .rise { opacity: 0; transform: translateY(30px); transition: opacity .7s, transform .8s cubic-bezier(.16,1,.3,1); }
 .rise.is-in { opacity: 1; transform: none; }
-.stage { position: relative; padding: 48px 0 48px 56px; }
+.hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.stage { position: relative; padding: 96px 0 40px 120px; }
 .stage-photo { position: absolute; inset: 0 0 0 0; width: 100%; height: 100%; object-fit: cover; border-radius: 22px; filter: saturate(0.9); animation: s-kb 12s ease-out both; }
 @keyframes s-kb { from { transform: scale(1.1); } to { transform: scale(1); } }
 .stage::after { content: ""; position: absolute; inset: 0; border-radius: 22px; background: linear-gradient(90deg, rgba(250,248,243,.0) 0%, rgba(20,40,30,.18) 100%); pointer-events: none; }
 .stage .statement { position: relative; z-index: 1; max-width: 460px; margin-left: auto; margin-right: 28px; }
-.ping { position: absolute; z-index: 2; left: 18px; bottom: 28px; display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border-radius: 16px; padding: 12px 16px; box-shadow: 0 20px 40px -18px rgba(0,0,0,.4); font: 14px/1.3 "Public Sans", sans-serif; color: #1b2a24; animation: s-ping .8s cubic-bezier(.16,1,.3,1) 2.6s both; }
+.ping { position: absolute; z-index: 2; left: 18px; top: 22px; display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border-radius: 16px; padding: 12px 16px; box-shadow: 0 20px 40px -18px rgba(0,0,0,.4); font: 14px/1.3 "Public Sans", sans-serif; color: #1b2a24; animation: s-ping .8s cubic-bezier(.16,1,.3,1) 2.6s both; }
 .ping span:not(.ping-dot) { display: flex; flex-direction: column; }
 .ping strong { font-size: 18px; color: #1e6b47; margin-left: 8px; }
 .ping-dot { width: 34px; height: 34px; border-radius: 50%; background: #1e6b47; box-shadow: inset 0 0 0 9px #e3f0e8; }
 @keyframes s-ping { from { opacity: 0; transform: translateY(20px) scale(.96); } to { opacity: 1; transform: none; } }
-@media (max-width: 60rem) { .stage { padding: 24px 12px 90px; } .stage .statement { margin: 0 auto; } }
+@media (max-width: 60rem) { .hero { grid-template-columns: minmax(0, 1fr); } .stage { padding: 90px 12px 24px; } .stage .statement { margin: 0 auto; } }
 @media (prefers-reduced-motion: reduce) { .stage-photo, .ping { animation: none; } }
 .sample-tag { position: fixed; right: 16px; bottom: 16px; z-index: 9; background: #1b2a24; color: #fff; font: 600 13px "Public Sans", sans-serif; padding: 8px 14px; border-radius: 999px; }
 @media (prefers-reduced-motion: reduce) { .hero h1, .hero .lead, .hero .actions, .hero .free, .statement { animation: none; } .statement dl > div, .rise { opacity: 1; transform: none; transition: none; } }
