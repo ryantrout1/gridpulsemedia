@@ -58,6 +58,7 @@ img { display: block; max-width: 100%; }
 .years__bars { display: flex; align-items: flex-end; gap: 3px; height: 96px; }
 .years__bars i { flex: 1; background: var(--navy-2); opacity: .85; height: var(--h); transform-origin: bottom; transition: height .7s var(--ease); animation: grow .9s var(--ease) both; animation-delay: calc(var(--i) * 18ms + 600ms); }
 .years__bars i:first-child { background: var(--amber); opacity: 1; }
+.years__bars i:last-child { background: var(--amber-2); opacity: 1; }
 @keyframes grow { from { transform: scaleY(0); } }
 .years__axis { display: flex; justify-content: space-between; margin-top: 8px; font: 500 .75rem/1 var(--mono); color: var(--muted); }
 .src { margin-top: 18px; font-size: .75rem; color: var(--muted); }
@@ -148,6 +149,7 @@ tbody tr.is-on th { box-shadow: inset 4px 0 0 var(--amber); }
         </span>
       </output>
       <div class="years" aria-hidden="true">
+        <p class="legend" style="margin-bottom:12px">Running total of care, 40 years</p>
         <div class="years__bars" data-bars></div>
         <div class="years__axis"><span>Year 1</span><span>Year 20</span><span>Year 40</span></div>
       </div>
@@ -227,14 +229,14 @@ tbody tr.is-on th { box-shadow: inset 4px 0 0 var(--amber); }
     const tick = (t) => { const p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(from + (to - from) * e); if (p < 1) requestAnimationFrame(tick); else shown[k] = to; };
     requestAnimationFrame(tick);
   };
-  // Forty bars, year one against the years after, scaled to the worst case
+  // Forty bars: the running total of care, year by year, scaled to the worst case
   const bars = document.querySelector('[data-bars]');
   for (let i = 0; i < 40; i++) { const b = document.createElement('i'); b.style.setProperty('--i', i); bars.appendChild(b); }
-  const max = data.high.first;
+  const max = data.high.first + data.high.later * 39;
   const update = () => {
     const row = data[state.level];
     roll('life', row[state.age]); roll('first', row.first); roll('later', row.later);
-    [...bars.children].forEach((b, i) => b.style.setProperty('--h', Math.max(3, (i === 0 ? row.first : row.later) / max * 100) + '%'));
+    [...bars.children].forEach((b, i) => b.style.setProperty('--h', Math.max(3, (row.first + row.later * i) / max * 100) + '%'));
     calc.querySelectorAll('[data-level]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.level === state.level));
     calc.querySelectorAll('[data-age]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.age === state.age));
     document.querySelectorAll('[data-row]').forEach((r) => r.classList.toggle('is-on', r.dataset.row === state.level));
