@@ -5,6 +5,10 @@ date: "2026-10-06"
 topic: found
 minutes: 15
 keywords: "seo, ranking, near me, map pack, local search, relevance, distance, prominence"
+type: explainer
+updated: "2026-12-09"
+takeaways: ["Google has said it picks local results by relevance, distance and prominence.", "Relevance comes from a specific category, a services list and a plain description.", "Prominence comes from things like reviews and mentions of your business around the web.", "Nobody can guarantee you a spot at the top. Steady, accurate habits are what you control."]
+faqs: [{"question": "What is local SEO?", "answer": "It is what helps your business show up when someone nearby searches for what you do. Google has said it looks at relevance, distance and prominence to pick local results."}, {"question": "Can I change how far I am from the person searching?", "answer": "No. Distance is the one part you cannot change. You can make sure your address is correct, or set a service area if customers do not come to you."}, {"question": "Can anyone guarantee me the top spot on Google?", "answer": "No. Nobody controls the exact order Google chooses, so be wary of anyone who says they can guarantee it."}, {"question": "Where do I start?", "answer": "Do the ten minute check in this guide: search your main service plus your town, check your profile details, look for unanswered reviews, and make sure your website says the same things as your profile."}]
 ---
 
 # Local Search in Plain Words

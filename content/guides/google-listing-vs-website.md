@@ -6,6 +6,10 @@ date: "2026-10-06"
 topic: found
 minutes: 120
 keywords: "gmb, google my business, website or listing, do i need a website"
+type: comparison
+updated: "2026-12-09"
+takeaways: ["You need both: the Google listing first, the website second.", "Many people see your listing before they ever reach your website.", "Compare the two line by line. Every difference costs you trust.", "When you change hours, prices or services, change both the same day."]
+faqs: [{"question": "Do I still need a website if I have a Google listing?", "answer": "Yes. The listing gets someone's attention, and the website gives them the details: what each service is, where you work and how to book."}, {"question": "Which should I fix first?", "answer": "Anything wrong on your Google listing, then anything wrong on your website that a customer would act on, such as hours and phone, then missing pages or photos."}, {"question": "What if my website and Google listing disagree?", "answer": "Decide which one is right and fix the other the same day. If Google says you close at 7 and your site says 6, someone shows up to a locked door or does not come at all."}, {"question": "How long does this check take?", "answer": "About two hours: 30 minutes each to check the listing, check the website, compare them and fix the biggest gaps."}]
 ---
 
 # Website or Google Listing: Which Matters More?
@@ -17,6 +21,12 @@ It is one of the most common questions owners ask. The short answer is both, in 
 ## Why the listing comes first
 
 For many local searches, people see your Google listing before they ever reach a website. It is the box with your name, hours, photos and reviews that shows up in the results and on the map. If that box is wrong, some people never get as far as your site. They see the wrong hours, or a thin listing, and they call someone else.
+
+| | Your Google listing | Your website |
+|---|---|---|
+| When people see it | Often first, in the results and on the map | After they click through |
+| What it shows | Your name, hours, photos and reviews | What each service is, where you work, how to reach you and what to do next |
+| Order to fix | First | Second |
 
 ## Step 1. Check your listing (30 minutes)
 

@@ -6,6 +6,10 @@ date: "2026-10-08"
 topic: found
 minutes: 60
 keywords: "website, service page, landing page, website copy, seo"
+type: how-to
+updated: "2026-12-09"
+takeaways: ["Give each main service its own page, starting with the one or two you most want more of.", "Follow one outline: what and where, who it is for, how it works, cost, questions, proof and one next step.", "Write for a person in plain words, and never invent testimonials or numbers.", "Give the page its own title and short description, and describe each photo in alt text."]
+faqs: [{"question": "Why not put all my services on one page?", "answer": "On one page, no part of it explains anything. A page for each main service lets you say what it is, who it is for, how it works and what to do next, so someone who searched for that service lands in the right place."}, {"question": "Should I list prices on a service page?", "answer": "Only if you are certain of the price and will honor it. Otherwise explain what changes the price and how you give a quote."}, {"question": "How long should a service page take to write?", "answer": "About an hour for a good one, using the outline in this guide."}, {"question": "What is alt text?", "answer": "A short, plain description of each photo, such as Technician replacing an AC capacitor. It helps people using screen readers and tells Google what the image shows."}]
 ---
 
 # How to Write a Service Page That Answers Your Customers

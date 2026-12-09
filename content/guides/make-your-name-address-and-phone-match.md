@@ -6,6 +6,10 @@ date: "2026-10-06"
 topic: found
 minutes: 60
 keywords: "nap, citations, directories, listings, consistency, apple maps, bing, yellow pages"
+type: how-to
+updated: "2026-12-09"
+takeaways: ["Write one master copy of your name, address, phone, website and hours.", "Pick one way to write each detail, such as Street or St, and use it everywhere.", "Fix your Google profile and website first, then work outward to the directories.", "Check again whenever anything changes, and every few months."]
+faqs: [{"question": "Does it matter if I write St in one place and Street in another?", "answer": "Pick one way and use it every time. Small differences can confuse customers and search."}, {"question": "How do I find listings I forgot about?", "answer": "Search your phone number and your street address in quotes. Old listings and directories that still point to you usually turn up."}, {"question": "Can I add a tagline or my services to my business name?", "answer": "No. Google says the name should match your real-world name, with no added keywords, taglines, hours or services."}, {"question": "Which places should I fix first?", "answer": "The ones people see most: your Google profile and your website. Then Facebook, Instagram, Apple Maps, Bing Places, Yellow Pages and the rest."}]
 ---
 
 # Make Your Name, Address and Phone Number Match Everywhere
