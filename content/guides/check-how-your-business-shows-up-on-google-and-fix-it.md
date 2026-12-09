@@ -6,6 +6,10 @@ date: "2026-10-08"
 topic: google-profile
 minutes: 20
 keywords: "duplicate listing, wrong hours, wrong phone, maps, search yourself, someone else claimed, suggest an edit, google listing"
+type: how-to
+updated: "2026-12-09"
+takeaways: ["Search your business the way a customer does: your name, what you do plus your town, your phone number and your address.", "Write every wrong detail in one list: where it is, what is wrong and what it should say.", "Google allows one profile per business, and a profile flagged as a duplicate stops showing in Search and Maps.", "Check again in two weeks, then every three months."]
+faqs: [{"question": "Why search in a private or incognito window?", "answer": "So Google is not tailoring the results to you. Then search again on your phone, since that is how most customers look."}, {"question": "What if someone else already verified my Google profile?", "answer": "Go to business.google.com/add, find your business and select Request Access. The owner has 3 days to answer. If they do not, you may be able to claim it."}, {"question": "I moved. Should I make a new profile?", "answer": "No. Edit the address on your existing profile. A second profile for the same business is a duplicate."}, {"question": "How do I fix wrong details on a site I do not control?", "answer": "Look for a claim this business or suggest an edit link on that site, such as Apple Maps, Bing Places or Yelp. On Google Maps, use the suggest an edit option on the listing."}]
 ---
 
 # Check How Your Business Shows Up on Google, and Fix What Is Wrong

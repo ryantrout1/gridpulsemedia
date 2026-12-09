@@ -6,6 +6,10 @@ date: "2026-10-08"
 topic: google-profile
 minutes: 15
 keywords: "description, about us, business bio, 750 characters, google my business, gmb"
+type: how-to
+updated: "2026-12-09"
+takeaways: ["You get up to 750 characters, about 120 words, with no links or HTML.", "Say what you do and where, what you offer, one true thing that makes you different, and what to do next.", "Leave out prices, promotions, hours and keyword stuffing.", "Check every line of an AI draft against what is true today."]
+faqs: [{"question": "How long can a Google Business description be?", "answer": "Up to 750 characters, which is roughly 120 words."}, {"question": "Can I put links or prices in my description?", "answer": "No links or HTML. Google also says the description should not be mostly promotions, prices or sales, so keep the focus on the business."}, {"question": "Why was my description rejected?", "answer": "Look for links, prices or promotional wording and take them out, then save it again."}, {"question": "How often should I update it?", "answer": "Reread it each quarter, and whenever your services, area or ownership change."}]
 ---
 
 # How to Write Your Google Business Description

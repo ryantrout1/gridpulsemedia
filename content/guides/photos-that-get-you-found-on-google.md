@@ -6,6 +6,10 @@ date: "2026-10-06"
 topic: google-profile
 minutes: 45
 keywords: "pictures, images, logo, cover photo, google listing, gmb"
+type: how-to
+updated: "2026-12-09"
+takeaways: ["Real phone photos in normal light beat stock images and filters.", "Start with four: the outside, the inside, your work and, with their okay, your team.", "Google accepts JPG and PNG files from 10 KB to 5 MB, at least 250 by 250 pixels, and recommends 720 by 720 or more.", "Add one or two new photos every few weeks, and replace old ones when the place changes."]
+faqs: [{"question": "Do I need a professional photographer?", "answer": "No. A clear, honest phone photo in good light is what people want. Tidy the frame first and skip filters that change how the place looks."}, {"question": "Which photos should I add first?", "answer": "The outside with your entrance and sign, the inside, the work you actually do, and your team at work if they are fine with it."}, {"question": "Can customers add photos to my listing?", "answer": "Yes. Google says a customer's photo may be shown as your cover if yours is low quality. If one is out of date, add a better one of your own. If a photo breaks Google's rules, you can request that it be removed."}, {"question": "What should never show in a photo?", "answer": "Anything private: paperwork, license plates, house numbers or a customer's face."}]
 ---
 
 # Which Photos to Put on Your Google Listing
@@ -39,7 +43,14 @@ You do not need a studio. A clear, honest phone photo is what people want.
 
 ## Step 3. Check the file
 
-Google accepts JPG and PNG files from 10 KB to 5 MB. The smallest size it accepts is 250 by 250 pixels, and it recommends at least 720 by 720. A normal phone photo is bigger than that, so you will not need to resize it.
+| What Google checks | What it accepts |
+|---|---|
+| File type | JPG or PNG |
+| File size | 10 KB to 5 MB |
+| Smallest size | 250 by 250 pixels |
+| Size it recommends | At least 720 by 720 pixels |
+
+A normal phone photo is bigger than that, so you will not need to resize it.
 
 ## Step 4. Upload them
 

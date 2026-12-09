@@ -6,6 +6,10 @@ date: "2026-10-08"
 topic: google-profile
 minutes: 20
 keywords: "google my business, gmb, claim listing, verify, verification postcard, business profile, create listing"
+type: how-to
+updated: "2026-12-09"
+takeaways: ["Search Google Maps first: your business may already have a profile you can claim.", "Create a new profile only if none exists. Google allows one profile per business.", "Google decides which verification methods you can use. A postcard usually arrives within 14 days.", "Add a second owner or manager so you are never locked out."]
+faqs: [{"question": "How do I know if my business already has a Google profile?", "answer": "Search your business name and city on Google Maps. If it shows up with Claim this business, nobody has verified it yet, and you can claim it."}, {"question": "Can I choose how Google verifies me?", "answer": "No. Google decides which methods you can use, based on your business type and other details. The usual options are phone or text, email, a video recording, a live video call or a postcard."}, {"question": "What should I avoid while I wait for a postcard?", "answer": "Do not change your business name, address or category, do not request a second code, and do not share the code with anyone. The code expires after 30 days."}, {"question": "A former agency set up my profile and I cannot reach them. What now?", "answer": "Go to business.google.com/add, choose your business and select Request Access. The owner has 3 days to respond. If nobody answers, you may be able to claim it from the confirmation email, though Google says that option is not always available."}]
 ---
 
 # How to Claim and Verify Your Google Business Profile

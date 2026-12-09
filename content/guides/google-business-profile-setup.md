@@ -5,6 +5,10 @@ date: "2026-10-05"
 topic: google-profile
 minutes: 120
 keywords: "google my business, gmb, setup, checklist, google listing, maps, getting started"
+type: how-to
+updated: "2026-12-09"
+takeaways: ["Set up your profile in order: claim, verify, then fill in every section.", "Use the name on your sign, with no extra words added.", "Your website field should go to your own website, not a social media page.", "Spend ten minutes a week keeping it current: reviews, a photo or post, and the week's hours."]
+faqs: [{"question": "How long does it take to set up a Google Business Profile?", "answer": "Plan on a couple of hours of work, spread over a few days, because verification takes waiting time. A postcard code usually arrives within 14 days."}, {"question": "What do I fill in first?", "answer": "Claim or create the profile and start verification, then set your name, categories, services and service area, then your phone, website and hours, your description, photos and review link."}, {"question": "How long can my description be?", "answer": "Up to 750 characters, with no links, and it should not read as a sales pitch."}, {"question": "Is the profile done once it is set up?", "answer": "No. A profile needs about ten minutes a week: answer new reviews, add a photo or a post, and check that your hours are right for the week ahead."}]
 ---
 
 # How to Set Up a Google Business Profile

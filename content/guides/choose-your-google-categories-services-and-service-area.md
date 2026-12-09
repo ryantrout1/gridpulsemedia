@@ -6,6 +6,10 @@ date: "2026-10-08"
 topic: google-profile
 minutes: 20
 keywords: "category, primary category, service area, hide address, services list, google my business, gmb"
+type: how-to
+updated: "2026-12-09"
+takeaways: ["Pick the most specific primary category that fits, from Google's own list.", "Add other categories only for a real department or service, never as keywords.", "List your services with plain names, and only prices you will honor.", "Show your address if customers come to you. Hide it and set a service area if you go to them."]
+faqs: [{"question": "Can I make up my own category?", "answer": "No. You pick from the list Google shows as you type. If no specific category fits, choose a general one."}, {"question": "Will changing my category cause a problem?", "answer": "It can. Google warns that adding or changing a category can mean you have to verify your business again, so make your changes once, on purpose."}, {"question": "How big can my service area be?", "answer": "You can add up to 20 areas. Google's guidelines say a service area generally should not extend more than about two hours' drive from your base, so list where you actually go."}, {"question": "I work from home. Should my address show?", "answer": "No. Hide your address and set a service area. If you move, change the address on your existing profile instead of making a new one."}]
 ---
 
 # How to Choose Your Google Categories, Services and Service Area

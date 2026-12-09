@@ -5,6 +5,10 @@ date: "2026-10-06"
 topic: google-profile
 minutes: 30
 keywords: "holiday hours, special hours, closed, thanksgiving, christmas, temporarily closed"
+type: how-to
+updated: "2026-12-09"
+takeaways: ["Write your holiday hours once, as a master copy, including the days around each holiday.", "Copy them to five places: Google special hours, Facebook, Instagram, your website and your directories.", "Google special hours cover a closure of up to 6 days in a row. For 7 or more, mark the business Temporarily closed.", "Set holiday hours a couple of weeks ahead, not the day before."]
+faqs: [{"question": "Where do I set holiday hours on Google?", "answer": "Google calls them special hours. Open your profile, select Edit profile, then Hours, and next to Special hours select the Edit pencil. Choose the date, set closed or your hours, and save."}, {"question": "Why are my special hours not showing?", "answer": "Special hours only show when your regular hours are set to Open with main hours. Edits can also take a while to show, so look again the next day."}, {"question": "We will be closed for two weeks. Should I use special hours?", "answer": "No. Special hours work for a closure of up to 6 days in a row. For 7 or more days, or if you do not know how long, mark the business Temporarily closed."}, {"question": "Do I need to post about my holiday hours too?", "answer": "Yes. One short post on Facebook, Instagram and your Google profile reaches the regulars who never open your info section."}]
 ---
 
 # Check Your Hours Before the Holidays
