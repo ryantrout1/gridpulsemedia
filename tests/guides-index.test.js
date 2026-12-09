@@ -510,3 +510,16 @@ test('FEATURED with a slug that has no guide stops the build, and none shows no 
   const blank = build(FIXTURE, null, { slug: 'reviews-b', stat: '', label: 'x' });
   assert.notEqual(blank.status, 0);
 });
+
+// Guides page redesign (Ryan, Dec 9 2026, plan claude/gpm-guides-redesign-plan.md): wider page, the study card beside the
+// heading, art on every card, the first guide in each topic shown large, and the business type studies in a dark band.
+test('the guides page redesign keeps its layout rules', () => {
+  const css = readFileSync('styles.css', 'utf8');
+  assert.match(css, /\.guide-index \{ max-width: 1180px; display: grid;/);
+  assert.match(css, /\.guide-index > \.featured-guide \{ grid-column: 2; grid-row: 1 \/ span 3;/);
+  assert.match(css, /\.guide-cards > \.guide-card:first-child \{ grid-row: span 3;/);
+  assert.match(css, /#industry \{ background: var\(--ink\);/);
+  for (const id of ['google-profile', 'found', 'reviews', 'posting', 'measure', 'industry', 'hiring', 'property-management', 'more']) assert.match(css, new RegExp(`\\.guide-card\\[data-topic="${id}"\\] \\{ --art:`), id);
+  assert.match(css, /@media \(max-width: 900px\) \{\s*\.guide-index \{ grid-template-columns: minmax\(0, 1fr\); \}/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{ \.guide-card, \.path-card \{ transition: none; \} \}/);
+});
