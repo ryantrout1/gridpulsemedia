@@ -1008,3 +1008,38 @@ html:not(.js) .flip-btn { display: none; }
   .work-rows { max-width: 1180px; margin: 0 auto; }
 }
 @media (max-width: 480px) { .work-card { width: 280px; } }
+
+/* One topic, every channel (Dec 9 2026, plan claude/gpm-portfolio-home-plan.md phase 2). */
+.topic { background: var(--tint); }
+.topic-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: center; }
+.topic-copy { display: flex; flex-direction: column; gap: 20px; }
+.topic-copy .lede { font-size: 20px; color: var(--muted); }
+.topic-foot { font-size: 15px; color: var(--muted); }
+.topic-pic { position: relative; height: 470px; }
+.topic-pulse { position: absolute; inset: 0; width: 100%; height: 100%; }
+.topic-pulse path { stroke-dasharray: 900; stroke-dashoffset: 0; }
+.topic-day { position: absolute; right: 12px; top: 8px; background: var(--forest); color: var(--on-dark); font-weight: 700; font-size: 15px; padding: 9px 16px; border-radius: 999px; }
+.topic-card { position: absolute; display: flex; flex-direction: column; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: 0 18px 40px rgba(15, 29, 23, 0.10); line-height: 1.25; }
+.topic-label { font-size: 13px; font-weight: 700; color: var(--muted); }
+.topic-small { font-size: 14px; color: var(--muted); }
+.topic-ig { left: 4%; top: 48px; width: 210px; border: 10px solid var(--ink); border-radius: 26px; padding: 10px; }
+.topic-ig-pic { display: flex; align-items: flex-end; height: 160px; padding: 12px; border-radius: 12px; background: var(--good-tint); }
+.topic-ig-pic b { font-family: var(--display); font-weight: 800; font-size: 20px; line-height: 1.05; color: var(--forest); }
+.topic-g { right: 2%; top: 76px; width: 240px; }
+.topic-web { right: 6%; bottom: 20px; width: 280px; }
+.js-topic .topic-card { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--n) * 0.25s); }
+.js-topic .topic-pic.is-in .topic-card { opacity: 1; transform: none; }
+.js-topic .topic-pulse path { stroke-dashoffset: 900; transition: stroke-dashoffset 2.2s ease-out 0.3s; }
+.js-topic .topic-pic.is-in .topic-pulse path { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .js-topic .topic-card { opacity: 1; transform: none; transition: none; }
+  .js-topic .topic-pulse path { stroke-dashoffset: 0; transition: none; }
+}
+@media (max-width: 900px) {
+  .topic-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .topic-pic { height: auto; display: flex; flex-direction: column; gap: 16px; }
+  .topic-pulse { display: none; }
+  .topic-day, .topic-card { position: static; width: auto; align-self: stretch; }
+  .topic-day { align-self: flex-start; }
+  .topic-ig { max-width: 260px; }
+}

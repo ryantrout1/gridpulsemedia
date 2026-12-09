@@ -286,6 +286,35 @@
   </div>
 </section>
 
+<section class="section topic" id="topic" aria-labelledby="topic-title">
+  <div class="wrap topic-grid">
+    <div class="topic-copy">
+      <h2 id="topic-title">One topic. Every channel. Same day.</h2>
+      <p class="lede">An Instagram post, a Google post and a new article on your website, each built for where it lives, all pointing people back to you. That's how a 90 day plan grows a business, not just a feed.</p>
+      <p class="topic-foot">Sample week for a made-up business, Desert Air Heating and Cooling.</p>
+    </div>
+    <div class="topic-pic">
+      <svg class="topic-pulse" viewBox="0 0 560 470" preserveAspectRatio="none" aria-hidden="true"><path d="M20 300 H170 L200 250 L250 390 L300 150 L355 360 L410 260 L440 300 H540" fill="none" stroke="var(--cta)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="topic-day">Tuesday: one topic, three places</span>
+      <div class="topic-card topic-ig" style="--n:0">
+        <span class="topic-label">Instagram</span>
+        <span class="topic-ig-pic"><b>3 signs your AC needs a tune-up</b></span>
+        <span class="topic-small">Swipe for all 3. The full guide is on our site.</span>
+      </div>
+      <div class="topic-card topic-g" style="--n:1">
+        <span class="topic-label">Google post</span>
+        <b>Is your AC ready for summer?</b>
+        <span class="topic-small">A quick tip and a Book button</span>
+      </div>
+      <div class="topic-card topic-web" style="--n:2">
+        <span class="topic-label">Your website, new article</span>
+        <b>How often should you service your AC in Arizona?</b>
+        <span class="topic-small">Two articles a month, written for the people searching</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section early" id="early" aria-labelledby="early-title">
   <div class="wrap">
     <div class="section-head">
@@ -673,6 +702,17 @@ Start with a short summary: the typical monthly price for the full bundle from o
     btn.textContent = on ? 'Play' : 'Pause';
     band.classList.toggle('is-paused', on);
   });
+})();
+</script>
+<script>
+(function () {
+  // One topic picture: the three cards rise in and the pulse draws once it scrolls into view.
+  var pic = document.querySelector('.topic-pic');
+  if (!pic) return;
+  document.documentElement.classList.add('js-topic');
+  if (!('IntersectionObserver' in window)) { pic.classList.add('is-in'); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { pic.classList.add('is-in'); io.disconnect(); } }); }, { threshold: 0.3 });
+  io.observe(pic);
 })();
 </script>
 </body>
