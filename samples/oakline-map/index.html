@@ -14,9 +14,10 @@
 body { margin: 0; background: #0d1614; color: #fff; font-family: "Jost", sans-serif; font-size: 18px; line-height: 1.5; overflow-x: clip; }
 a { color: inherit; }
 .hero { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; display: flex; flex-direction: column; }
-.photo { position: absolute; inset: -4%; width: 108%; height: 108%; object-fit: cover; animation: drift 24s ease-in-out infinite alternate; }
-@keyframes drift { from { transform: scale(1.04) translate(0, 0); } to { transform: scale(1.12) translate(-2%, -1.5%); } }
-.shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,18,16,.88) 0%, rgba(10,18,16,.55) 42%, rgba(10,18,16,.05) 75%); }
+.world { --w: max(100vw, 80svh); position: absolute; width: var(--w); height: calc(var(--w) * 1.25); left: calc(50% - var(--w) / 2); top: calc(46svh - var(--w) * 0.5); transform-origin: 52% 41%; animation: drift 26s ease-in-out infinite alternate; }
+.photo { position: absolute; inset: 0; width: 100%; height: 100%; }
+@keyframes drift { from { transform: scale(1); } to { transform: scale(1.07); } }
+.world::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(10,18,16,.88) 0%, rgba(10,18,16,.55) 42%, rgba(10,18,16,.05) 75%); }
 .bar { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 22px clamp(20px, 5vw, 64px); }
 .wm { font-family: "Marcellus", serif; font-size: 26px; letter-spacing: .06em; text-decoration: none; }
 .bar nav { display: flex; gap: 26px; align-items: center; font-weight: 500; }
@@ -28,7 +29,7 @@ h1 { font-family: "Marcellus", serif; font-weight: 400; font-size: clamp(46px, 6
 .lead { font-size: 21px; color: rgba(255,255,255,.82); max-width: 32ch; margin: 22px 0 30px; animation: up 1s cubic-bezier(.16,1,.3,1) .12s both; }
 .actions { display: flex; gap: 12px; flex-wrap: wrap; animation: up 1s cubic-bezier(.16,1,.3,1) .24s both; }
 @keyframes up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-.path { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
+.path { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .path path { fill: none; stroke: var(--brass); stroke-width: 3; stroke-dasharray: 2 10; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(217,164,65,.6)); stroke-dashoffset: 0; animation: march 1.2s linear infinite; }
 @keyframes march { to { stroke-dashoffset: -24; } }
 .pin { position: absolute; z-index: 2; left: var(--x); top: var(--y); transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; animation: drop .9s cubic-bezier(.2,1.4,.4,1) both; animation-delay: var(--d); }
@@ -44,25 +45,27 @@ h1 { font-family: "Marcellus", serif; font-weight: 400; font-size: clamp(46px, 6
 .walk { position: absolute; z-index: 2; right: clamp(20px, 5vw, 64px); bottom: 32px; display: flex; gap: 14px; align-items: center; padding: 12px 18px; border-radius: 999px; background: rgba(10,18,16,.6); backdrop-filter: blur(10px); font-size: 15px; animation: up 1s 2s both; }
 .walk b { color: var(--brass); }
 .sample-tag { position: fixed; left: 16px; bottom: 16px; z-index: 9; background: #fff; color: var(--ink); font: 600 13px "Jost", sans-serif; padding: 8px 14px; border-radius: 999px; }
-@media (max-width: 860px) { .bar nav a:not(.btn) { display: none; } .pin.far { display: none; } .shade { background: linear-gradient(180deg, rgba(10,18,16,.85), rgba(10,18,16,.35)); } }
+@media (max-width: 860px) { .bar nav a:not(.btn) { display: none; } .pin.far { display: none; } .world::after { background: linear-gradient(180deg, rgba(10,18,16,.2), rgba(10,18,16,.6)); } }
 @media (prefers-reduced-motion: reduce) { .photo, h1, .lead, .actions, .pin, .path path, .dot, .walk { animation: none; } }
 </style>
 </head>
 <body>
 <section class="hero" aria-labelledby="hero-title">
-  <img class="photo" src="https://images.unsplash.com/photo-1762944082182-26d4be85cc82?auto=format&fit=crop&w=2000&q=65" alt="" width="2000" height="1333">
-  <div class="shade"></div>
+  <div class="world">
+    <img class="photo" src="https://images.unsplash.com/photo-1762944082182-26d4be85cc82?auto=format&fit=crop&w=2000&q=65" alt="" width="2000" height="1333">
+    <svg class="path" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true"><path d="M43.5 49.2 C 50 51.5, 56 52.5, 64 51.6 S 78 53.5, 86 53.6" vector-effect="non-scaling-stroke"/></svg>
+    <div class="pin" style="--x:43.5%;--y:39.4%;--d:.9s"><div class="card"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=200&h=200&q=65" alt=""><span><b>Mill Street Lofts</b>Studio from $[rent]</span></div><i class="stem"></i><i class="dot"></i></div>
+    <div class="pin" style="--x:64%;--y:41.3%;--d:1.2s"><div class="card"><img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=200&h=200&q=65" alt=""><span><b>The Birchwood</b>1 bed from $[rent]</span></div><i class="stem"></i><i class="dot"></i></div>
+    <div class="pin far" style="--x:86%;--y:42.9%;--d:1.5s"><div class="card"><img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=200&h=200&q=65" alt=""><span><b>Cedar Court</b>2 bed townhome from $[rent]</span></div><i class="stem"></i><i class="dot"></i></div>
+  </div>
+  
   <header class="bar"><a class="wm" href="#hero-title">Oakline</a><nav aria-label="Main"><a href="#hero-title">Homes</a><a href="#hero-title">Prices</a><a href="#hero-title">Apply</a><a class="btn" href="#hero-title">Call the office</a></nav></header>
-  <svg class="path" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path d="M560 300 C 620 250, 650 360, 720 330 S 820 240, 880 290"/></svg>
-  <div class="pin" style="--x:56%;--y:52%;--d:.9s"><div class="card"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=200&h=200&q=65" alt=""><span><b>The Birchwood</b>Studio from $[rent]</span></div><i class="stem"></i><i class="dot"></i></div>
-  <div class="pin" style="--x:72%;--y:58%;--d:1.2s"><div class="card"><img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=200&h=200&q=65" alt=""><span><b>Mill Street Flats</b>1 bed from $[rent]</span></div><i class="stem"></i><i class="dot"></i></div>
-  <div class="pin far" style="--x:88%;--y:50%;--d:1.5s"><div class="card"><img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=200&h=200&q=65" alt=""><span><b>Cedar Court</b>2 bed from $[rent]</span></div><i class="stem"></i><i class="dot"></i></div>
   <div class="copy">
     <h1 id="hero-title">Live where the river meets downtown.</h1>
     <p class="lead">Renovated homes a short walk from the river trail, priced up front.</p>
     <div class="actions"><a class="btn" href="#hero-title">See today's prices</a><a class="btn btn--quiet" href="#hero-title">Walk the neighborhood</a></div>
   </div>
-  <p class="walk"><b>8 min</b> walk from the Birchwood to the river trail</p>
+  <p class="walk"><b>2 min</b> walk from Mill Street Lofts to the river trail</p>
 </section>
 <p class="sample-tag">Sample design. Business and places made up.</p>
 </body>
