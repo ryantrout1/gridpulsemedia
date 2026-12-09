@@ -65,3 +65,9 @@ test('guide tables scroll inside their own box, and On this page links are at le
   assert.match(readFileSync('scripts/guide-page.mjs', 'utf8'), /<div class="table-wrap guide-table"><table>\$1<\/table><\/div>/);
   assert.match(css, /\.guide-toc a \{[^}]*min-height: 44px/);
 });
+
+// Code to copy in a guide (Dec 9 2026, the structured data guide): a pre block scrolls inside its own box on a phone.
+test('a code block in a guide scrolls inside its box instead of widening the page', () => {
+  const css = readFileSync('styles.css', 'utf8');
+  assert.match(css, /\.guide-body pre \{ max-width: 100%; overflow-x: auto;/);
+});

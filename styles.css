@@ -724,6 +724,9 @@ p { margin: 0; }
 .guide-body thead th { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--sand-deep); }
 .guide-body tbody td:first-child { font-weight: 700; }
 .guide-body td.num { white-space: nowrap; width: 1%; font-variant-numeric: tabular-nums; }
+/* Code to copy in a guide (a structured data block): scrolls inside its box on a phone instead of widening the page. */
+.guide-body pre { max-width: 100%; overflow-x: auto; margin: 0 0 1.4em; padding: 16px; background: var(--sand); border: 1px solid var(--line); border-radius: 10px; font-size: 14px; line-height: 1.5; }
+.guide-body pre code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; }
 .guide-body tbody tr:last-child td { border-bottom: 0; }
 @media (max-width: 560px) {
   .guide-body table { font-size: 15px; }
