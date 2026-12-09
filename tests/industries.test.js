@@ -26,17 +26,19 @@ test('the page exists, has a viewport tag and tells search engines to skip it', 
 });
 
 test('the sections run in the agreed order', () => {
-  assert.match(html, /<h1>Fuller communities\. Better reviews\. More doors\.<\/h1>/);
+  const h1 = /<h1>([\s\S]*?)<\/h1>/.exec(html);
+  assert.ok(h1, 'the page has a headline');
+  assert.equal(text(h1[1]), 'Fuller communities. Better reviews. More doors.');
   const h2s = [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => text(m[1]));
+  // Dec 9 2026: Ryan took "What this costs elsewhere" off this page (no price of ours to set it against).
   assert.deepEqual(h2s, [
     'Sound familiar?',
     'For every community you manage',
     'For your firm',
     'We own apartments too',
     'How it works',
-    'What this costs elsewhere',
     'Questions',
-    'Spend an hour with us. Leave with a plan for every community.',
+    'Spend an hour with us. Leave with a plan.',
   ]);
 });
 
@@ -56,17 +58,18 @@ test('the sitemap and every other file in the site leave the page out', () => {
   assert.deepEqual(hits, []);
 });
 
-test('no Grid Pulse Media price is on the page, and every outside price links to the company that publishes it', () => {
-  assert.doesNotMatch(html, /\$999|per month/);
-  const rest = html.replace(/<td class="who"[\s\S]*?<\/td>/g, '').replace(/<tr class="total">[\s\S]*?<\/tr>/g, '');
-  assert.doesNotMatch(rest, /\$/, 'a dollar amount sits outside the vendor cells');
-  const cells = [...html.matchAll(/<td class="who" data-label="Who sells it">([\s\S]*?)<\/td>/g)].map((m) => m[1]);
-  assert.ok(cells.length >= 3);
-  for (const c of cells) {
-    for (const li of c.match(/<li>[\s\S]*?<\/li>/g) || []) {
-      assert.match(li, /<a href="https:\/\/[^"]+" target="_blank" rel="noopener">/, li);
-    }
-  }
+test('no price of any kind is on the page, ours or a vendor\'s', () => {
+  assert.doesNotMatch(text(html), /\$|per month/);
+  assert.doesNotMatch(html, /costs elsewhere|class="compare"/);
+});
+
+test('the page styles stay scoped to the page, so the home page is unchanged', () => {
+  assert.match(html, /<body class="pm">/);
+  const css = readFileSync('styles.css', 'utf8');
+  const block = /\/\* The property management page[\s\S]*?\*\/\n((?:\.pm [^\n]*\n)+)/.exec(css);
+  assert.ok(block, 'the page block is in styles.css');
+  for (const line of block[1].trim().split('\n')) assert.match(line, /^\.pm( |,)/, line);
+  assert.doesNotMatch(readFileSync('index.html', 'utf8'), /class="pm"/);
 });
 
 test('every agreed item is on the page', () => {
