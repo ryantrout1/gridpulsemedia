@@ -13,6 +13,7 @@ export const TOPICS = [
   { id: "measure", label: "Plan and check your results", short: "Your results", blurb: "A simple plan, and a quick way to see what is working." },
   { id: "industry", label: "For your type of business", short: "By business type", blurb: "Plans for restaurants, salons and home service pros." },
   { id: "hiring", label: "Before you spend money", short: "Before you pay", blurb: "What things cost, and what to ask before you pay anyone." },
+  { id: "property-management", label: "For property management firms", short: "Property management", blurb: "Get found by property owners, show them what you do, and earn reviews from owners and residents." },
 ];
 
 // What kind of guide it is, set with one line of front matter:  type: how-to
@@ -95,6 +96,18 @@ export const PATHS = [
       "what-marketing-really-costs",
       "what-an-seo-audit-is-and-what-to-ask-before-you-pay",
       "local-seo-in-plain-words",
+    ],
+  },
+  {
+    id: "win-more-doors",
+    title: "Win more doors",
+    blurb: "For property management firms: see what owners see, show up when they search, write for them and earn their reviews.",
+    steps: [
+      "how-property-owners-choose-a-manager-online",
+      "show-up-when-owners-search-property-management",
+      "write-an-owner-page",
+      "get-reviews-from-owners-and-residents",
+      "one-google-listing-per-community",
     ],
   },
 ];
