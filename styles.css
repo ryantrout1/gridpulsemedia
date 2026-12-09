@@ -960,5 +960,6 @@ html:not(.js) .flip-btn { display: none; }
 .featured-guide h2 { margin: 0; font-size: clamp(22px, 3vw, 28px); }
 .featured-guide h2 a { color: var(--ink); }
 .featured-guide p { margin: 0; }
+.featured-guide .guide-type { justify-self: start; }
 .featured-stat { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; color: var(--muted); }
 .featured-stat b { font-family: var(--display); font-size: clamp(44px, 7vw, 64px); line-height: 1; color: var(--ink); }
