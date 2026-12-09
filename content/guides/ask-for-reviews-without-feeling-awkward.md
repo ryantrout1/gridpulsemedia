@@ -6,6 +6,10 @@ date: "2026-10-06"
 topic: reviews
 minutes: 15
 keywords: "reviews, asking, review request, text message, testimonials"
+type: how-to
+updated: "2026-12-09"
+takeaways: ["Save your Google review link where you can paste it in seconds.", "Ask soon after the visit or the job, while it is fresh.", "Ask every customer, not only the ones you expect to be happy.", "Never offer anything in exchange for a review."]
+faqs: [{"question": "Where do I find my Google review link?", "answer": "On a computer, open your profile at business.google.com, select Read reviews, then the share icon labeled Get more reviews, and copy the link."}, {"question": "Can I ask only my happiest customers?", "answer": "No. Google's policy does not allow selectively asking only happy customers, or discouraging people from leaving a negative review. Ask everyone."}, {"question": "Can I give a discount for a review?", "answer": "No. Google says offering free or discounted goods or services for a review is prohibited. Just ask, and let the answer be honest."}, {"question": "What do I actually say?", "answer": "Something like: I'm glad that worked out. Would you share that on Google? It helps a lot. If you have a minute, I can text you the link right now."}]
 ---
 
 # How to Ask for a Google Review Without Feeling Awkward

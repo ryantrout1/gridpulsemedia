@@ -5,6 +5,10 @@ date: "2026-10-05"
 topic: reviews
 minutes: 30
 keywords: "reviews, qr code, review link, star rating, more reviews, testimonials"
+type: how-to
+updated: "2026-12-09"
+takeaways: ["Get your review link and QR code from your Google profile, on a computer.", "Put it in two or three places customers already are, not all of them.", "Ask every customer soon after something good happens, and reply to every review.", "Never buy, fake or reward reviews."]
+faqs: [{"question": "How do I make a Google review QR code?", "answer": "On a computer, open your profile at business.google.com, select Read reviews, then Get more reviews. Right-click the QR code and choose Save image as. Google says QR codes can only be made on a computer."}, {"question": "Where should I put my review link?", "answer": "Pick two or three: a text right after the visit, a line on the receipt, a sign at the counter, a card left at the end of a job, or your email signature."}, {"question": "Can I reward customers who leave a review?", "answer": "No. Google's policy bans reviews written in exchange for money, discounts, free products or any other reward, and says content posted because of an incentive is removed."}, {"question": "How do I know which way of asking works?", "answer": "Once a week, count how many reviews came in and reply to any you missed. After a month, the numbers show which request spot works best."}]
 ---
 
 # How to Get More Google Reviews

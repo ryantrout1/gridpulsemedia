@@ -5,6 +5,10 @@ date: "2026-10-06"
 topic: reviews
 minutes: 10
 keywords: "reviews, reply, respond, bad review, negative review, fake review"
+type: how-to
+updated: "2026-12-09"
+takeaways: ["Your reply is written for the next customer reading, not only the reviewer.", "Use three lines: thank them, name one real detail, invite them back.", "Answer a bad review once, calmly and in public, and offer to make it right offline.", "Spend ten minutes once or twice a week catching up on replies."]
+faqs: [{"question": "Where do I reply to a Google review?", "answer": "Sign in at business.google.com, open your profile, select Read reviews, and use the reply option on the review. Owners and managers on the profile can both reply."}, {"question": "Can I use the same reply for every review?", "answer": "No. A copied reply shows you were not paying attention. Name one true detail, and keep it general if you do not remember the visit."}, {"question": "Is it too late to reply to an old review?", "answer": "No. A reply that goes out a week late still helps. Catch up on any you missed."}, {"question": "Can I offer a deal in my reply?", "answer": "No. Google advises against using a reply to offer a deal or promotion."}]
 ---
 
 # How to Answer a Google Review, Good or Bad
