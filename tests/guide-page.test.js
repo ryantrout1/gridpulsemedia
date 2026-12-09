@@ -4,7 +4,7 @@
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, symlinkSync, writeFileSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, symlinkSync, writeFileSync, readFileSync, readdirSync, rmSync, copyFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -15,9 +15,15 @@ after(() => { for (const d of made) rmSync(d, { recursive: true, force: true });
 function build(fixture) {
   const dir = mkdtempSync(join(tmpdir(), 'gpm-page-'));
   made.push(dir);
-  symlinkSync(join(ROOT, 'scripts'), join(dir, 'scripts'), 'junction');
-  if (!fixture) symlinkSync(join(ROOT, 'content'), join(dir, 'content'), 'junction');
-  else {
+  if (!fixture) {
+    symlinkSync(join(ROOT, 'scripts'), join(dir, 'scripts'), 'junction');
+    symlinkSync(join(ROOT, 'content'), join(dir, 'content'), 'junction');
+  } else {
+    // A fixture never has the real featured guide, so it gets the real config with FEATURED off.
+    mkdirSync(join(dir, 'scripts'));
+    for (const f of ['build-guides.mjs', 'guide-page.mjs']) copyFileSync(join(ROOT, 'scripts', f), join(dir, 'scripts', f));
+    writeFileSync(join(dir, 'scripts', 'guide-config.mjs'), `export * from ${JSON.stringify(pathToFileURL(join(ROOT, 'scripts', 'guide-config.mjs')).href)};\nexport const FEATURED = null;\n`);
+    symlinkSync(join(ROOT, 'node_modules'), join(dir, 'node_modules'), 'junction');
     mkdirSync(join(dir, 'content', 'guides'), { recursive: true });
     for (const [name, text] of Object.entries(fixture)) writeFileSync(join(dir, 'content', 'guides', `${name}.md`), text);
   }

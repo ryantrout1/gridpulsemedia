@@ -52,7 +52,11 @@ export function pathLabel(steps, minutes) {
 // The featured guide that opens /guides/ (Miloe plan claude/gpm-compete-citevantage-plan.md, Phase 5b): a slug in
 // content/guides, the stat shown big (as the guide states it) and the words after it. A slug with no guide stops the
 // build. null shows no featured block.
-export const FEATURED = null;
+export const FEATURED = {
+  slug: "property-management-firms-online-study",
+  stat: "75%",
+  label: "of the property management firms we checked had no Google post in the last 30 days",
+};
 
 // A guide can be in one path only. The time shown for a path is the sum of its guides' minutes, so every step needs minutes.
 // A new guide does not have to be in a path. To add it to one, put its slug in the list. To add a path, add an entry here.
@@ -108,6 +112,7 @@ export const PATHS = [
     title: "Win more doors",
     blurb: "For property management firms: see what owners see, show up when they search, write for them and earn their reviews.",
     steps: [
+      "property-management-firms-online-study",
       "how-property-owners-choose-a-manager-online",
       "show-up-when-owners-search-property-management",
       "write-an-owner-page",

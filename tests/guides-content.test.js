@@ -69,8 +69,8 @@ test('the new lines keep the site rules: no dashes, never "no setup fee", and th
 
 // The property management track (Phase 3, criterion 11): one topic, one path of five guides, each with minutes, and every
 // guide in it links the Google help page behind any Google rule it states.
-const PM = ['how-property-owners-choose-a-manager-online', 'show-up-when-owners-search-property-management', 'write-an-owner-page', 'get-reviews-from-owners-and-residents', 'one-google-listing-per-community'];
-test('the property management topic and the Win more doors path hold the five guides, in order, each with minutes', async () => {
+const PM = ['property-management-firms-online-study', 'how-property-owners-choose-a-manager-online', 'show-up-when-owners-search-property-management', 'write-an-owner-page', 'get-reviews-from-owners-and-residents', 'one-google-listing-per-community'];
+test('the property management topic and the Win more doors path hold the study and the five guides, in order, each with minutes', async () => {
   const { TOPICS, PATHS } = await import(pathToFileURL(resolve('scripts/guide-config.mjs')).href);
   assert.ok(TOPICS.some((t) => t.id === 'property-management' && t.label === 'For property management firms'));
   const path = PATHS.find((p) => p.id === 'win-more-doors');
@@ -89,4 +89,18 @@ test('a property management guide that states a Google rule links the Google pag
     if (/Google (?:says|'s (?:eligibility rules|review policy|guidelines))/.test(g.body)) assert.match(g.body, /\]\(https:\/\/support\.google\.com\/(?:business|contributionpolicy)\/answer\/\d+\)/, slug);
     assert.doesNotMatch(g.raw, /Ironstone|Fifty One|51 Flats|Tulsa|Buckeye/i, slug);
   }
+});
+
+// The study (Phase 5b, criterion 12): a statistics guide whose numbers come from the engine's Studies screen, featured on
+// /guides/ with the same share the screen shows for Google posts (37 of 49, rounded down to 75%). It names no firm.
+test('the property management study is a statistics guide, featured with its Google post share', async () => {
+  const { FEATURED } = await import(pathToFileURL(resolve('scripts/guide-config.mjs')).href);
+  const g = guides.find((x) => x.slug === 'property-management-firms-online-study');
+  assert.ok(g);
+  assert.equal(g.meta.type, 'statistics');
+  assert.equal(FEATURED.slug, g.slug);
+  assert.equal(FEATURED.stat, '75%');
+  assert.match(g.body, /\| No Google post in the last 30 days \| 37 of 49 \| 75% \|/);
+  assert.equal(Math.floor((37 / 49) * 100), 75);
+  assert.match(g.body, /We do not name any firm/);
 });
