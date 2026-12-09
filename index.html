@@ -51,20 +51,49 @@
     <div class="hero-slides">
       <div class="hero-grid hero-slide is-active">
         <div class="hero-copy">
+          <span class="hero-tag"><i aria-hidden="true"></i>Website, Google, social and reviews, run for you</span>
           <h1>More calls, more bookings, fuller slow days.</h1>
           <p class="lede">Good businesses shouldn't disappear because marketing is hard. Tell us which one you want most, and we build your website, Google profile and posts around it.</p>
           <div class="cta-row"><a class="btn" href="/check/">Free online check</a><a class="btn btn-line" href="/start/">Get started</a></div>
+          <p class="hero-fine">Built in Arizona. See it before you pay. Three months, then month to month.</p>
+        </div>
+        <div class="hero-pic" role="img" aria-label="Sample: one week for a made-up business, Willow Salon and Spa. An Instagram post, its Google profile and a weekly note showing more calls.">
+          <svg class="hero-pulse" viewBox="0 0 580 560" preserveAspectRatio="none" aria-hidden="true"><path d="M30 330 H190 L215 285 L255 400 L300 200 L345 380 L390 300 L420 330 H560"/></svg>
+          <div class="hp-phone" aria-hidden="true">
+            <div class="hp-screen">
+              <div class="hp-head"><span class="hp-av">W</span><span><b>willowsalonspa</b><br>Sample post</span></div>
+              <div class="hp-post"><span class="hp-dot1"></span><span class="hp-dot2"></span><small>TUESDAY ONLY</small><strong>Blowout special, 2 to 6 pm</strong></div>
+              <div class="hp-foot"><b>148 likes</b><span>Slow Tuesday? Not anymore. Book in two taps.</span></div>
+            </div>
+          </div>
+          <div class="hp-card hp-google" aria-hidden="true">
+            <small>Google</small>
+            <strong>Willow Salon and Spa</strong>
+            <span><b>4.9</b> <em>&#9733;&#9733;&#9733;&#9733;&#9733;</em> 212 reviews</span>
+            <span class="hp-open">Open now, until 7 pm</span>
+            <span class="hp-btns"><i>Book</i><i>Call</i></span>
+          </div>
+          <div class="hp-card hp-note" aria-hidden="true">
+            <small>Your weekly note</small>
+            <span class="hp-row"><b>Calls from Google</b><strong>31 <em>up from 22</em></strong></span>
+            <span class="hp-bars"><i style="--h:40%"></i><i style="--h:55%"></i><i style="--h:48%"></i><i style="--h:62%"></i><i style="--h:70%"></i><i class="on" style="--h:84%"></i><i class="top" style="--h:100%"></i></span>
+          </div>
+          <span class="hp-tag" aria-hidden="true">Sample: a made-up salon</span>
         </div>
         <div class="tell">
+        <div class="tell-copy">
           <span class="eyebrow tell-label r" style="--i:0">You tell us what you want</span>
-          <div class="goals r" style="--i:1">
-            <span class="goal">More calls</span><span class="goal">More bookings</span><span class="goal is-on">Fuller slow days</span><span class="goal">More foot traffic</span>
+          <h2 class="tell-title r" style="--i:1">Your plan is built around it.</h2>
+          <div class="goals r" style="--i:2" role="group" aria-label="Pick a goal to see how the plan changes">
+            <button type="button" class="goal" aria-pressed="false" data-goal="0">More calls</button><button type="button" class="goal" aria-pressed="false" data-goal="1">More bookings</button><button type="button" class="goal is-on" aria-pressed="true" data-goal="2">Fuller slow days</button><button type="button" class="goal" aria-pressed="false" data-goal="3">More foot traffic</button>
           </div>
-          <span class="eyebrow tell-label r" style="--i:2">Your plan is built around it</span>
+        </div>
+        <div class="tell-week">
           <div class="weekbars r" style="--i:3" role="img" aria-label="Example week with Tuesday and Wednesday marked as the slow days the plan focuses on">
             <span class="wb"><i style="--h:58%;--k:0"></i><em>Mon</em></span><span class="wb slow"><i style="--h:28%;--k:1"></i><em>Tue</em></span><span class="wb slow"><i style="--h:32%;--k:2"></i><em>Wed</em></span><span class="wb"><i style="--h:60%;--k:3"></i><em>Thu</em></span><span class="wb"><i style="--h:84%;--k:4"></i><em>Fri</em></span><span class="wb"><i style="--h:92%;--k:5"></i><em>Sat</em></span><span class="wb"><i style="--h:46%;--k:6"></i><em>Sun</em></span>
           </div>
-          <p class="tell-foot r" style="--i:5">Every post has a reason. Each week we check it against your goal.</p>
+          <p class="tell-foot r" style="--i:5" aria-live="polite">Every post has a reason. Each week we check it against your goal.</p>
+        </div>
         </div>
       </div>
     </div>
@@ -645,6 +674,34 @@ Start with a short summary: the typical monthly price for the full bundle from o
     });
   }, { threshold: 0.2 });
   Array.prototype.forEach.call(all, function (c, i) { c.style.setProperty('--d', (i % 4) * 0.08 + 's'); io.observe(c); });
+})();
+</script>
+<script>
+(function () {
+  // Goal picker (design D): pick a goal and the sample week shows which days the plan works on.
+  var tell = document.querySelector('.hero .tell');
+  if (!tell) return;
+  var btns = tell.querySelectorAll('.goal');
+  var bars = tell.querySelectorAll('.wb');
+  var week = tell.querySelector('.weekbars');
+  var foot = tell.querySelector('.tell-foot');
+  var focus = [[0, 1, 2, 3, 4], [3, 4, 5], [1, 2], [4, 5, 6]];
+  var notes = [
+    'More calls: Google posts with a call button all week, and every review answered fast.',
+    'More bookings: posts that link straight to booking, timed for the days people plan ahead.',
+    'Fuller slow days: Tuesday and Wednesday specials, posted where nearby people look.',
+    'More foot traffic: directions and events on Google and the map, Thursday to Sunday.'
+  ];
+  var days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  Array.prototype.forEach.call(btns, function (btn) {
+    btn.addEventListener('click', function () {
+      var g = Number(btn.getAttribute('data-goal'));
+      Array.prototype.forEach.call(btns, function (b) { var on = b === btn; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      Array.prototype.forEach.call(bars, function (bar, i) { bar.classList.toggle('slow', focus[g].indexOf(i) >= 0); });
+      week.setAttribute('aria-label', 'Example week with ' + focus[g].map(function (i) { return days[i]; }).join(', ') + ' marked as the days the plan focuses on');
+      foot.textContent = notes[g];
+    });
+  });
 })();
 </script>
 </body>

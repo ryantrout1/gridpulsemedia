@@ -22,7 +22,7 @@ test('the hero is one message: the outcome headline, the why line under it, no r
   assert.doesNotMatch(home, /data-slide|hero-dot|aria-roledescription="carousel"|\[data-slide\]/);
   assert.match(hero, /<h1>More calls, more bookings, fuller slow days\.<\/h1>/);
   assert.match(hero, /<p class="lede">Good businesses shouldn't disappear because marketing is hard\. Tell us which one you want most, and we build your website, Google profile and posts around it\.<\/p>/);
-  assert.deepEqual([...hero.matchAll(/<span class="goal[^"]*">([^<]*)<\/span>/g)].map((m) => m[1]), ['More calls', 'More bookings', 'Fuller slow days', 'More foot traffic']);
+  assert.deepEqual([...hero.matchAll(/<button type="button" class="goal[^"]*" aria-pressed="(?:true|false)" data-goal="\d">([^<]*)<\/button>/g)].map((m) => m[1]), ['More calls', 'More bookings', 'Fuller slow days', 'More foot traffic']);
   assert.match(css, /\.js \.hero-slide\.is-active \.hero-copy > \*/, 'the entrance animation still has its hook');
   assert.doesNotMatch(css, /\.hero-dots?\b/, 'no rules left for the dots');
 });
@@ -369,4 +369,18 @@ test('early numbers sit between the channels row and See where you stand, three 
   assert.match(text(sec), /checked December 9, 2026/i);
   assert.doesNotMatch(sec, /Casa|Leyva|Heaven Sent|Buckeye Premier|Precision|Cardinal Oak/i, 'no client names');
   assert.match(css, /\.early-rows \{[^}]*display: grid/);
+});
+
+// Design D (Ryan, Dec 9 2026, plan claude/gpm-home-design-d-plan.md): the site itself is the proof. The hero picture is
+// a labeled sample for the made-up Willow Salon and Spa, the goal picker is real buttons, and no client is named.
+test('design D hero shows a labeled sample week, real goal buttons, and no client names', () => {
+  const hero = section('<section class="hero"');
+  assert.match(hero, /<div class="hero-pic" role="img" aria-label="Sample: one week for a made-up business, Willow Salon and Spa\./);
+  assert.match(hero, /<span class="hp-tag" aria-hidden="true">Sample: a made-up salon<\/span>/);
+  assert.equal((hero.match(/<button type="button" class="goal/g) || []).length, 4);
+  assert.match(home, /b\.setAttribute\('aria-pressed', on \? 'true' : 'false'\)/);
+  assert.match(hero, /<p class="tell-foot r" style="--i:5" aria-live="polite">/);
+  assert.doesNotMatch(hero, /Heaven Sent|Casa de Leyva|Cardinal Oak|Precision Window|Full Bolt|Buckeye Premier|Ironstone/i);
+  assert.match(css, /\.hero \.goal \{ min-height: 44px;/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{\s*\.hero-tag i, \.hero-pulse path, \.hp-phone, \.hp-note \{ animation: none; \}/);
 });
