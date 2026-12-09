@@ -369,6 +369,8 @@ p { margin: 0; }
 /* The property management page (body.pm): balanced headings, readable line lengths, and How it works as a grid
    of steps (it has no sample pictures). Scoped so the home page is untouched. */
 .pm h1, .pm h2 { text-wrap: balance; }
+/* Who the page is for, as a plain lead-in line rather than a small caps label */
+.pm .hero .eyebrow { font-size: 18px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--muted); }
 .pm .nowrap { white-space: nowrap; }
 .pm .hero .lede { max-width: 680px; }
 .pm .owners { padding-top: 0; }
@@ -947,7 +949,9 @@ html:not(.js) .flip-btn { display: none; }
 
 /* Two guarantees on the pricing card (claude/gpm-compete-citevantage-plan.md, Phase 6). */
 .guarantees { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.guarantees li { font-size: 16px; line-height: 1.5; color: var(--muted); padding-left: 16px; border-left: 3px solid var(--good); }
+.guarantees li { position: relative; font-size: 16px; line-height: 1.5; color: var(--muted); padding-left: 30px; }
+.guarantees li::before { content: ""; position: absolute; left: 0; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--good); }
+.guarantees li::after { content: ""; position: absolute; left: 7px; top: 7px; width: 5px; height: 9px; border: solid var(--on-dark); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .guarantees b { color: var(--ink); }
 .guarantees a { color: var(--ink); white-space: nowrap; }
 
