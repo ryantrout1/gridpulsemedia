@@ -8,7 +8,7 @@ minutes: 10
 keywords: "hair salon marketing study, salon google, salon statistics, salon website, salon seo, beauty salon online"
 type: statistics
 updated: "2026-12-09"
-takeaways: ["90% of the salons we could read had no Google post in the last 30 days.", "83% of the salon websites we could test were slow on a phone by our check's rule.", "18 of 50 salons were named by none of the AI tools we asked for the best hair salon in their city.", "Every salon had its hours, phone number and website link on its Google listing. The gaps were in what salons keep doing, not in setup."]
+takeaways: ["90% of the salons we could read had no Google post in the last 30 days.", "83% of the salon websites we could test were slow on a phone by our check's rule.", "18 of 50 salons were named by none of the AI tools we asked for the best hair salon in their city."]
 faqs: [{"question": "Which salons were in the study?", "answer": "The first 10 open salons Google's place search returned for \"hair salon\" in each of five cities: Wichita, Knoxville, Chattanooga, Little Rock and Birmingham. That is 50 in all. We do not name any of them."}, {"question": "Does this mean these salons are not good at what they do?", "answer": "No. The check looks at how a salon shows up online when a customer searches. It says nothing about the work itself, and plenty of well run salons had gaps."}, {"question": "Why are some numbers out of fewer than 50?", "answer": "We count a salon only where the check could read that part. 2 of the salons' home pages could not be read, so most website numbers are out of 48. Google posts could be read for 32 of them."}, {"question": "Can I see how my own salon compares?", "answer": "Yes. Run the free check on your salon. It runs the same checks used in this study and shows each thing to fix with a guide for it."}]
 ---
 
@@ -48,7 +48,7 @@ A few notes on how the check decides:
 
 ## What every salon got right
 
-All 50 salons had their hours, phone number and website link on their Google listing. The basics of the listing were in place everywhere.
+No single item was right for every one of them.
 
 ## What this means if you run a salon
 

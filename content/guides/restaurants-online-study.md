@@ -1,14 +1,14 @@
 ---
 title: "What We Found Checking 50 Restaurants Online"
 seoTitle: "Restaurants Online: A 50-Restaurant Study | Grid Pulse Media"
-description: "We ran our free check on 50 restaurants in five cities. Most websites left out details search engines and AI tools read, and most AI answers named none of them. Here is what we found and what to do about it."
+description: "We ran our free check on 50 restaurants in five cities. Most websites left out details search engines and AI tools read, and most restaurants were named by none of the AI tools we asked. Here is what we found."
 date: "2026-12-09"
 topic: industry
 minutes: 10
 keywords: "restaurant marketing study, restaurant google, restaurant statistics, restaurant website, restaurant seo, ai answers restaurants"
 type: statistics
 updated: "2026-12-09"
-takeaways: ["82% of the restaurant websites we could read did not give search engines and AI tools their name, phone and address in full, or gave details that differ from the Google listing.", "74% of restaurants were named by none of the AI tools we asked.", "Every restaurant had its hours, phone number and website link on its Google listing. The gaps were in what restaurants keep doing, not in setup."]
+takeaways: ["82% of the restaurant websites we could read did not give search engines and AI tools their name, phone and address in full, or gave details that differ from the Google listing.", "74% of restaurants were named by none of the AI tools we asked.", "Every restaurant had its hours and phone number on its Google listing."]
 faqs: [{"question": "Which restaurants were in the study?", "answer": "The first 10 open restaurants Google's place search returned for \"restaurant\" in each of five cities: Wichita, Knoxville, Chattanooga, Little Rock and Birmingham. That is 50 in all. We do not name any of them."}, {"question": "Does this mean these restaurants are not good at what they do?", "answer": "No. The check looks at how a restaurant shows up online when a customer searches. It says nothing about the work itself, and plenty of well run restaurants had gaps."}, {"question": "Why are some numbers out of fewer than 50?", "answer": "We count a restaurant only where the check could read that part. 9 of the restaurants' home pages could not be read, so most website numbers are out of 41. Google posts could be read for 20 of them."}, {"question": "Can I see how my own restaurant compares?", "answer": "Yes. Run the free check on your restaurant. It runs the same checks used in this study and shows each thing to fix with a guide for it."}]
 ---
 
@@ -44,7 +44,7 @@ A few notes on how the check decides:
 
 ## What every restaurant got right
 
-All 50 restaurants had their hours, phone number and website link on their Google listing, and every restaurant website we could read loaded securely. The basics of the listing were in place everywhere.
+All 50 restaurants had their hours and phone number on their Google listing, and every restaurant website we could read loaded securely. The basics of the listing were in place everywhere.
 
 ## What this means if you run a restaurant
 
