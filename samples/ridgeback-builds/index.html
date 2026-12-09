@@ -7,250 +7,349 @@
 <title>The Build Book | Sample design by Grid Pulse Media</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root { --paper: #f6f4ef; --card: #ffffff; --ink: #1c1a17; --ink-2: #3b3833; --muted: #77726a; --rule: #dedad1; --rust: #b4471c; --rust-2: #d35a29; --display: "Archivo Black", Impact, sans-serif; --body: "Inter", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; --ease: cubic-bezier(.16,1,.3,1); }
+:root { --void: #0a0908; --iron: #131110; --ash: #1e1a17; --grate: #2c2621; --smoke: #8b8177; --bone: #efeae3; --text-3: #c9bfb4; --e: #ff5a00; --e-hot: #ffa51f; --e-dull: #8c1a05; --e-white: #ffe9a8; --tq: #4f8ae8; --edge: #aa926a; --d: "Archivo", system-ui, sans-serif; --b: "IBM Plex Sans", system-ui, sans-serif; --m: "IBM Plex Mono", ui-monospace, monospace; --ease: cubic-bezier(.16,1,.3,1); }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink-2); font: 400 1.0625rem/1.6 var(--body); overflow-x: clip; }
-:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; }
-h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 400; color: var(--ink); line-height: 1; letter-spacing: -0.015em; text-wrap: balance; }
+body { margin: 0; background: var(--void); color: var(--bone); font: 400 1rem/1.6 var(--b); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+:focus-visible { outline: 2px solid var(--e-hot); outline-offset: 3px; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; font-family: var(--d); font-weight: 900; font-stretch: 118%; text-transform: uppercase; letter-spacing: -0.025em; line-height: .9; text-wrap: balance; }
 p { margin: 0; }
 img { display: block; max-width: 100%; }
-.wrap { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 48px); }
+.wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 56px); }
+.mono { font: 500 11px/1.4 var(--m); letter-spacing: .16em; text-transform: uppercase; color: var(--smoke); }
+.glow { color: transparent; background: linear-gradient(178deg, var(--e-white), var(--e-hot) 38%, var(--e) 70%, var(--e-dull)); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 4px 28px rgba(255,90,0,.3)); }
+.grain { position: fixed; inset: -50%; z-index: 80; pointer-events: none; opacity: .07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation: grain 1s steps(3) infinite; }
+@keyframes grain { 33% { transform: translate(-3%, 2%); } 66% { transform: translate(2%, -3%); } }
+.sample-tag { position: relative; z-index: 60; display: block; margin: 0; padding: 7px 16px; text-align: center; font: 600 12px/1.3 system-ui, sans-serif; background: var(--e); color: var(--void); }
+.progress { position: fixed; left: 0; top: 0; z-index: 90; height: 2px; width: 100%; background: var(--e); box-shadow: 0 0 12px var(--e); transform-origin: left; transform: scaleX(var(--p, 0)); }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border: 1px solid var(--e); background: var(--e); color: var(--void); font: 600 .9375rem/1 var(--b); text-decoration: none; transition: .28s var(--ease); }
+.btn:hover { background: var(--e-hot); border-color: var(--e-hot); box-shadow: 0 0 34px rgba(255,90,0,.42); transform: translateY(-2px); }
+.btn--g { background: none; border-color: var(--grate); color: var(--bone); }
+.btn--g:hover { background: none; border-color: var(--bone); box-shadow: none; }
 .cs { display: none; }
-.sample-tag { position: relative; z-index: 60; display: block; margin: 0; padding: 7px 16px; text-align: center; font: 600 12px/1.3 system-ui, sans-serif; background: var(--ink); color: #fff; }
-.progress { position: fixed; left: 0; top: 0; z-index: 70; height: 4px; width: 100%; background: var(--rust); transform-origin: left; transform: scaleX(var(--p, 0)); }
-.btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; background: var(--rust); color: #fff; font: 600 1rem/1 var(--body); text-decoration: none; transition: background .2s, transform .2s var(--ease); }
-.btn:hover { background: var(--rust-2); transform: translateY(-2px); }
 
-.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 84px; border-bottom: 2px solid var(--ink); }
-.mark { display: inline-flex; align-items: baseline; gap: 12px; text-decoration: none; color: var(--ink); }
-.mark b { font: 400 1.5rem/1 var(--display); }
-.mark span { font: 500 .8125rem/1 var(--mono); color: var(--rust); text-transform: uppercase; letter-spacing: .1em; }
-.bar nav { display: flex; align-items: center; gap: 22px; }
-.bar nav a:not(.btn) { color: var(--ink); font-weight: 600; text-underline-offset: .25em; }
+.hdr { position: sticky; top: 0; z-index: 50; background: rgba(10,9,8,.82); backdrop-filter: blur(14px) saturate(1.2); border-bottom: 1px solid var(--edge); }
+.hdr .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; }
+.mark { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.mark b { font: 900 1.25rem/1 var(--d); font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.02em; }
+.mark span { padding-left: 12px; border-left: 1px solid var(--grate); }
+.hdr nav { display: flex; align-items: center; gap: 28px; }
+.hdr nav a.nl { position: relative; padding: 6px 0; text-decoration: none; }
+.hdr nav a.nl::after { content: ""; position: absolute; left: 0; bottom: 0; height: 1px; width: 0; background: var(--e); transition: width .3s var(--ease); }
+.hdr nav a.nl:hover { color: var(--e-hot); }
+.hdr nav a.nl:hover::after { width: 100%; }
+.hdr .btn { min-height: 42px; padding: 0 16px; }
 
-.cover { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; padding-block: 48px 96px; align-items: start; }
-.frame { position: relative; margin: 0; overflow: hidden; aspect-ratio: 4 / 5; background: #ddd; }
-.frame img { width: 100%; height: 100%; object-fit: cover; }
-.cover .frame { aspect-ratio: 5 / 6; }
-.cover .frame img { animation: kb 24s ease-in-out infinite alternate; }
-@keyframes kb { from { transform: scale(1.02); } to { transform: scale(1.12) translate(-2%, -1%); } }
-.issue { position: absolute; left: 18px; top: 18px; padding: 8px 12px; background: var(--paper); font: 500 .8125rem/1 var(--mono); color: var(--ink); text-transform: uppercase; letter-spacing: .08em; }
-.cover h1 { font-size: clamp(2.8rem, 1rem + 3.8vw, 4.8rem); animation: in .9s var(--ease) both; }
-.cover h1 .n { color: var(--rust); }
-.lead { margin-top: 18px; font-size: 1.1875rem; animation: in .9s .1s var(--ease) both; }
-.cover .btn { margin-top: 26px; animation: in .9s .2s var(--ease) both; }
-@keyframes in { from { opacity: 0; transform: translateY(16px); } }
-.contents { list-style: none; margin: 40px 0 0; padding: 0; border-top: 2px solid var(--ink); }
-.contents li { border-bottom: 1px solid var(--rule); animation: in .7s var(--ease) both; animation-delay: calc(var(--i) * 80ms + 300ms); }
-.contents a { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 12px; min-height: 58px; color: var(--ink); text-decoration: none; transition: padding .3s var(--ease), color .2s; }
-.contents a span { font: 500 .875rem var(--mono); color: var(--rust); }
-.contents a i { font-style: normal; color: var(--muted); transition: transform .3s var(--ease); }
-.contents a:hover { padding-left: 8px; color: var(--rust); }
-.contents a:hover i { transform: translateX(4px); }
+.cover { position: relative; isolation: isolate; min-height: min(92svh, 860px); display: flex; align-items: flex-end; overflow: hidden; }
+.cover__img { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; filter: saturate(.75) contrast(1.15) brightness(.7); animation: drift 30s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: scale(1.05); } to { transform: scale(1.13) translate3d(-1.5%, -1.2%, 0); } }
+.cover::before { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(180deg, rgba(140,26,5,.22), transparent 45%, rgba(255,90,0,.14)); mix-blend-mode: overlay; }
+.cover::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--void) 0%, rgba(10,9,8,.78) 26%, rgba(10,9,8,.2) 60%, rgba(10,9,8,.5) 100%), linear-gradient(90deg, rgba(10,9,8,.85) 0%, rgba(10,9,8,.3) 55%, transparent 80%); }
+.scan { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .18; background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0,0,0,.5) 2px 4px); }
+.rec { position: absolute; top: 28px; left: clamp(20px, 4vw, 56px); display: flex; align-items: center; gap: 10px; }
+.rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--e); box-shadow: 0 0 9px var(--e); animation: blink 1.4s steps(1) infinite; }
+@keyframes blink { 50% { opacity: .15; } }
+.rec .mono { color: rgba(239,234,227,.85); }
+.cover__in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: end; padding-block: 140px 64px; }
+.cover h1 { font-size: clamp(3rem, 1rem + 5.4vw, 6.6rem); font-stretch: 125%; animation: in 1s var(--ease) both; }
+.lead { margin-top: 22px; max-width: 44ch; color: var(--text-3); font-size: 1.0625rem; animation: in 1s .15s var(--ease) both; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; animation: in 1s .25s var(--ease) both; }
+@keyframes in { from { opacity: 0; transform: translateY(18px); } }
+.contents { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--edge); background: rgba(10,9,8,.6); backdrop-filter: blur(8px); }
+.contents li { border-bottom: 1px solid var(--grate); animation: in .7s var(--ease) both; animation-delay: calc(var(--i) * 90ms + 400ms); }
+.contents a { display: grid; grid-template-columns: 46px 1fr auto; align-items: center; gap: 10px; min-height: 58px; padding: 0 16px; text-decoration: none; font: 800 1rem/1.2 var(--d); font-stretch: 110%; text-transform: uppercase; transition: background .25s, color .25s, padding .3s var(--ease); }
+.contents a .mono { color: var(--e); }
+.contents a i { font-style: normal; color: var(--smoke); transition: transform .3s var(--ease), color .2s; }
+.contents a:hover { background: var(--iron); color: var(--e-hot); padding-left: 22px; }
+.contents a:hover i { transform: translateX(4px); color: var(--e); }
 
-.case { padding-block: clamp(72px, 8vw, 112px); border-top: 2px solid var(--ink); }
-.case-head { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; align-items: baseline; }
-.case-head .no { font: 400 4.4rem/1 var(--display); color: transparent; -webkit-text-stroke: 1.5px var(--rust); }
-.case-head h2 { font-size: clamp(2.2rem, 1rem + 3vw, 3.8rem); }
-.case-head p { margin-top: 10px; font-size: 1.125rem; }
-.spread { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; margin-top: 44px; align-items: start; }
-.spread--flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-.spread--flip > :first-child { order: 2; }
-.cap { margin-top: 10px; font: 500 .8125rem/1.4 var(--mono); color: var(--muted); }
-.spec { margin: 0; border-top: 2px solid var(--ink); }
-.spec div { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
-.spec dt { font: 500 .8125rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-.spec dd { margin: 0; color: var(--ink); font-weight: 600; }
-.gauge { margin-top: 28px; padding: 22px; background: var(--card); border: 1px solid var(--rule); }
-.gauge p { font: 500 .8125rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-.gauge__row { display: flex; align-items: flex-end; gap: 28px; margin-top: 14px; }
-.tire { display: grid; justify-items: center; gap: 8px; }
-.tire i { display: block; width: var(--s); aspect-ratio: 1; border-radius: 50%; border: 12px solid var(--ink); box-shadow: inset 0 0 0 6px #555; transition: width 1.2s var(--ease); }
-.gauge.is-in .tire--after i { animation: grow 1.2s .2s var(--ease) both; }
-@keyframes grow { from { width: 92px; } }
-.tire b { font: 400 1.75rem/1 var(--display); color: var(--ink); }
-.tire--after b { color: var(--rust); }
-.pull { margin: 28px 0 0; padding-left: 20px; border-left: 4px solid var(--rust); }
-.pull p { font: 400 1.5rem/1.2 var(--display); color: var(--ink); }
-.pull footer { margin-top: 10px; font: 500 .8125rem var(--mono); color: var(--muted); }
-.case-call { margin-top: 32px; }
-.case-call a { color: var(--rust); font-weight: 600; text-underline-offset: .25em; }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.pair .frame { aspect-ratio: 3 / 4; }
-.compare { position: relative; overflow: hidden; aspect-ratio: 4 / 3; }
+.ticker { border-block: 1px solid var(--grate); background: var(--iron); overflow: hidden; padding: 14px 0; }
+.tick { display: flex; gap: 42px; width: max-content; animation: tick 34s linear infinite; }
+.tick span { display: flex; align-items: center; gap: 42px; font: 800 1rem/1 var(--d); font-stretch: 112%; text-transform: uppercase; letter-spacing: .04em; color: var(--smoke); white-space: nowrap; }
+.tick span::after { content: ""; width: 5px; height: 5px; background: var(--e-dull); transform: rotate(45deg); }
+.tick .lit { color: var(--e); }
+@keyframes tick { to { transform: translateX(-50%); } }
+
+.case { padding-block: clamp(84px, 9vw, 128px); border-bottom: 1px solid var(--grate); }
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: clamp(36px, 4.6vw, 60px); }
+.head .mono.tag { color: var(--e); margin-bottom: 14px; }
+.head h2 { font-size: clamp(2.2rem, 1rem + 4vw, 4.6rem); font-stretch: 125%; }
+.head p { max-width: 40ch; color: var(--smoke); font-size: .9375rem; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 60px); align-items: start; }
+.grid2--flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.frame { position: relative; margin: 0; overflow: hidden; aspect-ratio: 4 / 3; background: var(--iron); border: 1px solid var(--grate); }
+.frame img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) contrast(1.08); transform: scale(1.06); transition: transform 1.4s var(--ease); }
+.frame.in img { transform: scale(1); }
+.frame figcaption { position: absolute; left: 14px; bottom: 12px; color: rgba(239,234,227,.85); text-shadow: 0 1px 6px #000; }
+
+.receipt { border: 1px solid var(--grate); background: var(--void); }
+.receipt__h { display: flex; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--grate); }
+.receipt__h .mono:first-child { color: var(--e); }
+.receipt h3 { padding: 18px 18px 0; font-size: 1.5rem; font-stretch: 112%; line-height: 1.05; }
+.receipt .who { padding: 6px 18px 0; color: var(--smoke); font-size: .875rem; }
+.slip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin: 16px 18px 0; background: var(--grate); border: 1px solid var(--grate); }
+.slip div { background: var(--void); padding: 10px 8px; text-align: center; }
+.slip dt { font: 500 9px/1.3 var(--m); letter-spacing: .13em; text-transform: uppercase; color: var(--smoke); }
+.slip dd { margin: 4px 0 0; font: 900 1.25rem/1 var(--d); font-stretch: 112%; font-variant-numeric: tabular-nums; }
+.slip div:last-child dd { color: var(--e); }
+.rows { margin: 16px 0 0; }
+.rows div { display: flex; justify-content: space-between; gap: 14px; padding: 11px 18px; border-top: 1px dashed var(--grate); font-size: .875rem; }
+.rows dt { font: 500 10.5px/1.5 var(--m); letter-spacing: .13em; text-transform: uppercase; color: var(--smoke); }
+.rows dd { margin: 0; text-align: right; font-weight: 500; }
+.receipt__f { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; padding: 16px 18px; border-top: 1px solid var(--grate); }
+.receipt__f a { color: var(--e); font: 500 11px var(--m); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+.receipt__f a:hover { color: var(--e-hot); }
+
+.tires { display: flex; align-items: flex-end; justify-content: center; gap: 36px; padding: 24px 18px 6px; }
+.tire { display: grid; justify-items: center; gap: 10px; }
+.tire i { display: block; width: var(--s); aspect-ratio: 1; border-radius: 50%; border: 12px solid #242020; box-shadow: inset 0 0 0 5px #3a3430, 0 0 0 1px var(--grate); }
+.tire--after i { border-color: #2a2420; box-shadow: inset 0 0 0 5px var(--e-dull), 0 0 26px rgba(255,90,0,.25); }
+.tires.in .tire--after i { animation: grow 1.3s .2s var(--ease) both; }
+@keyframes grow { from { width: 86px; } }
+.tire b { font: 900 1.75rem/1 var(--d); font-stretch: 112%; }
+
+.sheet { border: 1px solid var(--edge); background: linear-gradient(180deg, #0e0c0b, #080706); padding: 18px 18px 14px; }
+.sheet__top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-bottom: 12px; margin-bottom: 6px; border-bottom: 1px solid var(--grate); }
+.keys { display: flex; gap: 18px; flex-wrap: wrap; }
+.key { display: flex; align-items: center; gap: 7px; font: 500 10.5px var(--m); letter-spacing: .11em; text-transform: uppercase; color: var(--text-3); }
+.key i { width: 16px; height: 2px; display: block; }
+.k-hp i { background: var(--e); box-shadow: 0 0 8px var(--e); }
+.k-tq i { background: var(--tq); box-shadow: 0 0 8px var(--tq); }
+.k-st i { background: var(--smoke); }
+.dyno { width: 100%; height: auto; display: block; }
+.dyno .gmin { stroke: #221d19; } .dyno .gmaj { stroke: #2e2721; }
+.dyno text { font: 500 9px var(--m); letter-spacing: .1em; fill: var(--smoke); }
+.dyno .hp { fill: none; stroke: var(--e); stroke-width: 2.4; filter: drop-shadow(0 0 6px rgba(255,90,0,.7)); }
+.dyno .tq { fill: none; stroke: var(--tq); stroke-width: 2; filter: drop-shadow(0 0 5px rgba(79,138,232,.6)); }
+.dyno .st { fill: none; stroke: var(--smoke); stroke-width: 1.4; stroke-dasharray: 4 5; opacity: .7; }
+.dyno .area { fill: url(#hpfill); opacity: 0; transition: opacity 1.2s 1.4s; }
+.sheet.in .dyno .area { opacity: 1; }
+.dyno .draw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); }
+.sheet.in .dyno .draw { animation: drawln 2.2s var(--ease) forwards; }
+.sheet.in .dyno .tq.draw { animation-delay: .35s; }
+@keyframes drawln { to { stroke-dashoffset: 0; } }
+.dyno .peak { opacity: 0; transition: opacity .6s 2.1s; }
+.sheet.in .dyno .peak { opacity: 1; }
+.dyno .peak circle { fill: var(--e); filter: drop-shadow(0 0 8px var(--e)); }
+.sheet__foot { display: flex; justify-content: space-between; gap: 12px; padding-top: 10px; margin-top: 4px; border-top: 1px solid var(--grate); }
+.hp-hero { font: 900 clamp(5rem, 1rem + 9vw, 10rem)/.8 var(--d); font-stretch: 125%; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.hp-unit { margin-top: 10px; font: 800 1.25rem/1 var(--d); font-stretch: 118%; color: var(--smoke); text-transform: uppercase; letter-spacing: .08em; }
+.pull-copy { margin-top: 22px; max-width: 44ch; color: var(--text-3); }
+
+.compare { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border: 1px solid var(--grate); }
 .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.compare .before-img { filter: grayscale(1) contrast(.95) brightness(.6); }
 .compare .after { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--x, 50%)); }
-.compare .after-img { filter: none; }
-.compare .before-img { filter: grayscale(1) contrast(.9) brightness(.8); }
-.compare .handle { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 3px; background: #fff; transform: translateX(-50%); pointer-events: none; }
-.compare .handle::after { content: "\2194"; position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--rust); color: #fff; font-size: 1.25rem; transform: translate(-50%, -50%); }
-.compare label { position: absolute; bottom: 14px; padding: 6px 10px; background: rgba(28,26,23,.8); color: #fff; font: 500 .75rem var(--mono); text-transform: uppercase; letter-spacing: .08em; }
-.compare .lb { left: 14px; } .compare .la { right: 14px; }
+.compare .after img { filter: saturate(.9) contrast(1.1); }
+.compare .handle { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 2px; background: var(--e); box-shadow: 0 0 14px var(--e); transform: translateX(-50%); pointer-events: none; }
+.compare .handle::after { content: "\2194"; position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 44px; height: 44px; background: var(--e); color: var(--void); font-size: 1.25rem; transform: translate(-50%, -50%); }
+.compare .lab { position: absolute; bottom: 12px; padding: 6px 10px; background: rgba(10,9,8,.85); color: var(--bone); }
+.compare .lb { left: 12px; } .compare .la { right: 12px; color: var(--e-hot); }
 .compare input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
 
-.bench { background: var(--ink); color: #e9e5dc; }
-.bench .case-head h2, .bench .case-head p { color: #fff; }
-.bench .spec { border-color: #fff; }
-.bench .spec div { border-color: rgba(255,255,255,.15); }
-.bench .spec dd { color: #fff; }
-.bench .cap { color: #a59f94; }
-.ticks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; margin-top: 36px; }
-.ticks div { padding: 22px; background: #2a2723; }
-.ticks b { display: block; font: 400 2.6rem/1 var(--display); color: var(--rust-2); }
-.ticks span { font-size: .9375rem; color: #cfc9bd; }
+.bench { background: radial-gradient(90% 60% at 78% 42%, rgba(255,90,0,.07), transparent 62%), var(--void); }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--grate); border: 1px solid var(--grate); }
+.cards div { position: relative; background: var(--iron); padding: 30px 24px 26px; overflow: hidden; transition: background .3s; }
+.cards div::before { content: ""; position: absolute; left: 0; top: 0; height: 2px; width: 0; background: var(--e); box-shadow: 0 0 12px var(--e); transition: width .5s var(--ease); }
+.cards div:hover { background: var(--ash); }
+.cards div:hover::before { width: 100%; }
+.cards b { display: inline-block; font: 900 3.4rem/1 var(--d); font-stretch: 125%; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.cards span { display: block; margin-top: 10px; color: var(--text-3); font-size: .9375rem; }
 
-.talk { padding-block: clamp(72px, 8vw, 112px); text-align: center; }
-.talk h2 { font-size: clamp(2.4rem, 1rem + 3vw, 4rem); }
-.talk p { margin: 14px auto 0; max-width: 40ch; font-size: 1.125rem; }
-.talk .btn { margin-top: 24px; }
-.foot { padding-block: 36px; border-top: 2px solid var(--ink); color: var(--muted); font-size: .9375rem; }
+.talk { padding-block: clamp(84px, 9vw, 128px); text-align: center; }
+.talk h2 { margin-top: 14px; font-size: clamp(2.4rem, 1rem + 4.2vw, 5rem); font-stretch: 125%; }
+.talk p { margin: 18px auto 0; max-width: 42ch; color: var(--text-3); }
+.talk .btns { justify-content: center; animation: none; }
+.foot { padding-block: 36px; border-top: 1px solid var(--grate); }
 .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-.rise { opacity: 0; transform: translateY(28px); transition: opacity .8s, transform .9s var(--ease); }
-.rise.is-in { opacity: 1; transform: none; }
-@media (max-width: 64rem) { .cover, .spread, .spread--flip { grid-template-columns: minmax(0, 1fr); gap: 32px; } .spread--flip > :first-child { order: 0; } .ticks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cover .frame { aspect-ratio: 4 / 3; } }
-@media (max-width: 40rem) { .cl, .mark span { display: none; } .cs { display: inline; } .bar nav a:not(.btn) { display: none; } .case-head { grid-template-columns: minmax(0, 1fr); gap: 4px; } .case-head .no { font-size: 3rem; } .spec div { grid-template-columns: minmax(0, 1fr); gap: 2px; } .pair { grid-template-columns: minmax(0, 1fr); } .bar .btn { min-height: 44px; padding: 0 14px; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rise { opacity: 1; transform: none; } }
+.rev { opacity: 0; transform: translateY(26px); transition: opacity .85s var(--ease), transform .85s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+.rev.in { opacity: 1; transform: none; }
+
+@media (max-width: 64rem) { .cover__in, .grid2, .grid2--flip { grid-template-columns: minmax(0, 1fr); gap: 36px; } .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .hdr nav a.nl, .mark span { display: none; } .cl { display: none; } .cs { display: inline; } .slip { grid-template-columns: repeat(2, 1fr); } .cover__in { padding-top: 110px; } .tires { gap: 22px; } .receipt__f { flex-direction: column; align-items: flex-start; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rev { opacity: 1; transform: none; } .dyno .draw { stroke-dashoffset: 0; } .dyno .area, .dyno .peak { opacity: 1; } .frame img { transform: none; } }
 </style>
 </head>
 <body>
+<div class="grain" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"></div>
-<p class="sample-tag">Sample design. Business and builds made up.</p>
-<header class="bar">
+<p class="sample-tag">Sample design. Business, builds and numbers made up.</p>
+<header class="hdr">
   <div class="wrap">
-    <a class="mark" href="#top"><b>The Build Book</b><span>Ridgeback Off-Road</span></a>
-    <nav aria-label="Main"><a href="#contents">Contents</a><a class="btn" href="#talk">Call (435) 555-0163</a></nav>
+    <a class="mark" href="#top"><b>The Build Book</b><span class="mono">Ridgeback Off-Road</span></a>
+    <nav aria-label="Main"><a class="nl mono" href="#contents">Contents</a><a class="nl mono" href="#dyno">Dyno</a><a class="btn" href="#talk"><span class="cl">Call (435) 555-0163</span><span class="cs">Call us</span></a></nav>
   </div>
 </header>
 
 <main id="top">
-  <section class="wrap cover" aria-labelledby="hero-title">
-    <figure class="frame"><img src="https://images.unsplash.com/photo-1753376295626-becbc3765aaa?auto=format&fit=crop&w=1400&h=1680&q=70" alt="A built orange and black off-road machine crawling over rocks"><figcaption class="issue">Issue 04 · Fall</figcaption></figure>
-    <div>
-      <h1 id="hero-title">From rubbing <span class="n">32s</span> to clearing <span class="n">35s.</span></h1>
-      <p class="lead">Real southern Utah jobs: what came in and what rolled out.</p>
-      <a class="btn" href="#talk">Talk about your build</a>
+  <section class="cover" aria-labelledby="hero-title">
+    <img class="cover__img" src="https://images.unsplash.com/photo-1753376295626-becbc3765aaa?auto=format&fit=crop&w=2200&q=70" alt="A built orange and black off-road machine crawling over rocks">
+    <div class="scan" aria-hidden="true"></div>
+    <div class="rec" aria-hidden="true"><i></i><span class="mono">Issue 04 · Fall builds</span></div>
+    <div class="wrap cover__in">
+      <div>
+        <h1 id="hero-title">From rubbing 32s to clearing <span class="glow">35s.</span></h1>
+        <p class="lead">Real southern Utah jobs: what came in, what we did and what it made on the dyno.</p>
+        <div class="btns"><a class="btn" href="#talk">Talk about your build</a><a class="btn btn--g" href="#dyno">See the dyno sheet</a></div>
+      </div>
       <ol class="contents" id="contents" aria-label="In this book">
-        <li style="--i:0"><a href="#ranger"><span>01</span><b>The Ranger long travel</b><i>&rarr;</i></a></li>
-        <li style="--i:1"><a href="#vegas"><span>02</span><b>Vegas to St. George for a turbo</b><i>&rarr;</i></a></li>
-        <li style="--i:2"><a href="#rolled"><span>03</span><b>Rolled, then rebuilt</b><i>&rarr;</i></a></li>
-        <li style="--i:3"><a href="#bench"><span>04</span><b>On the engine bench</b><i>&rarr;</i></a></li>
+        <li style="--i:0"><a href="#ranger"><span class="mono">01</span><b>The Ranger long travel</b><i>&rarr;</i></a></li>
+        <li style="--i:1"><a href="#dyno"><span class="mono">02</span><b>Vegas to St. George for a turbo</b><i>&rarr;</i></a></li>
+        <li style="--i:2"><a href="#rolled"><span class="mono">03</span><b>Rolled, then rebuilt</b><i>&rarr;</i></a></li>
+        <li style="--i:3"><a href="#bench"><span class="mono">04</span><b>On the engine bench</b><i>&rarr;</i></a></li>
       </ol>
     </div>
   </section>
 
-  <article class="wrap case" id="ranger" aria-labelledby="ranger-title">
-    <header class="case-head rise"><span class="no">01</span><div><h2 id="ranger-title">The Ranger long travel.</h2><p>It rubbed on stock tires. It left on a long travel kit.</p></div></header>
-    <div class="spread">
-      <div class="rise">
-        <figure class="frame"><img src="https://images.unsplash.com/photo-1777354845976-b4113fb91512?auto=format&fit=crop&w=1300&h=1625&q=70" alt="An off-road machine climbing a rocky hill" loading="lazy"></figure>
-        <p class="cap">First ride after the install.</p>
-      </div>
-      <div class="rise">
-        <dl class="spec">
-          <div><dt>Machine</dt><dd>Utility side-by-side, 1000cc</dd></div>
-          <div><dt>Came in</dt><dd>Rubbing on stock tires</dd></div>
-          <div><dt>Work</dt><dd>Long travel kit, new shocks</dd></div>
-          <div><dt>Shop time</dt><dd>3 days</dd></div>
-        </dl>
-        <div class="gauge" data-gauge>
-          <p>Tire size</p>
-          <div class="gauge__row">
-            <div class="tire"><i style="--s:92px"></i><b>32"</b></div>
-            <div class="tire tire--after"><i style="--s:118px"></i><b>35"</b></div>
+  <div class="ticker" aria-hidden="true"><div class="tick">
+    <span>Long travel</span><span class="lit">Turbo kits</span><span>Clutch tuning</span><span>Dyno pulls</span><span class="lit">Engine rebuilds</span><span>Collision</span><span>Powder coat</span>
+    <span>Long travel</span><span class="lit">Turbo kits</span><span>Clutch tuning</span><span>Dyno pulls</span><span class="lit">Engine rebuilds</span><span>Collision</span><span>Powder coat</span>
+  </div></div>
+
+  <article class="case" id="ranger" aria-labelledby="ranger-title">
+    <div class="wrap">
+      <div class="head rev"><div><p class="mono tag">Build 01 · Suspension</p><h2 id="ranger-title">The Ranger long travel.</h2></div><p>It rubbed on stock tires. It left on a long travel kit, with room to spare.</p></div>
+      <div class="grid2">
+        <figure class="frame rev"><img src="https://images.unsplash.com/photo-1777354845976-b4113fb91512?auto=format&fit=crop&w=1400&h=1050&q=70" alt="An off-road machine climbing a rocky hill" loading="lazy"><figcaption class="mono">First ride after the install</figcaption></figure>
+        <div class="receipt rev" style="--i:1">
+          <div class="receipt__h"><span class="mono">Receipt · RB-2041</span><span class="mono">3 days in the shop</span></div>
+          <h3>Utility side-by-side, 1000cc</h3>
+          <p class="who">Came in rubbing on stock tires. Left on a long travel kit and new shocks.</p>
+          <div class="tires" data-tires>
+            <div class="tire"><i style="--s:86px"></i><b>32"</b><span class="mono">Before</span></div>
+            <div class="tire tire--after"><i style="--s:112px"></i><b class="glow">35"</b><span class="mono">After</span></div>
           </div>
+          <dl class="slip">
+            <div><dt>Width</dt><dd>+6"</dd></div>
+            <div><dt>Travel</dt><dd>+4"</dd></div>
+            <div><dt>Clearance</dt><dd>+2.5"</dd></div>
+            <div><dt>Tire</dt><dd>35"</dd></div>
+          </dl>
+          <div class="receipt__f"><span class="mono">Long travel kit, shocks, alignment</span><a href="#talk">Call about yours &rarr;</a></div>
         </div>
-        <blockquote class="pull"><p>"Went from rubbing on 32s to clearing 35s."</p><footer>Shop post</footer></blockquote>
       </div>
     </div>
-    <p class="case-call"><a href="#talk">Call about your build</a></p>
   </article>
 
-  <article class="wrap case" id="vegas" aria-labelledby="vegas-title">
-    <header class="case-head rise"><span class="no">02</span><div><h2 id="vegas-title">Vegas to St. George for a turbo.</h2><p>Engine, turbo and lights, done in one visit.</p></div></header>
-    <div class="spread spread--flip">
-      <div class="rise">
-        <figure class="frame" style="aspect-ratio:4/3"><img src="https://images.unsplash.com/photo-1780982907234-1ba4530b52b3?auto=format&fit=crop&w=1300&h=975&q=70" alt="An engine bay opened up in the shop" loading="lazy"></figure>
-        <p class="cap">"All wired in and lighting up his nights."</p>
-      </div>
-      <div class="rise">
-        <dl class="spec">
-          <div><dt>Came from</dt><dd>Las Vegas, Nevada</dd></div>
-          <div><dt>Work</dt><dd>New engine, new turbo</dd></div>
-          <div><dt>Extras</dt><dd>Whips and wheel lights, wired in</dd></div>
-          <div><dt>Drive</dt><dd>2 hours each way, worth it</dd></div>
-        </dl>
+  <article class="case" id="dyno" aria-labelledby="dyno-title">
+    <div class="wrap">
+      <div class="head rev"><div><p class="mono tag">Build 02 · Engine and turbo</p><h2 id="dyno-title">Vegas to St. George for a turbo.</h2></div><p>He drove two hours each way. New engine, new turbo and wheel lights, done in one visit.</p></div>
+      <div class="grid2 grid2--flip">
+        <div class="rev">
+          <div class="hp-hero glow" data-hp="231">231</div>
+          <div class="hp-unit">Peak HP · wheel</div>
+          <p class="pull-copy">Up from 168 stock. Same machine, same fuel, a turbo and a tune built for the altitude he rides at.</p>
+          <dl class="rows" style="border-bottom:1px dashed var(--grate)">
+            <div><dt>Came from</dt><dd>Las Vegas, Nevada</dd></div>
+            <div><dt>Work</dt><dd>New engine, turbo kit, tune</dd></div>
+            <div><dt>Extras</dt><dd>Whips and wheel lights, wired in</dd></div>
+            <div><dt>Gain</dt><dd style="color:var(--e)">+63 HP</dd></div>
+          </dl>
+        </div>
+        <div class="sheet rev" style="--i:1" data-sheet>
+          <div class="sheet__top"><span class="mono">Dyno sheet · Pull 03 · corrected</span><div class="keys"><span class="key k-hp"><i></i>HP</span><span class="key k-tq"><i></i>Torque</span><span class="key k-st"><i></i>Stock HP</span></div></div>
+          <svg class="dyno" viewBox="0 0 640 360" role="img" aria-label="Dyno chart: horsepower climbs to 231 at about 7,800 rpm, against 168 stock">
+            <defs><linearGradient id="hpfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a00" stop-opacity=".28"/><stop offset="1" stop-color="#ff5a00" stop-opacity="0"/></linearGradient></defs>
+            <g data-grid></g>
+            <path class="area" data-area/>
+            <path class="st" data-st/>
+            <path class="tq draw" data-tq/>
+            <path class="hp draw" data-hpline/>
+            <g class="peak" data-peak><circle r="5"/><text dx="10" dy="-8" style="fill:#ffa51f">231 HP</text></g>
+          </svg>
+          <div class="sheet__foot"><span class="mono">3,000 to 8,500 rpm</span><span class="mono" style="color:var(--e-hot)">+63 HP over stock</span></div>
+        </div>
       </div>
     </div>
-    <p class="case-call"><a href="#talk">Call about your engine</a></p>
   </article>
 
-  <article class="wrap case" id="rolled" aria-labelledby="rolled-title">
-    <header class="case-head rise"><span class="no">03</span><div><h2 id="rolled-title">Rolled, then rebuilt.</h2><p>They come in bent and leave built the owner's way. Drag to see.</p></div></header>
-    <div class="spread">
-      <div class="rise">
-        <div class="compare" data-compare>
-          <img class="before-img" src="https://images.unsplash.com/photo-1767651871489-146f3815f310?auto=format&fit=crop&w=1300&h=975&q=70" alt="Damaged machines on a trailer, before" loading="lazy">
-          <div class="after"><img class="after-img" src="https://images.unsplash.com/photo-1765542280777-968ae7dc9368?auto=format&fit=crop&w=1300&h=975&q=70" alt="A rebuilt side-by-side in the air, after" loading="lazy"></div>
+  <article class="case" id="rolled" aria-labelledby="rolled-title">
+    <div class="wrap">
+      <div class="head rev"><div><p class="mono tag">Build 03 · Collision</p><h2 id="rolled-title">Rolled, then rebuilt.</h2></div><p>They come in bent and leave built the owner's way. Drag the line to see.</p></div>
+      <div class="grid2">
+        <div class="compare rev" data-compare>
+          <img class="before-img" src="https://images.unsplash.com/photo-1767651871489-146f3815f310?auto=format&fit=crop&w=1400&h=1050&q=70" alt="Damaged machines strapped to a trailer, before" loading="lazy">
+          <div class="after"><img src="https://images.unsplash.com/photo-1765542280777-968ae7dc9368?auto=format&fit=crop&w=1400&h=1050&q=70" alt="A rebuilt side-by-side in the air, after" loading="lazy"></div>
           <span class="handle" aria-hidden="true"></span>
-          <label class="lb">Came in</label><label class="la">Rolled out</label>
+          <span class="lab lb mono">Came in</span><span class="lab la mono">Rolled out</span>
           <input type="range" min="0" max="100" value="50" aria-label="Before and after">
         </div>
+        <div class="receipt rev" style="--i:1">
+          <div class="receipt__h"><span class="mono">Receipt · RB-2077</span><span class="mono">3 weeks</span></div>
+          <h3>Sport side-by-side, turbo</h3>
+          <p class="who">Rolled on a ledge. Frame and cage bent, front end gone.</p>
+          <dl class="rows">
+            <div><dt>Frame</dt><dd>Straightened and plated</dd></div>
+            <div><dt>Cage</dt><dd>New, powder coated</dd></div>
+            <div><dt>Front end</dt><dd>Arms, shocks, bumper</dd></div>
+            <div><dt>Pickup</dt><dd>Anywhere in southern Utah</dd></div>
+          </dl>
+          <div class="receipt__f"><span class="mono">Collision repair</span><a href="#talk">Call about a repair &rarr;</a></div>
+        </div>
       </div>
-      <dl class="spec rise">
-        <div><dt>Damage</dt><dd>Rolled on a ledge, frame and cage bent</dd></div>
-        <div><dt>Work</dt><dd>Frame up repair, new cage, paint</dd></div>
-        <div><dt>Pickup</dt><dd>Collision jobs get pickup anywhere in southern Utah</dd></div>
-        <div><dt>Shop time</dt><dd>3 weeks</dd></div>
-      </dl>
     </div>
-    <p class="case-call"><a href="#talk">Call about your repair</a></p>
   </article>
 
   <section class="case bench" id="bench" aria-labelledby="bench-title">
     <div class="wrap">
-      <header class="case-head rise"><span class="no">04</span><div><h2 id="bench-title">On the engine bench.</h2><p>What's apart on the bench right now.</p></div></header>
-      <div class="ticks">
-        <div class="rise"><b data-n="6">6</b><span>Engines being rebuilt</span></div>
-        <div class="rise"><b data-n="3">3</b><span>Turbos on order</span></div>
-        <div class="rise"><b data-n="11">11</b><span>Machines in the shop</span></div>
-        <div class="rise"><b data-n="6">6</b><span>Month warranty on rebuilt engines</span></div>
-      </div>
-      <div class="spread" style="margin-top:40px">
-        <div class="rise"><figure class="frame" style="aspect-ratio:16/9"><img src="https://images.unsplash.com/photo-1760310936486-4dd450aab2a8?auto=format&fit=crop&w=1300&h=731&q=70" alt="The shop workbench and tool wall" loading="lazy"></figure><p class="cap">The bench, this week.</p></div>
-        <dl class="spec rise">
-          <div><dt>Rebuilds</dt><dd>Engines, transmissions and differentials</dd></div>
-          <div><dt>Parts</dt><dd>New and used, in stock or ordered same day</dd></div>
-          <div><dt>Finish</dt><dd>Sandblasting and powder coat in house</dd></div>
-        </dl>
+      <div class="head rev"><div><p class="mono tag">Build 04 · This week</p><h2 id="bench-title">On the engine bench.</h2></div><p>What's apart in the shop right now.</p></div>
+      <div class="cards rev">
+        <div><b class="glow">6</b><span>Engines being rebuilt</span></div>
+        <div><b class="glow">3</b><span>Turbos on order</span></div>
+        <div><b class="glow">11</b><span>Machines in the shop</span></div>
+        <div><b class="glow">6</b><span>Month warranty on rebuilt engines</span></div>
       </div>
     </div>
   </section>
 
   <section class="wrap talk" id="talk" aria-labelledby="talk-title">
-    <h2 id="talk-title" class="rise">Your build goes in the next issue.</h2>
-    <p class="rise">Tell us what you ride and what you want out of it. Financing available.</p>
-    <a class="btn rise" href="#talk"><span class="cl">Call (435) 555-0163</span><span class="cs">Call us</span></a>
+    <p class="mono rev" style="color:var(--e)">Issue 05 is open</p>
+    <h2 id="talk-title" class="rev">Your build goes in the <span class="glow">next issue.</span></h2>
+    <p class="rev">Tell us what you ride and what you want out of it. Financing available.</p>
+    <div class="btns rev"><a class="btn" href="#talk">Call (435) 555-0163</a><a class="btn btn--g" href="#talk">Text a photo</a></div>
   </section>
 </main>
-<footer class="foot"><div class="wrap"><p>Ridgeback Off-Road · St. George, Utah</p><p>Sample design by Grid Pulse Media.</p></div></footer>
+<footer class="foot"><div class="wrap"><p class="mono">Ridgeback Off-Road · St. George, Utah</p><p class="mono">Sample design by Grid Pulse Media</p></div></footer>
 
 <script>
 (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.2 });
-  document.querySelectorAll('.rise, [data-gauge]').forEach((r, i) => { r.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(r); });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.2 });
+  document.querySelectorAll('.rev, .frame, [data-tires], [data-sheet]').forEach((r) => io.observe(r));
   const bar = document.querySelector('.progress');
   addEventListener('scroll', () => { const h = document.documentElement; bar.style.setProperty('--p', h.scrollTop / (h.scrollHeight - h.clientHeight)); }, { passive: true });
-  // Before and after: drag, or Tab to the slider and use the arrow keys
+
+  // Dyno sheet. Torque is worked out from horsepower (hp x 5252 / rpm), so the two traces always agree.
+  const W = 640, H = 360, L = 44, R = 16, T = 18, B = 34, r0 = 3000, r1 = 8500, top = 260;
+  const curve = (base, peak, at) => (rpm) => { const x = (rpm - r0) / (r1 - r0), p = (at - r0) / (r1 - r0); const k = x < p ? (x - p) / p : (x - p) / ((1 - p) * 2.2); return base + (peak - base) * (1 - k * k); };
+  const pts = (fn) => { const a = []; for (let rpm = r0; rpm <= r1; rpm += 125) a.push([rpm, fn(rpm)]); return a; };
+  const hp = pts(curve(70, 231, 7800)), st = pts(curve(60, 168, 7200)), tq = hp.map(([r, h]) => [r, h * 5252 / r]);
+  const X = (rpm) => L + (rpm - r0) / (r1 - r0) * (W - L - R), Y = (v) => T + (1 - v / top) * (H - T - B);
+  const d = (a) => a.map(([r, v], i) => (i ? 'L' : 'M') + X(r).toFixed(1) + ' ' + Y(v).toFixed(1)).join(' ');
+  const svg = document.querySelector('.dyno');
+  let grid = '';
+  for (let v = 0; v <= top; v += 20) grid += `<line class="${v % 100 ? 'gmin' : 'gmaj'}" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/>` + (v % 100 ? '' : `<text x="${L - 8}" y="${Y(v) + 3}" text-anchor="end">${v}</text>`);
+  for (let r = r0; r <= r1; r += 500) grid += `<line class="${r % 1000 ? 'gmin' : 'gmaj'}" y1="${T}" y2="${H - B}" x1="${X(r)}" x2="${X(r)}"/>` + (r % 1000 ? '' : `<text x="${X(r)}" y="${H - B + 16}" text-anchor="middle">${r / 1000}k</text>`);
+  svg.querySelector('[data-grid]').innerHTML = grid;
+  const set = (sel, path) => { const el = svg.querySelector(sel); el.setAttribute('d', path); if (el.classList.contains('draw')) el.style.setProperty('--len', Math.ceil(el.getTotalLength())); };
+  set('[data-hpline]', d(hp)); set('[data-tq]', d(tq)); set('[data-st]', d(st));
+  svg.querySelector('[data-area]').setAttribute('d', d(hp) + ` L ${X(r1)} ${Y(0)} L ${X(r0)} ${Y(0)} Z`);
+  const pk = hp.reduce((m, p) => (p[1] > m[1] ? p : m));
+  svg.querySelector('[data-peak]').setAttribute('transform', `translate(${X(pk[0])} ${Y(pk[1])})`);
+
+  // The big number counts up from stock with the pull
+  const big = document.querySelector('[data-hp]');
+  if (!calm) new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); let t0 = 0; const to = +big.dataset.hp; const step = (t) => { if (!t0) t0 = t; const p = Math.min(1, (t - t0) / 2200); big.textContent = Math.round(168 + (to - 168) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }, { threshold: 0.4 }).observe(big);
+
+  // Before and after: drag, or Tab to it and use the arrow keys. Sweeps once on its own.
   const cmp = document.querySelector('[data-compare]'), range = cmp.querySelector('input');
-  const set = (v) => cmp.style.setProperty('--x', v + '%');
-  range.addEventListener('input', () => { set(range.value); swept = true; });
-  let swept = false;
-  // Sweep once on its own when it comes into view
-  if (!calm) new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); let t0 = 0; const go = (t) => { if (swept) return; if (!t0) t0 = t; const p = Math.min(1, (t - t0) / 2200); const v = 50 + 35 * Math.sin(p * Math.PI * 2); set(v); range.value = v; if (p < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); }, { threshold: 0.5 }).observe(cmp);
+  let touched = false;
+  const put = (v) => cmp.style.setProperty('--x', v + '%');
+  range.addEventListener('input', () => { touched = true; put(range.value); });
+  if (!calm) new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); let t0 = 0; const go = (t) => { if (touched) return; if (!t0) t0 = t; const p = Math.min(1, (t - t0) / 2400); const v = 50 + 34 * Math.sin(p * Math.PI * 2); put(v); range.value = v; if (p < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); }, { threshold: 0.5 }).observe(cmp);
 })();
 </script>
 </body>
