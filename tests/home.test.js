@@ -393,3 +393,7 @@ test('the site says live in two weeks, in the hero and How it works, without tem
   assert.deepEqual([...how.matchAll(/<li><b>([^<]*)<\/b><span>([^<]*)<\/span><\/li>/g)].map((m) => m[1] + ': ' + m[2]), ['Day 1: Our call', 'Next: Your first design', "Day 14: You're live"]);
   assert.doesNotMatch(how, /pick from|5 or 6|designs to choose/i);
 });
+
+test('an outlined button on the dark closing band has light text and a light ring', () => {
+  assert.match(css, /\.book \.btn-line \{ color: var\(--on-dark\); box-shadow: inset 0 0 0 2px rgba\(255, 255, 255, 0\.7\); \}/);
+});

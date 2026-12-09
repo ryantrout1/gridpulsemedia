@@ -1169,3 +1169,6 @@ html:not(.js) .flip-btn { display: none; }
 .guide-cards > .guide-card[data-topic="hiring"]:first-child { --photo: url("https://images.unsplash.com/photo-1556742059-47b93231f536?auto=format&fit=crop&w=720&q=60"); }
 .guide-cards > .guide-card[data-topic="property-management"]:first-child { --photo: url("https://images.unsplash.com/photo-1592276040264-e10344a6a10e?auto=format&fit=crop&w=720&q=60"); }
 .guide-cards > .guide-card[data-topic="more"]:first-child { --photo: url("https://images.unsplash.com/photo-1583968300292-46b9da50309d?auto=format&fit=crop&w=720&q=60"); }
+/* Outlined button on the dark closing band (Dec 9 2026): light text and a light ring so it reads on dark. */
+.book .btn-line { color: var(--on-dark); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.7); }
+.book .btn-line:hover { color: var(--on-cta); background: var(--cta); box-shadow: inset 0 0 0 2px var(--cta); }
