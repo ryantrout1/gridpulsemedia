@@ -14,7 +14,7 @@ faqs: [{"question": "Which shops were in the study?", "answer": "The first 10 op
 
 # What We Found Checking 50 Auto Repair Shops Online
 
-When a car needs work, most people search, look at reviews, and call a shop that seems honest and close. So we looked at what they find. We ran our free check on 50 auto repair shops, the ones Google shows first in five mid-sized cities, and counted what each one was missing. This takes about 10 minutes to read.
+Bays not as full as they should be? When a car needs work, most people search, read reviews, and call a shop that looks honest and close. So we looked at what they see. We ran our free check on 50 auto repair shops, the ones Google shows first in five mid-sized cities, and counted what each one was missing, and what that looks like from the customer's side. This takes about 10 minutes to read.
 
 ## How we did it
 
@@ -41,6 +41,15 @@ A few notes on how the check decides:
 - **Reviews answered** looks at a shop's last 10 Google reviews (at least 3). Fewer than half answered counts as to fix.
 - **Spots around town** are up to 25 points spread across the city, each searched for "auto repair shop" as if from that spot.
 - **AI tools** were Google's AI, Claude, ChatGPT and Perplexity. 12 of the 50 shops were named by every tool we asked.
+
+## Why it matters: what a customer sees
+
+- **Details search engines and AI tools can read.** Your home page is the one place you fully control, and it is not stating your name, phone and address in the form search engines and AI tools read. When they have to piece your details together, a customer can end up with old hours or the wrong number.
+- **Being named in AI answers.** A customer asks ChatGPT or Google's AI for the best auto repair shop in town and gets a short list. If you are not on it, you are not in the running for that customer.
+- **A fast page on a phone.** Many people look you up on their phone, often in a hurry. If your page is slow to show, they tap back and pick the next shop on the list.
+- **A page that fits a phone.** On a phone, a page that does not fit is hard to read and hard to tap, so people leave before they find what they need.
+- **The right phone number on your website.** A customer who calls the number on your website and reaches an old line, or finds no number at all, moves on to the next shop.
+- **A link to your Instagram or Facebook.** A customer who wants to see your work looks for your Instagram or Facebook. With no link on your website, they have to go looking for it.
 
 ## What every shop got right
 

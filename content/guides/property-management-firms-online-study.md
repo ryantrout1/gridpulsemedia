@@ -14,7 +14,7 @@ faqs: [{"question": "Which firms were in the study?", "answer": "The first 10 op
 
 # What We Found Checking 50 Property Management Firms Online
 
-An owner looking for a manager, or a renter looking for a place, usually starts with a search. So we looked at what they find. We ran our free check on 50 property management firms, the ones Google shows first in five mid-sized cities, and counted what each one was missing. This takes about 10 minutes to read.
+Fewer owner calls than you'd like, or units sitting empty? Most of the choosing happens before anyone calls you: an owner looking for a manager, or a renter looking for a place, usually starts with a search. So we looked at what they see. We ran our free check on 50 property management firms, the ones Google shows first in five mid-sized cities, and counted what each one was missing, and what that looks like from their side. This takes about 10 minutes to read.
 
 ## How we did it
 
@@ -45,6 +45,19 @@ A few notes on how the check decides:
 - **Reviews answered** looks at a firm's last 10 Google reviews (at least 3). Fewer than half answered counts as to fix.
 - **Spots around town** are up to 25 points spread across the city, each searched for "property management company" as if from that spot.
 - **AI tools** were Google's AI, Claude, ChatGPT and Perplexity. Only 1 of the 50 firms was named by every tool we asked.
+
+## Why it matters: what an owner or renter sees
+
+- **Details search engines and AI tools can read.** Your home page is the one place you fully control, and it is not stating your name, phone and address in the form search engines and AI tools read. When they have to piece your details together, an owner can end up with old hours or the wrong number.
+- **A recent Google post.** An owner comparing management firms on Google sees one that posted this week and others that look quiet. A recent post tells them you are active and paying attention.
+- **A fast page on a phone.** Owners and renters often look you up on their phone. If your page is slow to show, they tap back and pick the next firm on the list.
+- **New reviews coming in.** An owner reading reviews sees the firm down the street getting new ones every week and yours from months ago. Google also says more reviews and positive ratings can help a business's local ranking ([Google's page on local ranking](https://support.google.com/business/answer/7091)).
+- **A link to your Instagram or Facebook.** An owner who wants to see the properties you manage looks for your Instagram or Facebook. With no link on your website, they have to go looking for it.
+- **A spot at the top of the map.** An owner searching from across town sees three firms at the top of the map. In most of town you are not one of them, so they call someone else first.
+- **Answered reviews.** Owners read how you answered residents, good or bad, before they hand you a building. Reviews left unanswered can read as not caring.
+- **Being named in AI answers.** An owner asks ChatGPT or Google's AI for the best property management company in town and gets a short list. If you are not on it, you are not in the running for that owner.
+- **The right phone number on your website.** An owner who calls the number on your website and reaches an old line, or finds no number at all, moves on to the next firm.
+- **A page that fits a phone.** On a phone, a page that does not fit is hard to read and hard to tap, so people leave before they find what they need.
 
 ## What every firm got right
 

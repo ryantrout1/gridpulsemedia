@@ -104,3 +104,18 @@ test('the property management study is a statistics guide, featured with its Goo
   assert.equal(Math.floor((37 / 49) * 100), 75);
   assert.match(g.body, /We do not name any firm/);
 });
+
+// Ryan, Dec 9 2026: owners think "nobody's coming in", not "I need SEO". Every study says, for each gap in its table,
+// what a customer sees, and opens with the owner's problem rather than the method.
+test('every study guide says what a customer sees for each gap in its table', () => {
+  const studies = guides.filter((g) => g.meta.type === 'statistics');
+  assert.ok(studies.length >= 5);
+  for (const g of studies) {
+    const rows = (/## What most [^\n]+\n\n\|[^\n]+\n\|[^\n]+\n((?:\|[^\n]+\n)+)/.exec(g.body)?.[1] ?? '').trim().split('\n').filter(Boolean);
+    const why = /## Why it matters[^\n]*\n\n((?:- [^\n]+\n?)+)/.exec(g.body)?.[1].trim().split('\n') ?? [];
+    assert.ok(rows.length > 0, g.slug);
+    assert.equal(why.length, rows.length, g.slug);
+    const intro = g.body.split('\n## ')[0].split('\n').filter((l) => l && !l.startsWith('#'))[0];
+    assert.match(intro, /\?/, `${g.slug} opens with the owner's problem`);
+  }
+});
