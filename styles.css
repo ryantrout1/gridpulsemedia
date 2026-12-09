@@ -1137,3 +1137,20 @@ html:not(.js) .flip-btn { display: none; }
 .path-card:nth-child(4) { --art: #ECEFF3; --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%230F5A3C%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22/%3E%3Cpath%20d%3D%22M15%209a3%203%200%200%200-3-1.5c-1.7%200-3%20.8-3%202s1.3%201.7%203%202%203%20.8%203%202-1.3%202-3%202a3%203%200%200%201-3-1.5M12%206v1.5M12%2016.5V18%22/%3E%3C/svg%3E"); }
 .path-card:nth-child(5) { --art: #E9F1EC; --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%230F5A3C%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2021V5l8-3%208%203v16M4%2021h16M9%209h2M13%209h2M9%2013h2M13%2013h2M10%2021v-4h4v4%22/%3E%3C/svg%3E"); }
 #industry .guide-type { background: #2D3B35; color: var(--cta); }
+
+/* Guides page stock photos (Dec 9 2026): free Unsplash License photos, served from Unsplash, on the Start here cards and the first guide in each topic. */
+.path-card::before, .guide-cards > .guide-card:first-child::before { background-image: var(--photo, var(--icon)); background-size: cover; }
+.path-card:nth-child(1) { --photo: url("https://images.unsplash.com/photo-1573633509389-0e3075dea01b?auto=format&fit=crop&w=720&q=60"); }
+.path-card:nth-child(2) { --photo: url("https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=720&q=60"); }
+.path-card:nth-child(3) { --photo: url("https://images.unsplash.com/photo-1564697364552-7f25dd160f2f?auto=format&fit=crop&w=720&q=60"); }
+.path-card:nth-child(4) { --photo: url("https://images.unsplash.com/photo-1594394489799-88bf340a182d?auto=format&fit=crop&w=720&q=60"); }
+.path-card:nth-child(5) { --photo: url("https://images.unsplash.com/photo-1638973140785-3b918e290682?auto=format&fit=crop&w=720&q=60"); }
+.guide-cards > .guide-card[data-topic="google-profile"]:first-child { --photo: url("https://images.unsplash.com/photo-1625763689440-74d0f74d604d?auto=format&fit=crop&w=720&q=60"); }
+.guide-cards > .guide-card[data-topic="found"]:first-child { --photo: url("https://images.unsplash.com/photo-1761850648640-2ee5870ee883?auto=format&fit=crop&w=720&q=60"); }
+.guide-cards > .guide-card[data-topic="reviews"]:first-child { --photo: url("https://images.unsplash.com/photo-1778790508237-3c6cb00f152a?auto=format&fit=crop&w=720&q=60"); }
+.guide-cards > .guide-card[data-topic="posting"]:first-child { --photo: url("https://images.unsplash.com/photo-1670843842443-3d98c1a64e1b?auto=format&fit=crop&w=720&q=60"); }
+.guide-cards > .guide-card[data-topic="measure"]:first-child { --photo: url("https://images.unsplash.com/photo-1687293233471-187c8df1beef?auto=format&fit=crop&w=720&q=60"); }
+#industry .guide-cards > .guide-card:first-child { --photo: url("https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=720&q=60"); }
+.guide-cards > .guide-card[data-topic="hiring"]:first-child { --photo: url("https://images.unsplash.com/photo-1556742059-47b93231f536?auto=format&fit=crop&w=720&q=60"); }
+.guide-cards > .guide-card[data-topic="property-management"]:first-child { --photo: url("https://images.unsplash.com/photo-1592276040264-e10344a6a10e?auto=format&fit=crop&w=720&q=60"); }
+.guide-cards > .guide-card[data-topic="more"]:first-child { --photo: url("https://images.unsplash.com/photo-1583968300292-46b9da50309d?auto=format&fit=crop&w=720&q=60"); }
