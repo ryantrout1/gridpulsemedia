@@ -523,3 +523,11 @@ test('the guides page redesign keeps its layout rules', () => {
   assert.match(css, /@media \(max-width: 900px\) \{\s*\.guide-index \{ grid-template-columns: minmax\(0, 1fr\); \}/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{ \.guide-card, \.path-card \{ transition: none; \} \}/);
 });
+
+// Stock photos on the guides page (Ryan, Dec 9 2026): every Start here card and the first guide in each topic has one.
+test('the Start here cards and the first guide in each topic carry a stock photo', () => {
+  const css = readFileSync('styles.css', 'utf8');
+  for (let n = 1; n <= 5; n++) assert.match(css, new RegExp(`\\.path-card:nth-child\\(${n}\\) \\{ --photo: url\\("https://images\\.unsplash\\.com/photo-`), 'path ' + n);
+  for (const id of ['google-profile', 'found', 'reviews', 'posting', 'measure', 'hiring', 'property-management', 'more']) assert.match(css, new RegExp(`\\[data-topic="${id}"\\]:first-child \\{ --photo: url\\("https://images\\.unsplash\\.com/photo-`), id);
+  assert.match(css, /#industry \.guide-cards > \.guide-card:first-child \{ --photo: url\("https:\/\/images\.unsplash\.com\/photo-/);
+});
