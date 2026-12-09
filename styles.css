@@ -1,38 +1,39 @@
 :root {
+  color-scheme: dark;
   /* Surfaces */
-  --page: #FFFFFF;
-  --surface: #FFFFFF;
-  --tint: #F6F4F0;
-  --sand: #F3F0EA;
-  --sand-deep: #EAE5DC;
-  --line: #E3DDD2;
-  --field-line: #8A7F6B;
+  --page: #0D1411;
+  --surface: #141D19;
+  --tint: #18221D;
+  --sand: #1C2722;
+  --sand-deep: #24312B;
+  --line: #34443D;
+  --field-line: #5E6E66;
   /* Text */
-  --ink: #1E1B16;
-  --muted: #4A443A;
-  --on-dark: #FFFFFF;
+  --ink: #F2F1EC;
+  --muted: #AEB8B2;
+  --on-dark: #F2F1EC;
   /* Brand */
-  --forest: #2F4A3A;
-  --accent: #A3431B;
-  --accent-dark: #8F3A18;
-  --on-accent: #FFFFFF;
-  --good: #2F4A3A;
-  --cta: #A3431B;
-  --cta-hover: #8F3A18;
-  --on-cta: #FFFFFF;
-  --cta-line: #A3431B;
+  --forest: #1F5E42;
+  --accent: #F2B035;
+  --accent-dark: #F7C766;
+  --on-accent: #0D1411;
+  --good: #6FCF97;
+  --cta: #F2B035;
+  --cta-hover: #F7C766;
+  --on-cta: #0D1411;
+  --cta-line: #F2B035;
   /* States */
-  --good-tint: #EDF2EE;
-  --warn: #A3431B;
-  --on-warn: #FFFFFF;
-  --warn-tint: #FBF1EC;
-  --slow: #A3431B;
-  --slow-text: #A3431B;
+  --good-tint: #17301F;
+  --warn: #FF8A65;
+  --on-warn: #0D1411;
+  --warn-tint: #2A1C17;
+  --slow: #F2B035;
+  --slow-text: #F2B035;
   /* Logo */
-  --logo-grid: #294634;
-  --logo-halo: #F6F2EA;
-  --logo-pulse: #BB5A23;
-  --display: 'Bitter', Georgia, serif;
+  --logo-grid: #3A8F65;
+  --logo-halo: #0D1411;
+  --logo-pulse: #F2B035;
+  --display: 'Bricolage Grotesque', 'Source Sans 3', system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -90,8 +91,8 @@ h1, h2 {
   letter-spacing: -0.8px;
 }
 
-h1 { font-size: clamp(34px, 4.6vw, 52px); line-height: 1.12; letter-spacing: -0.02em; }
-h2 { font-size: clamp(28px, 3.4vw, 38px); letter-spacing: -0.015em; }
+h1 { font-size: clamp(38px, 5.4vw, 62px); line-height: 1.04; letter-spacing: -0.03em; font-weight: 800; }
+h2 { font-size: clamp(30px, 3.8vw, 44px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 800; }
 h3 { font-size: 25px; font-weight: 700; line-height: 1.25; }
 
 p { margin: 0; }

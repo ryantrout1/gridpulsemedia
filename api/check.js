@@ -46,7 +46,7 @@ function shell(title, inner, extraScript = '') {
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">'
     + '<title>' + esc(title) + ' | Grid Pulse Media</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">'
     + '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-    + '<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">'
+    + '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">'
     + '<link rel="stylesheet" href="/styles.css"></head><body><a class="skip" href="#main">Skip to content</a>'
     + '<header class="site-header"><div class="wrap bar">' + BRAND + '<nav class="nav" aria-label="Main"><a href="/">Back to home</a></nav></div></header>'
     + '<main id="main"><section class="start"><div class="wrap start-wrap">' + inner + '</div></section></main>'
