@@ -71,3 +71,11 @@ test('a code block in a guide scrolls inside its box instead of widening the pag
   const css = readFileSync('styles.css', 'utf8');
   assert.match(css, /\.guide-body pre \{ max-width: 100%; overflow-x: auto;/);
 });
+
+test('a wide guide table scrolls in its own box on a phone, so the page never scrolls sideways', () => {
+  assert.match(css, /@media \(max-width: 760px\) \{ \.table-wrap\.guide-table \{ overflow-x: auto;/);
+});
+
+test('a written-out web address in a link wraps on a narrow phone', () => {
+  assert.match(css, /p a, li a, dd a \{ overflow-wrap: anywhere; \}/);
+});
