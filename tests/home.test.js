@@ -186,10 +186,10 @@ test('moved cards still rise in, still peek on touch, and the outcome rows stack
   assert.match(css, /\.outcome-cards \{ display: grid; grid-template-columns: repeat\(auto-fit, minmax\(min\(100%, 260px\), 1fr\)\);/);
 });
 
-test('the whole page runs hero, sample work, Sound familiar, What changes, channels, one topic, early numbers, See where you stand, How it works, pricing, questions, close', () => {
-  const order = ['<section class="hero"', 'id="work"', '<section class="section familiar"', 'id="outcomes"', '<section class="channels"', 'id="topic"', 'id="early"', 'id="see"', 'id="how"', 'id="pricing"', 'id="faq"', 'id="book"'].map(at);
+test('the whole page runs hero, sample work, Sound familiar, What changes, channels, early numbers, See where you stand, How it works, pricing, questions, close', () => {
+  const order = ['<section class="hero"', 'id="work"', '<section class="section familiar"', 'id="outcomes"', '<section class="channels"', 'id="early"', 'id="see"', 'id="how"', 'id="pricing"', 'id="faq"', 'id="book"'].map(at);
   assert.deepEqual([...order].sort((a, b) => a - b), order);
-  assert.equal((home.match(/<section /g) || []).length, 12);
+  assert.equal((home.match(/<section /g) || []).length, 11);
 });
 
 // Sample work band (Ryan, Dec 9 2026, plan claude/gpm-portfolio-home-plan.md): made-up businesses that drift by,
@@ -393,16 +393,4 @@ test('early numbers sit between the channels row and See where you stand, three 
   assert.match(text(sec), /checked December 9, 2026/i);
   assert.doesNotMatch(sec, /Casa|Leyva|Heaven Sent|Buckeye Premier|Precision|Cardinal Oak/i, 'no client names');
   assert.match(css, /\.early-rows \{[^}]*display: grid/);
-});
-
-// One topic, every channel (Ryan, Dec 9 2026, plan claude/gpm-portfolio-home-plan.md phase 2).
-test('one topic shows on Instagram, Google and the website as real text, for a made-up business, and stacks on phones', () => {
-  const sec = section('<section class="section topic" id="topic"');
-  assert.match(sec, /<h2 id="topic-title">One topic\. Every channel\. Same day\.<\/h2>/);
-  assert.deepEqual([...sec.matchAll(/<span class="topic-label">([^<]*)<\/span>/g)].map((m) => m[1]), ['Instagram', 'Google post', 'Your website, new article']);
-  assert.match(sec, /made-up business, Desert Air Heating and Cooling/);
-  assert.doesNotMatch(sec, CLIENT_NAMES);
-  assert.match(sec, /<svg class="topic-pulse"[^>]*aria-hidden="true">/);
-  assert.match(css, /@media \(max-width: 900px\) \{\s*\.topic-grid \{ grid-template-columns: minmax\(0, 1fr\);/);
-  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{\s*\.js-topic \.topic-card \{ opacity: 1;/);
 });
