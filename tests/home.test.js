@@ -186,10 +186,10 @@ test('moved cards still rise in, still peek on touch, and the outcome rows stack
   assert.match(css, /\.outcome-cards \{ display: grid; grid-template-columns: repeat\(auto-fit, minmax\(min\(100%, 260px\), 1fr\)\);/);
 });
 
-test('the whole page runs hero, Sound familiar, What changes, channels, See where you stand, How it works, pricing, questions, close', () => {
-  const order = ['<section class="hero"', '<section class="section familiar"', 'id="outcomes"', '<section class="channels"', 'id="see"', 'id="how"', 'id="pricing"', 'id="faq"', 'id="book"'].map(at);
+test('the whole page runs hero, Sound familiar, What changes, channels, early numbers, See where you stand, How it works, pricing, questions, close', () => {
+  const order = ['<section class="hero"', '<section class="section familiar"', 'id="outcomes"', '<section class="channels"', 'id="early"', 'id="see"', 'id="how"', 'id="pricing"', 'id="faq"', 'id="book"'].map(at);
   assert.deepEqual([...order].sort((a, b) => a - b), order);
-  assert.equal((home.match(/<section /g) || []).length, 9);
+  assert.equal((home.match(/<section /g) || []).length, 10);
 });
 
 test('See where you stand shows a labeled sample check in the check page\'s own tiles and map, and sends them to run theirs', () => {
@@ -345,4 +345,28 @@ test('then one company that bundles it, then Grid Pulse Media, then where the pr
 test('the home page has no long dashes and names no town or client', () => {
   assert.doesNotMatch(home, /[‒–—―]/);
   assert.doesNotMatch(home, /Buckeye|West Valley|small business/i);
+});
+
+// Early numbers (Ryan, Dec 9 2026): one measure, direction requests from each client's Google listing, the same
+// for every client so nothing is picked to look good; real numbers read from the engine, no client names.
+test('early numbers sit between the channels row and See where you stand, three clients, no names', () => {
+  const order = ['<section class="channels"', 'id="early"', 'id="see"'].map(at);
+  assert.deepEqual([...order].sort((a, b) => a - b), order);
+  const sec = section('<section class="section early" id="early"');
+  assert.match(sec, /<h2 id="early-title">[^<]+<\/h2>/);
+  const rows = [...sec.matchAll(/<li class="early-row">\s*<span class="early-who">([^<]*)<\/span>\s*<span class="early-num"><span>([\d,]+)<\/span> to <b>([\d,]+)<\/b><\/span>\s*<span class="early-up">\+(\d+)%<\/span>\s*<span class="early-when">([^<]*)<\/span>\s*<\/li>/g)]
+    .map((m) => [m[1], m[2], m[3], m[4], m[5]]);
+  assert.deepEqual(rows.map((r) => r.slice(0, 4)), [
+    ['Restaurant', '215', '299', '39'],
+    ['Beauty spa', '22', '28', '27'],
+    ['Massage and wellness', '32', '43', '34'],
+  ]);
+  for (const [, from, to, up] of rows) {
+    const a = Number(from.replace(/,/g, '')), b = Number(to.replace(/,/g, ''));
+    assert.equal(Math.round(((b - a) / a) * 100), Number(up), 'the percent is worked out from the two numbers');
+  }
+  for (const r of rows) assert.match(r[4], /^[A-Z][a-z]{2} \d{1,2} to [A-Z][a-z]{2} \d{1,2}, then [A-Z][a-z]{2} \d{1,2} to [A-Z][a-z]{2} \d{1,2}, 2026$/);
+  assert.match(text(sec), /checked December 9, 2026/i);
+  assert.doesNotMatch(sec, /Casa|Leyva|Heaven Sent|Buckeye Premier|Precision|Cardinal Oak/i, 'no client names');
+  assert.match(css, /\.early-rows \{[^}]*display: grid/);
 });

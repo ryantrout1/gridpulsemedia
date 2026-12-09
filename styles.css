@@ -487,6 +487,18 @@ p { margin: 0; }
 .outcome-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
 .outcomes .included-grid { margin-top: 48px; }
 
+/* Early numbers: one measure for every client, real and dated, no names */
+.early { border-top: 1px solid var(--line); }
+.early .section-head { margin-bottom: 32px; }
+.early-rows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.early-row { background: var(--tint); border-radius: 14px; padding: 24px 26px; display: flex; flex-direction: column; gap: 6px; }
+.early-who { font-weight: 700; font-size: 17px; }
+.early-num { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 4vw, 44px); line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.early-num span { color: var(--muted); font-weight: 700; }
+.early-up { font-weight: 700; font-size: 18px; color: var(--good); }
+.early-when { font-size: 15px; color: var(--muted); }
+.early-note { margin-top: 20px; font-size: 16px; color: var(--muted); max-width: 720px; }
+
 /* See where you stand: a sample check in the check page's own tiles and map */
 .see { background: transparent; border-top: 1px solid var(--line); }
 .see-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 48px; align-items: start; }
