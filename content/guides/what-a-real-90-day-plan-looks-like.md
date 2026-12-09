@@ -6,6 +6,10 @@ date: "2026-10-06"
 topic: measure
 minutes: 50
 keywords: "marketing plan, quarterly plan, sample plan, content plan, strategy, ai marketing plan, chatgpt, prompt"
+type: explainer
+updated: "2026-12-09"
+takeaways: ["A 90 day plan is four steps you repeat: plan, do, check and adjust.", "A quarter gives changes time to show. Google suggests waiting a few weeks before judging one.", "At four weeks, check only three things: did posts go out, what got a response, and did anyone reach out.", "Give the plan a goal with a number in it. A plan without a goal is just a calendar of posts."]
+faqs: [{"question": "How long before marketing works?", "answer": "Nobody can give you an exact number, but about 90 days is a fair window to judge a plan. People often need to see you more than once before they call."}, {"question": "Why not plan one month at a time?", "answer": "Changes in search can take weeks or months to show, so one month rarely gives you enough to judge. A quarter gives you room to try something, look at what happened and adjust."}, {"question": "What if a busy month gets away from me?", "answer": "Post less. Shrinking the plan is fine. Stopping is what breaks it."}, {"question": "How many things should I change at once?", "answer": "One or two, keeping everything else the same. Otherwise you will never know which change made the difference."}]
 ---
 
 # What a Real 90 Day Plan Looks Like, With a Sample

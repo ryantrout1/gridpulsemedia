@@ -6,6 +6,10 @@ date: "2026-10-06"
 topic: measure
 minutes: 15
 keywords: "results, analytics, testing, before and after, measure, tracking"
+type: how-to
+updated: "2026-12-09"
+takeaways: ["Change one thing at a time, so any result has one clear cause.", "Write down your numbers before the change, and the date you made it.", "Give it time: search changes can take weeks, and a social post can show up in a day.", "Compare before and after, and look for anything else that changed, like a holiday or bad weather."]
+faqs: [{"question": "Why only one change at a time?", "answer": "When you change several things at once, any result could belong to any of them. One change gives you a clean question: did the numbers move after this?"}, {"question": "Where do I find my Google numbers?", "answer": "Sign in at business.google.com and select Performance. Pick a time period and select Apply to see calls, website clicks and requests for directions."}, {"question": "How long should I wait before judging a change?", "answer": "Match it to the kind of change. A new page or article needs several weeks. A fix to wrong hours should show up faster."}, {"question": "What if I cannot tell whether it worked?", "answer": "That is an honest answer. Wait another few weeks, since not enough time is a common reason for an unclear result."}]
 ---
 
 # How to Tell If a Change to Your Marketing Worked

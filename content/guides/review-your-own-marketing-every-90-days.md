@@ -6,6 +6,10 @@ date: "2026-10-06"
 topic: measure
 minutes: 20
 keywords: "quarterly review, results, goals, plan next quarter, tracking"
+type: how-to
+updated: "2026-12-09"
+takeaways: ["Count three or four things that match how your business earns money, such as calls, bookings or quote requests.", "Write them down once a week, and ask every new customer how they found you.", "Every 90 days, decide what to keep, what to drop and one new thing to try.", "Plan the next quarter in about 20 minutes: look back, keep what worked, pick three themes, a pace and month one."]
+faqs: [{"question": "Why look back every 90 days?", "answer": "A week is too short to see a pattern and a year is too long to wait. A quarter is long enough to see what is working and short enough to change course."}, {"question": "What should I count?", "answer": "Three or four things that match how your business earns money: phone calls, messages, bookings, quote requests or new faces in the door."}, {"question": "How do I find out where customers came from?", "answer": "Ask every new customer one question, How did you hear about us, and write the answer down, even when it is just a friend."}, {"question": "Do I need a dashboard?", "answer": "No. A short list you keep up beats a big report you never open. Your Google profile's Performance page can supply calls, website clicks and directions."}]
 ---
 
 # How to Review Your Own Marketing Every 90 Days

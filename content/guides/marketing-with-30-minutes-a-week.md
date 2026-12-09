@@ -6,6 +6,10 @@ date: "2026-10-06"
 topic: measure
 minutes: 30
 keywords: "weekly check, analytics, results, metrics, insights, tracking, weekly review"
+type: how-to
+updated: "2026-12-09"
+takeaways: ["Pick the same time every week and keep one notes page.", "Ask five questions: did the posts go out, what got the most response, did anyone call or click, are hours and photos current, and what will you change.", "Change only one thing a week, so you can tell what made the difference.", "With 20 minutes, do questions 1, 3 and 5."]
+faqs: [{"question": "Do I need a dashboard to check my marketing?", "answer": "No. About half an hour, five questions and one notes page are enough to see what is working."}, {"question": "Where do I see calls and clicks from Google?", "answer": "On a computer, go to business.google.com, select Performance, pick the last week and select Apply. Calls only show if you have a phone number on your profile."}, {"question": "How long should I give a plan before deciding it is not working?", "answer": "A full quarter. A week or two is a short time to judge a plan."}]
 ---
 
 # Check Your Own Marketing in 30 Minutes a Week
