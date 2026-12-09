@@ -27,6 +27,13 @@
 .open .thumb { overflow: hidden; }
 .open .thumb img { transition: transform 0.6s var(--ease-out); }
 .open li:hover .thumb img { transform: scale(1.06); }
+.answers { overflow: hidden; }
+.ans-photo { margin: calc(var(--space-xl) * -1) calc(var(--space-xl) * -1) var(--space-lg); height: 220px; overflow: hidden; position: relative; }
+.ans-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, var(--color-desk) 100%); }
+.ans-photo img { width: 100%; height: 100%; object-fit: cover; animation: s-kb 9s ease-out both; }
+@keyframes s-kb { from { transform: scale(1.14) translateX(-2%); } to { transform: scale(1); } }
+@media (max-width: 60rem) { .ans-photo { margin: calc(var(--space-lg) * -1) calc(var(--space-lg) * -1) var(--space-lg); height: 180px; } }
+@media (prefers-reduced-motion: reduce) { .ans-photo img { animation: none; } }
 .sample-tag { position: fixed; right: 16px; bottom: 16px; z-index: 9; background: var(--color-ink); color: var(--color-paper); font: 600 13px var(--font-body); padding: 8px 14px; border-radius: 999px; }
 @media (prefers-reduced-motion: reduce) { .desk-wrap h1, .desk-wrap .lead, .desk, .answer:not([hidden]) { animation: none; } .rise { opacity: 1; transform: none; transition: none; } .answers { transition: none; } }
 </style>
@@ -52,24 +59,28 @@
       </div>
       <div class="answers on-desk">
         <section class="answer" role="tabpanel" id="a-rent" aria-labelledby="d-rent">
+          <figure class="ans-photo"><img src="https://images.unsplash.com/photo-1650137938625-11576502aecd?auto=format&fit=crop&w=900&h=520&q=65" width="900" height="520" alt="A bright living room with big windows"></figure>
           <h2>Studios, flats and townhomes, with the rent up front.</h2>
           <p>Each home lists its rent and what comes with it. Apply online.</p>
           <div class="actions"><a class="btn" href="#open">See what’s open</a><a class="btn btn--quiet" href="#open">Apply online</a></div>
           <p class="aside"><b>Housing vouchers welcome</b> on many homes.</p>
         </section>
         <section class="answer" role="tabpanel" id="a-live" aria-labelledby="d-live">
+          <figure class="ans-photo"><img src="https://images.unsplash.com/photo-1600985346621-90ac95921936?auto=format&fit=crop&w=900&h=520&q=65" width="900" height="520" alt="A maintenance tech on a ladder"></figure>
           <h2>Pay rent or ask for a repair.</h2>
           <p>Both live in your resident portal, open any time.</p>
           <div class="actions"><a class="btn" href="#open">Resident portal</a><a class="btn btn--quiet" href="#reach">Text the office</a></div>
           <p class="aside"><b>A repair that can’t wait?</b> Call the after hours line.</p>
         </section>
         <section class="answer" role="tabpanel" id="a-own" aria-labelledby="d-own">
+          <figure class="ans-photo"><img src="https://images.unsplash.com/photo-1783197677947-12060a1405fe?auto=format&fit=crop&w=900&h=520&q=65" width="900" height="520" alt="A grey house with a porch and a green lawn"></figure>
           <h2>Tenant placement is free.</h2>
           <p>Lease only, or full management. The owner will walk you through both.</p>
           <div class="actions"><a class="btn" href="#reach">Talk to the owner</a><a class="btn btn--quiet" href="#reach">Owner portal</a></div>
           <p class="aside"><b>Already an owner with us?</b> Sign in to your owner portal.</p>
         </section>
         <section class="answer" role="tabpanel" id="a-buy" aria-labelledby="d-buy">
+          <figure class="ans-photo"><img src="https://images.unsplash.com/photo-1759509326959-70e6e63a9dfd?auto=format&fit=crop&w=900&h=520&q=65" width="900" height="520" alt="A brick house with a light blue door"></figure>
           <h2>Buying or selling a rental?</h2>
           <p>Homes and investor properties, with a licensed agent on our team.</p>
           <div class="actions"><a class="btn" href="#reach">Call about a sale</a><a class="btn btn--quiet" href="#open">See the listings</a></div>
