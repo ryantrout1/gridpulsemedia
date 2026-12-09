@@ -6,6 +6,10 @@ date: "2026-10-06"
 topic: industry
 minutes: 120
 keywords: "salon, spa, esthetician, hair, nails, beauty, booking"
+type: how-to
+updated: "2026-12-09"
+takeaways: ["Pick the most specific Google category and list each service with a short description.", "Ask before you share a photo of a client's look, and respect the answer.", "Offer the next appointment before the client leaves the chair.", "Post real openings on slow days, and keep your hours the same everywhere."]
+faqs: [{"question": "Which Google category should a salon pick?", "answer": "The one that most accurately describes what you do. Google's own example is to choose Nail salon over Salon."}, {"question": "Can I post photos of clients?", "answer": "Only with their permission. Ask first, write down who said yes, and offer a photo with no face, such as hair from behind or a close up of the finished look."}, {"question": "How do I fill slow days?", "answer": "If a day has open spots, post them that morning on Facebook and Instagram. Use only openings you actually have, and delete the post once they fill."}, {"question": "Can I describe results in my posts?", "answer": "Describe the service, not a medical outcome, and never promise results beyond what you can honestly deliver."}]
 ---
 
 # Marketing a Salon, Spa or Esthetician Business

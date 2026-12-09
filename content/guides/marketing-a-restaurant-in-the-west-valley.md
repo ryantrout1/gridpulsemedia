@@ -5,6 +5,10 @@ date: "2026-10-06"
 topic: industry
 minutes: 180
 keywords: "restaurant, cafe, food, menu, west valley, buckeye, hours"
+type: how-to
+updated: "2026-12-09"
+takeaways: ["Make your Google hours match your door, and set special hours before every holiday.", "Put a review QR code on the table or the check, and never offer a reward for a review.", "Show the real place: the outside, the dining room, the specials board and your best dishes.", "Write your slow week posts ahead, while you are not stressed."]
+faqs: [{"question": "What should a restaurant fix first on Google?", "answer": "The hours. People act on the hours shown on Google, so compare them to the sign on your door and fix anything that is off, then make your website, Facebook, Instagram and delivery apps match."}, {"question": "Can I offer a free dessert for a Google review?", "answer": "No. Google's rules do not allow rewards for reviews. Ask for an honest one with a short line on a table card or the check."}, {"question": "Which photos should a restaurant post?", "answer": "The outside and front door, the dining room, the specials board, five of your best dishes as they really look, and your staff with their permission."}, {"question": "How do I handle the slow season?", "answer": "Write down your slow weeks, plan posts around a few dishes or regulars' favorites, and give people a reason to come in that is not a deal."}]
 ---
 
 # Marketing a Restaurant in the West Valley

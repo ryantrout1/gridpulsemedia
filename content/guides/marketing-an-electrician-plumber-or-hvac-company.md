@@ -6,6 +6,10 @@ date: "2026-10-06"
 topic: industry
 minutes: 180
 keywords: "electrician, plumber, hvac, contractor, home service, trades, emergency calls"
+type: how-to
+updated: "2026-12-09"
+takeaways: ["If customers do not come to you, hide your address and set a service area of up to 20 places.", "List each service separately, and say whether and when you take emergency calls.", "A before and after post, with the customer's okay, proves the work better than any ad.", "Start with your Google profile. Add Instagram only if you will keep it going."]
+faqs: [{"question": "Should a plumber show their address on Google?", "answer": "Not if customers do not come to your address, such as when you work from home. Hide it and set a service area, which is what Google's rules call for."}, {"question": "How far can my service area reach?", "answer": "You can list up to 20 places. Google says a service area generally should not extend more than about two hours' drive from your base, so list where your trucks actually go."}, {"question": "Do I need to show my license number?", "answer": "Check what your state requires in advertising. In Arizona, ask the Registrar of Contractors whether a license number must appear in ads and on your website."}, {"question": "What should I check before posting a before and after?", "answer": "Get the customer's okay first, and make sure no house numbers or anything else private shows."}]
 ---
 
 # Marketing an Electrician, Plumber or HVAC Company
