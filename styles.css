@@ -932,3 +932,9 @@ html:not(.js) .flip-btn { display: none; }
   .faq-grid > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .faq-grid > div:last-child:nth-child(odd) p { max-width: 760px; }
 }
+
+/* Two guarantees on the pricing card (claude/gpm-compete-citevantage-plan.md, Phase 6). */
+.guarantees { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.guarantees li { font-size: 16px; line-height: 1.5; color: var(--muted); padding-left: 16px; border-left: 3px solid var(--good); }
+.guarantees b { color: var(--ink); }
+.guarantees a { color: var(--ink); white-space: nowrap; }

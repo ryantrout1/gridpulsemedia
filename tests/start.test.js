@@ -288,7 +288,7 @@ test('the timing value is filled in by script when the form is sent', () => {
   assert.match(html, /addEventListener\('submit'/);
 });
 
-test('the page says the plan comes after you pay, launch is usually under a week and reviews are on the owner', () => {
+test('the page says nothing is charged until the plan and website are approved, launch is usually under a week and reviews are on the owner', () => {
   const after = /<h2>What happens after you send this<\/h2>([\s\S]*?)<h2>/.exec(html);
   assert.ok(after, 'the section is there');
   const [call, ...rest] = after[1].split('</p>');
@@ -296,7 +296,8 @@ test('the page says the plan comes after you pay, launch is usually under a week
   assert.match(call, /setup call/);
   assert.doesNotMatch(call, /90-day/);
   assert.match(later, /pick a launch date/);
-  assert.match(later, /after you pay/i);
+  assert.doesNotMatch(later, /after you pay/i);
+  assert.match(later, /Nothing is charged until you approve the plan and your website\./);
   assert.match(later, /couple of days/);
   assert.match(later, /first 90-day marketing plan arrives within a couple of days: every post, and exactly what goes out on each channel/);
   assert.match(later, /the plan, the website and everything else/);

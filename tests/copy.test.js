@@ -145,3 +145,50 @@ test('every page states the one price: $999 a month plus a one-time $999 setup f
   assert.match(home, /A one-time \$999 setup fee covers your custom website and the setup call\./);
   assert.match(readFileSync('content/legal/terms.md', 'utf8'), /The price is \$999 per month plus a one-time \$999 setup fee/);
 });
+
+// Two guarantees (Ryan, Dec 9 2026; Miloe plan claude/gpm-compete-citevantage-plan.md, Phase 6): nothing is charged
+// until the client approves the website and the first plan, and what the free check finds that is in our control is
+// fixed by day 30 or the next month is free. Each says its limit in one plain line and links to the terms, and every
+// page that says when the plan or the first charge comes says the same thing.
+test('the pricing card shows both guarantees, each with its limit and a link to the terms', () => {
+  const home = readFileSync('index.html', 'utf8');
+  const card = /<div class="price-card">([\s\S]*?)<\/div>\s*<div class="ai-card">/.exec(home)?.[1] ?? '';
+  const items = [...card.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1]);
+  assert.equal(items.length, 2);
+  assert.match(items[0], /<b>See it before you pay\.<\/b>/);
+  assert.match(items[0], /Nothing is charged, not the setup fee and not the first month, until you approve your website and your first 90-day plan\./);
+  assert.match(items[0], /walk away owing nothing/);
+  assert.match(items[1], /<b>Fixed by day 30, or next month free\.<\/b>/);
+  assert.match(items[1], /in our control/);
+  assert.match(items[1], /Not rankings, review counts or AI answers\./);
+  for (const i of items) assert.match(i, /<a href="\/terms\/#guarantees">Read the terms<\/a>/);
+  assert.ok(card.indexOf('class="guarantees"') < card.indexOf('class="btn"'), 'the guarantees sit above Get started');
+  assert.doesNotMatch(card, /[\u2013\u2014]/);
+});
+
+test('the terms carry Our guarantees at #guarantees and the line on sharing numbers without a name', () => {
+  const terms = readFileSync('content/legal/terms.md', 'utf8');
+  assert.match(terms, /<h2 id="guarantees">Our guarantees<\/h2>/);
+  const g = terms.split('<h2 id="guarantees">')[1].split('\n## ')[0];
+  assert.match(g, /We do not charge the setup fee or the first month until you approve your website and your first 90-day plan\./);
+  assert.match(g, /three-month minimum starts on the day of your first charge/);
+  assert.match(g, /we do not charge your next month/);
+  assert.match(g, /does not cover/);
+  assert.match(g, /could not read on either day does not count as missed/);
+  assert.match(terms, /## Your numbers/);
+  assert.match(terms, /without your name or anything that identifies your business/);
+  assert.match(terms, /Last updated December 9, 2026\./);
+  assert.ok(terms.indexOf('<h2 id="guarantees">') < terms.indexOf('## What we do not promise'), 'next to what we do not promise');
+  assert.doesNotMatch(terms, /[\u2013\u2014]/);
+});
+
+test('no page says the plan comes after paying', () => {
+  const files = ['index.html', 'start/index.html', ...readdirSync('content/pages').filter((n) => n.endsWith('.md')).map((n) => `content/pages/${n}`)];
+  const wrong = files.filter((f) => /after you pay|days of paying|once you pay/i.test(readFileSync(f, 'utf8')));
+  assert.deepEqual(wrong, []);
+  const faq = JSON.parse(JSON.parse(/^faqs: (".*")$/m.exec(readFileSync('content/pages/pricing-faq.md', 'utf8'))[1]));
+  const ask = faq.find((f) => f.question === 'Do I pay before I see anything?');
+  assert.ok(ask, 'the pricing questions answer it');
+  assert.match(ask.answer, /Nothing is charged until you approve your website and your first 90-day plan/);
+  assert.ok(faq.some((f) => f.question === 'What do you guarantee?' && /\/terms\/#guarantees|terms/.test(f.answer)));
+});

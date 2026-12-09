@@ -51,7 +51,7 @@ test('How it works has five steps, each with what the owner does and a sample pi
     'Every 90 days, we plan again',
   ]);
   assert.deepEqual(steps.map((s) => text(/<p class="your-part">([\s\S]*?)<\/p>/.exec(s)[1])), [
-    'Your part: one call, then read the plan and ask for changes. It arrives within a couple of days of paying.',
+    'Your part: one call, then read the plan and ask for changes. It arrives within a couple of days, and nothing is charged until you approve it and your website.',
     'Your part: look it over and ask for changes before anything goes live.',
     'Your part: tell us when something changes, like new hours or an event.',
     'Your part: read it.',
