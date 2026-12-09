@@ -1,38 +1,39 @@
 :root {
+  color-scheme: light;
   /* Surfaces */
   --page: #FFFFFF;
   --surface: #FFFFFF;
-  --tint: #F6F4F0;
-  --sand: #F3F0EA;
-  --sand-deep: #EAE5DC;
-  --line: #E3DDD2;
-  --field-line: #8A7F6B;
+  --tint: #F1F5F2;
+  --sand: #EAF0EC;
+  --sand-deep: #DCE6E0;
+  --line: #DCE3DE;
+  --field-line: #7D8A83;
   /* Text */
-  --ink: #1E1B16;
-  --muted: #4A443A;
+  --ink: #0F1D17;
+  --muted: #45544D;
   --on-dark: #FFFFFF;
   /* Brand */
-  --forest: #2F4A3A;
-  --accent: #A3431B;
-  --accent-dark: #8F3A18;
+  --forest: #0F5A3C;
+  --accent: #0F5A3C;
+  --accent-dark: #0A4630;
   --on-accent: #FFFFFF;
-  --good: #2F4A3A;
-  --cta: #A3431B;
-  --cta-hover: #8F3A18;
-  --on-cta: #FFFFFF;
-  --cta-line: #A3431B;
+  --good: #0F5A3C;
+  --cta: #F2B035;
+  --cta-hover: #E39E1F;
+  --on-cta: #0F1D17;
+  --cta-line: #0F5A3C;
   /* States */
-  --good-tint: #EDF2EE;
-  --warn: #A3431B;
+  --good-tint: #E3EFE7;
+  --warn: #B4441F;
   --on-warn: #FFFFFF;
-  --warn-tint: #FBF1EC;
-  --slow: #A3431B;
-  --slow-text: #A3431B;
+  --warn-tint: #FBEFEA;
+  --slow: #F2B035;
+  --slow-text: #8A5A00;
   /* Logo */
-  --logo-grid: #294634;
-  --logo-halo: #F6F2EA;
-  --logo-pulse: #BB5A23;
-  --display: 'Bitter', Georgia, serif;
+  --logo-grid: #0F5A3C;
+  --logo-halo: #FFFFFF;
+  --logo-pulse: #F2B035;
+  --display: 'Bricolage Grotesque', 'Source Sans 3', system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -90,8 +91,8 @@ h1, h2 {
   letter-spacing: -0.8px;
 }
 
-h1 { font-size: clamp(34px, 4.6vw, 52px); line-height: 1.12; letter-spacing: -0.02em; }
-h2 { font-size: clamp(28px, 3.4vw, 38px); letter-spacing: -0.015em; }
+h1 { font-size: clamp(38px, 5.4vw, 62px); line-height: 1.04; letter-spacing: -0.03em; font-weight: 800; }
+h2 { font-size: clamp(30px, 3.8vw, 44px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 800; }
 h3 { font-size: 25px; font-weight: 700; line-height: 1.25; }
 
 p { margin: 0; }
