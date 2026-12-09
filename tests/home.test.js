@@ -186,10 +186,34 @@ test('moved cards still rise in, still peek on touch, and the outcome rows stack
   assert.match(css, /\.outcome-cards \{ display: grid; grid-template-columns: repeat\(auto-fit, minmax\(min\(100%, 260px\), 1fr\)\);/);
 });
 
-test('the whole page runs hero, Sound familiar, What changes, channels, early numbers, See where you stand, How it works, pricing, questions, close', () => {
-  const order = ['<section class="hero"', '<section class="section familiar"', 'id="outcomes"', '<section class="channels"', 'id="early"', 'id="see"', 'id="how"', 'id="pricing"', 'id="faq"', 'id="book"'].map(at);
+test('the whole page runs hero, sample work, Sound familiar, What changes, channels, early numbers, See where you stand, How it works, pricing, questions, close', () => {
+  const order = ['<section class="hero"', 'id="work"', '<section class="section familiar"', 'id="outcomes"', '<section class="channels"', 'id="early"', 'id="see"', 'id="how"', 'id="pricing"', 'id="faq"', 'id="book"'].map(at);
   assert.deepEqual([...order].sort((a, b) => a - b), order);
-  assert.equal((home.match(/<section /g) || []).length, 10);
+  assert.equal((home.match(/<section /g) || []).length, 11);
+});
+
+// Sample work band (Ryan, Dec 9 2026, plan claude/gpm-portfolio-home-plan.md): made-up businesses that drift by,
+// never real clients, with a Pause button and reduced motion respected.
+const CLIENT_NAMES = /Heaven Sent|Casa de Leyva|Cardinal Oak|Precision Window|Full Bolt|Buckeye Premier|Ironstone|Quarter to 11|HSB|BPW/i;
+test('the sample work band shows 8 made-up businesses in two drifting rows, labeled as samples, with no client names', () => {
+  const sec = section('<section class="work" id="work"');
+  const real = [...sec.matchAll(/<li class="work-card" style="[^"]*">[\s\S]*?<p class="work-name">([^<]*)<span>/g)].map((m) => m[1]);
+  assert.deepEqual(real, ['Copper Comb Salon', 'Desert Air Heating and Cooling', 'Saltbush Kitchen', 'Ironline Fitness', 'Ridgeline Apartments', 'Northgate Law', 'Summit Physical Therapy', 'Bluebird Dental']);
+  assert.equal((sec.match(/<li class="work-card" aria-hidden="true"/g) || []).length, 8, 'the repeat that makes the loop is hidden from screen readers');
+  assert.match(sec, /<p class="wrap work-note">Sample work\. Made-up businesses, built by us\.<\/p>/);
+  assert.doesNotMatch(sec, CLIENT_NAMES);
+  for (const shot of sec.match(/<div class="work-shot"[^>]*>/g)) assert.match(shot, /aria-hidden="true"/);
+});
+
+test('the band can be paused, pauses on hover and focus, and stands still for reduced motion', () => {
+  const sec = section('<section class="work" id="work"');
+  assert.match(sec, /<button type="button" class="work-pause" aria-pressed="false" hidden>Pause<\/button>/);
+  assert.match(home, /btn\.setAttribute\('aria-pressed', on \? 'true' : 'false'\)/);
+  assert.match(home, /prefers-reduced-motion: reduce\)'\)\.matches\) return;/);
+  assert.match(css, /\.work:hover \.work-row, \.work:focus-within \.work-row, \.work\.is-paused \.work-row \{ animation-play-state: paused; \}/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{\s*\.work-row \{ animation: none;/);
+  assert.match(css, /\.work-pause \{ min-height: 44px;/);
+  assert.match(css, /\.work \{[^}]*overflow: hidden;/, 'the rows never widen the page');
 });
 
 test('See where you stand shows a labeled sample check in the check page\'s own tiles and map, and sends them to run theirs', () => {
