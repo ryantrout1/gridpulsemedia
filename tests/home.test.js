@@ -371,6 +371,15 @@ test('early numbers sit between the channels row and See where you stand, three 
   assert.match(css, /\.early-rows \{[^}]*display: grid/);
 });
 
+// Ryan, Dec 9 2026: say why no clients are named, and offer an introduction instead.
+test('early numbers say why there is no client list and offer an introduction', () => {
+  const sec = section('<section class="section early" id="early"');
+  assert.match(sec, /<div class="early-why">\s*<h3>Why there's no client list here<\/h3>/);
+  assert.match(text(sec), /grow their business, not to advertise ours/);
+  assert.match(text(sec), /introduce you to one of them/);
+  assert.ok(!/[‒–—―]/.test(sec), 'no dashes');
+});
+
 // Design D (Ryan, Dec 9 2026, plan claude/gpm-home-design-d-plan.md): the site itself is the proof. The hero picture is
 // a labeled sample for the made-up Willow Salon and Spa, the goal picker is real buttons, and no client is named.
 test('design D hero shows a labeled sample week, real goal buttons, and no client names', () => {

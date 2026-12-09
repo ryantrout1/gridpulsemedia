@@ -515,6 +515,9 @@ p { margin: 0; }
 .early-up { font-weight: 700; font-size: 18px; color: var(--good); }
 .early-when { font-size: 15px; color: var(--muted); }
 .early-note { margin-top: 20px; font-size: 16px; color: var(--muted); max-width: 720px; }
+.early-why { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); max-width: 720px; }
+.early-why h3 { margin: 0 0 8px; font-size: 19px; }
+.early-why p { margin: 0; font-size: 17px; }
 
 /* See where you stand: a sample check in the check page's own tiles and map */
 .see { background: transparent; border-top: 1px solid var(--line); }
