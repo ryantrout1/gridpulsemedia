@@ -392,7 +392,7 @@ p { margin: 0; }
 .phone-screen { border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
 .site-top { background: var(--forest); color: var(--on-dark); padding: 22px 18px; display: flex; flex-direction: column; gap: 6px; }
 .site-top b { font-family: var(--display); font-size: 22px; line-height: 1.15; }
-.site-top .site-book { margin-top: 10px; background: var(--accent); color: var(--on-accent); border-radius: 999px; text-align: center; padding: 10px; font-weight: 700; font-size: 15px; }
+.site-top .site-book { margin-top: 10px; background: var(--cta); color: var(--on-cta); border-radius: 999px; text-align: center; padding: 10px; font-weight: 700; font-size: 15px; }
 .site-body { padding: 8px 18px 16px; }
 .site-row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 .site-row span:first-child { color: var(--muted); }
