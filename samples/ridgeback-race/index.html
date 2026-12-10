@@ -34,7 +34,7 @@ img { display: block; max-width: 100%; }
 .poster__bg { position: absolute; inset: -6%; z-index: -2; background: url("https://images.unsplash.com/photo-1765542358420-848a3ec1e4ea?auto=format&fit=crop&w=2200&q=70") center 45% / cover; animation: push 22s ease-in-out infinite alternate; }
 @keyframes push { from { transform: scale(1.03) translate(0, 0); } to { transform: scale(1.14) translate(-2.5%, 1%); } }
 .poster::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(12,12,11,.92) 0%, rgba(12,12,11,.55) 50%, rgba(12,12,11,.15) 100%), linear-gradient(0deg, rgba(12,12,11,.9) 0%, transparent 45%); }
-.dust { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(40% 30% at 70% 80%, rgba(239,200,150,.22), transparent 70%); animation: dust 9s ease-in-out infinite alternate; }
+.dust { display: none; }
 @keyframes dust { to { transform: translateX(-6%) scale(1.15); opacity: .6; } }
 .poster h1 { font-size: clamp(4rem, 1rem + 8vw, 9.5rem); max-width: 8ch; }
 .poster h1 .ln { display: block; overflow: hidden; }
