@@ -1487,6 +1487,6 @@ h1, h2 { font-weight: 700; letter-spacing: -0.035em; }
 .ig-dots i { width: 4px; height: 4px; border-radius: 50%; background: #C7C7C7; }
 .ig-dots i.on { background: #0095F6; }
 .hb-phone .ig-foot { gap: 2px; padding: 2px 9px 10px; font-size: 9.5px; color: #111; }
-.ig-cap { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: #111; }
+.hb-phone .ig-cap { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: #111; }
 .ig-cap em { font-style: normal; color: #00376B; }
 .hb-phone .ig-ago { font-size: 8px; color: #737373; text-transform: uppercase; letter-spacing: 0.02em; }
