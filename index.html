@@ -979,7 +979,7 @@ Start with a short summary: the typical monthly price for the full bundle from o
   })();
 })();
 </script>
-<script src="/js/scrollcraft.js"></script>
-<script>ScrollCraft.mount(document.body);</script>
+<script src="/js/scrollcraft.js" onerror="document.documentElement.classList.add('sc-off')"></script>
+<script>try { ScrollCraft.mount(document.body); } catch (e) { document.documentElement.classList.add('sc-off'); }</script>
 </body>
 </html>

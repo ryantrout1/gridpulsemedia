@@ -1314,6 +1314,9 @@ h1, h2 { font-weight: 700; letter-spacing: -0.035em; }
 .js .tell-band .wb i { transform: scaleY(0.05); transition: transform 0.8s var(--sc-ease-out), height 0.5s ease, background 0.3s ease; }
 .tell-band .sc-in .wb i { transform: none; transition-delay: calc(0.2s + var(--k) * 0.07s), 0s, 0s; }
 
+/* If the motion script never runs, nothing stays hidden */
+.sc-off [data-sc-in], .sc-off [data-sc-stagger] > *, .sc-off [data-sc-cue] { opacity: 1 !important; transform: none !important; }
+
 /* Count-ups land in the display face */
 .early-num b, .early-up { font-variant-numeric: tabular-nums; }
 
@@ -1397,24 +1400,26 @@ h1, h2 { font-weight: 700; letter-spacing: -0.035em; }
   /* Free check bar */
   .m-bar { display: flex; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 70; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 20px; border-radius: 999px; background: var(--cta); color: var(--on-cta); font-weight: 700; font-size: 17px; text-decoration: none; box-shadow: 0 2px 4px rgba(15, 29, 23, 0.12), 0 14px 30px -10px rgba(15, 29, 23, 0.45); transform: translateY(140%); transition: transform 0.35s var(--sc-ease-out); }
   .m-bar span { font-weight: 500; font-size: 14px; }
+  .m-bar:not(.is-on) { visibility: hidden; transition: transform 0.35s var(--sc-ease-out), visibility 0s linear 0.35s; }
   .m-bar.is-on { transform: none; }
-  .site-footer { padding-bottom: 96px; }
+  body:has(.m-bar) .site-footer { padding-bottom: 96px; }
 }
 
 /* Guides on phones (Dec 9 2026): start-here paths swipe sideways, every guide is a compact row */
 @media (max-width: 700px) {
-  .path-cards { display: flex; overflow-x: auto; gap: 12px; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -24px; padding: 0 24px 4px; }
+  .path-cards { display: flex; overflow-x: auto; gap: 12px; scroll-snap-type: x mandatory; scroll-padding-inline: 28px; scrollbar-width: none; margin-inline: -28px; padding: 0 28px 4px; }
   .path-cards::-webkit-scrollbar { display: none; }
   .path-card { flex: 0 0 72%; scroll-snap-align: start; padding: 0 16px 16px; border-radius: 18px; }
-  .path-card::before { margin: 0 -16px 12px; aspect-ratio: 16 / 7; background-size: 48px; }
+  .path-card::before { margin: 0 -16px 12px; aspect-ratio: 16 / 8; }
   .path-card p:not(.guide-meta) { font-size: 15px; }
   .guide-cards { gap: 10px; }
   .guide-card, .guide-cards > .guide-card:first-child { grid-row: auto; padding: 14px 16px 14px 74px; min-height: 0; border-radius: 16px; }
   .guide-card::before, .guide-cards > .guide-card:first-child::before { position: absolute; left: 14px; top: 14px; width: 46px; height: 46px; margin: 0; aspect-ratio: auto; border-radius: 12px; background-size: 24px; }
+  .guide-cards > .guide-card:first-child::before { background-size: cover; }
   .guide-card h3, .guide-cards > .guide-card:first-child h3 { font-size: 18px; line-height: 1.25; }
   .guide-card p:not(.guide-meta):not(.guide-type), .guide-cards > .guide-card:first-child p:not(.guide-meta):not(.guide-type) { display: none; }
   .guide-card .guide-meta { font-size: 14px; padding-top: 2px; }
-  .finder-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -24px; padding-right: 24px; }
+  .finder-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 28px; }
   .finder-chips::-webkit-scrollbar { display: none; }
   .finder-chips .chip { flex: none; }
 }
