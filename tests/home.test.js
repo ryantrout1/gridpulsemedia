@@ -410,29 +410,48 @@ test('an outlined button on the dark closing band has light text and a light rin
 });
 
 // How your website gets designed (Ryan, Dec 9 2026): three real proposals, three directions each, disguised, shown live and never linked.
-test('the design section shows twelve directions in four tabs, framed, with no links out', () => {
+test('the design section tells four proposal stories: what they told us, three directions with who each is for and why, where it stands', () => {
   const design = section('<section class="section design" id="design"');
   assert.equal((design.match(/role="tab"/g) || []).length, 4);
   const frames = [...design.matchAll(/<iframe data-src="(\/samples\/[a-z-]+\/)"/g)].map((m) => m[1]);
   assert.equal(frames.length, 12);
   frames.forEach((f) => assert.ok(existsSync('.' + f + 'index.html'), f + ' exists'));
+  const panels = design.split('class="dp-panel"').slice(1);
+  assert.equal(panels.length, 4);
+  for (const p of panels) {
+    assert.match(p, /<div class="dp-brief"><h3>What they told us<\/h3><p>[^<]{40,}<\/p><\/div>/);
+    assert.equal((p.match(/<p class="dp-for"><b>Built for<\/b> [^<]+<\/p>/g) || []).length, 3);
+    assert.equal((p.match(/<p class="dp-why"><b>Why it could win<\/b> [^<]+<\/p>/g) || []).length, 3);
+    assert.match(p, /<p class="dp-stand"><b>Where it stands:<\/b> Proposed\./);
+  }
+  assert.doesNotMatch(design, /picked one|built it out together/i, 'never says a proposal was chosen or built');
   assert.doesNotMatch(design, /<a /, 'nothing in the section links to a design');
+  assert.doesNotMatch(design, /[—–]/);
   assert.match(design, /Names, people, places and numbers are changed\./);
   const order = ['id="how"', 'id="design"', 'id="pricing"'].map(at);
   assert.deepEqual([...order].sort((a, b) => a - b), order);
 });
 
-test('designs band: mixed colors in each row, no look-alikes, drag and swipe, no links out', () => {
+test('designs band: one row of the twelve, each once (plus one hidden copy for the loop), captioned by audience, linked to its story', () => {
   const at = home.indexOf('<section class="work"');
   const band = home.slice(at, home.indexOf('</section>', at));
-  const row = (cls) => [...new Set([...band.slice(band.indexOf(cls)).split('</ul>')[0].matchAll(/src="\/images\/work\/([a-z-]+)\.webp(?:\?v=\d)?"/g)].map((m) => m[1]))];
-  const top = row('work-row-a'), bottom = row('work-row-b');
-  assert.deepEqual(top, ['hartwell-push', 'oakline-owners', 'hartwell-cost', 'stride-goals', 'oakline-front-desk']);
-  assert.deepEqual(bottom, ['hartwell-voice', 'ridgeback-service', 'stride-clinic', 'stride-start', 'oakline-map']);
-  for (const twin of ['ridgeback-race', 'ridgeback-builds']) assert.ok(!band.includes(twin), twin + ' looks too much like Hartwell push to share the band');
-  for (const s of [...top, ...bottom]) assert.ok(existsSync(new URL(`../images/work/${s}.webp`, import.meta.url)), s);
+  assert.equal((band.match(/<ul class="work-row/g) || []).length, 1);
+  const cards = [...band.matchAll(/<li class="work-card"( aria-hidden="true")?>(.*?)<\/li>/g)];
+  const shown = cards.filter((c) => !c[1]).map((c) => c[2]);
+  const hidden = cards.filter((c) => c[1]).map((c) => c[2]);
+  const slug = (c) => c.match(/\/images\/work\/([a-z-]+)\.webp/)[1];
+  assert.equal(shown.length, 12);
+  assert.equal(new Set(shown.map(slug)).size, 12, 'no design twice in the visible set');
+  assert.deepEqual(hidden.map(slug), shown.map(slug), 'the loop copy repeats the same order');
+  for (const c of shown) {
+    assert.ok(existsSync(new URL(`../images/work/${slug(c)}.webp`, import.meta.url)), slug(c));
+    assert.match(c, /<p class="work-name">[A-Z][a-z]+<span>for [^<]+<\/span><\/p>/, 'caption names the audience');
+    assert.match(c, /<a class="work-story" href="#design" data-story="(pm|law|auto|pt)">See the story<\/a>/);
+  }
+  for (const c of hidden) assert.match(c, /tabindex="-1"/, 'hidden copy links are out of the tab order');
+  for (let i = 1; i < shown.length; i++) assert.notEqual(slug(shown[i]).split('-')[0], slug(shown[i - 1]).split('-')[0], 'neighbors are different businesses');
   assert.ok(!/href="https?:/.test(band));
-  assert.doesNotMatch(css, /\.work:hover \.work-row/, 'no hover pause, it sticks on touch');
+  assert.match(css, /\.work-card \{ width: 440px;/, '12 cards at 440px are wider than any common screen, so none repeats in view');
   assert.match(home, /el\.addEventListener\('pointerdown'/, 'mouse drag');
 });
 
