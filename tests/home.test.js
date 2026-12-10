@@ -421,13 +421,13 @@ test('the design section shows twelve directions in four tabs, framed, with no l
   assert.deepEqual([...order].sort((a, b) => a - b), order);
 });
 
-test('designs band: dark designs on top, light below, no look-alikes, drag and swipe, no links out', () => {
+test('designs band: mixed colors in each row, no look-alikes, drag and swipe, no links out', () => {
   const at = home.indexOf('<section class="work"');
   const band = home.slice(at, home.indexOf('</section>', at));
-  const row = (cls) => [...new Set([...band.slice(band.indexOf(cls)).split('</ul>')[0].matchAll(/src="\/images\/work\/([a-z-]+)\.webp"/g)].map((m) => m[1]))];
+  const row = (cls) => [...new Set([...band.slice(band.indexOf(cls)).split('</ul>')[0].matchAll(/src="\/images\/work\/([a-z-]+)\.webp(?:\?v=\d)?"/g)].map((m) => m[1]))];
   const top = row('work-row-a'), bottom = row('work-row-b');
-  assert.deepEqual(top, ['hartwell-push', 'oakline-map', 'stride-clinic', 'hartwell-cost']);
-  assert.deepEqual(bottom, ['oakline-front-desk', 'stride-goals', 'hartwell-voice', 'ridgeback-service', 'stride-start', 'oakline-owners']);
+  assert.deepEqual(top, ['hartwell-push', 'oakline-owners', 'hartwell-cost', 'stride-goals', 'oakline-front-desk']);
+  assert.deepEqual(bottom, ['hartwell-voice', 'ridgeback-service', 'stride-clinic', 'stride-start', 'oakline-map']);
   for (const twin of ['ridgeback-race', 'ridgeback-builds']) assert.ok(!band.includes(twin), twin + ' looks too much like Hartwell push to share the band');
   for (const s of [...top, ...bottom]) assert.ok(existsSync(new URL(`../images/work/${s}.webp`, import.meta.url)), s);
   assert.ok(!/href="https?:/.test(band));
