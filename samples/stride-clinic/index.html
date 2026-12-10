@@ -260,11 +260,11 @@ img { display: block; max-width: 100%; }
   // Every few seconds a slot changes, the way a front desk board does
   if (!calm) {
     const changes = [[2, 'Booked'], [5, '2 left'], [3, '1 left'], [5, '1 left'], [3, 'Booked'], [2, '1 left'], [3, 'Open'], [5, '3 left']];
-    let n = 0; setInterval(() => { const [i, s] = changes[n++ % changes.length]; const c = cells[i]; c.st.style.setProperty('--c', color(s)); set(c.d, s, 6); }, 3400);
+    let n = 0; setInterval(() => { if (document.documentElement.dataset.motion === 'off') return; const [i, s] = changes[n++ % changes.length]; const c = cells[i]; c.st.style.setProperty('--c', color(s)); set(c.d, s, 6); }, 3400);
   }
   const clock = document.querySelector('[data-clock]');
   const tickClock = () => { const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Boise' })); clock.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
-  tickClock(); setInterval(tickClock, 15000);
+  tickClock(); setInterval(() => { if (document.documentElement.dataset.motion === 'off') return; tickClock(); }, 15000);
 
   // Drag the contact sheet
   const tr = document.querySelector('[data-drag]'); let down = false, sx = 0, sl = 0;
@@ -277,11 +277,12 @@ img { display: block; max-width: 100%; }
   const showQ = (i) => { q = (i + qs.length) % qs.length; qs.forEach((b, k) => b.classList.toggle('on', k === q)); document.querySelector('[data-count]').textContent = String(q + 1).padStart(2, '0') + '/' + String(qs.length).padStart(2, '0'); document.querySelector('[data-prog]').style.setProperty('--w', ((q + 1) / qs.length * 100) + '%'); };
   document.querySelector('[data-prev]').addEventListener('click', () => { clearInterval(qt); showQ(q - 1); });
   document.querySelector('[data-next]').addEventListener('click', () => { clearInterval(qt); showQ(q + 1); });
-  showQ(0); if (!calm) qt = setInterval(() => showQ(q + 1), 4200);
+  showQ(0); if (!calm) qt = setInterval(() => { if (document.documentElement.dataset.motion === 'off') return; showQ(q + 1); }, 4200);
 
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.2 });
   document.querySelectorAll('.rise, [data-week]').forEach((r) => io.observe(r));
 })();
 </script>
+<script src="/js/sample-motion.js" defer></script>
 </body>
 </html>

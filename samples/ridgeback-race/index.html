@@ -204,11 +204,12 @@ img { display: block; max-width: 100%; }
   const box = document.querySelector('[data-countdown]');
   const now = new Date(); let t = new Date(now.getFullYear(), 9, 1); if (t <= now) t = new Date(now.getFullYear() + 1, 9, 1);
   const tick = () => { const ms = t - new Date(); box.querySelector('[data-d]').textContent = Math.floor(ms / 864e5); box.querySelector('[data-h]').textContent = Math.floor(ms / 36e5) % 24; box.querySelector('[data-m]').textContent = Math.floor(ms / 6e4) % 60; };
-  tick(); setInterval(tick, 30000);
+  tick(); setInterval(() => { if (document.documentElement.dataset.motion === 'off') return; tick(); }, 30000);
   // Builds counter rolls up on load
   const n = document.querySelector('[data-count]');
   if (!calm) { const to = +n.dataset.count; let t0 = 0; const step = (x) => { if (!t0) t0 = x; const p = Math.min(1, (x - t0) / 1800); n.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }; n.textContent = '0'; setTimeout(() => requestAnimationFrame(step), 1100); }
 })();
 </script>
+<script src="/js/sample-motion.js" defer></script>
 </body>
 </html>

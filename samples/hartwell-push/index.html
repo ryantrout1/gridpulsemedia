@@ -257,7 +257,7 @@ img { display: block; max-width: 100%; }
   // The against list lights one row at a time
   const rows = [...document.querySelectorAll('.against li')];
   let k = 0;
-  if (!calm) setInterval(() => { rows.forEach((r, i) => r.classList.toggle('is-lit', i === k)); k = (k + 1) % rows.length; }, 1600);
+  if (!calm) setInterval(() => { if (document.documentElement.dataset.motion === 'off') return; rows.forEach((r, i) => r.classList.toggle('is-lit', i === k)); k = (k + 1) % rows.length; }, 1600);
   // Chips are buttons, so Tab and Enter alone pick one
   const chips = [...document.querySelectorAll('.chip')];
   const pick = (v) => chips.forEach((c) => c.setAttribute('aria-pressed', c.dataset.what === v));
@@ -265,5 +265,6 @@ img { display: block; max-width: 100%; }
   document.querySelectorAll('[data-pick]').forEach((a) => a.addEventListener('click', () => pick(a.dataset.pick)));
 })();
 </script>
+<script src="/js/sample-motion.js" defer></script>
 </body>
 </html>

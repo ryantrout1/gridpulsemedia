@@ -215,7 +215,7 @@ img { display: block; max-width: 100%; }
   show('service', true);
   // In a frame, walk through the answers on its own
   let auto = null; const stop = () => clearInterval(auto);
-  if (!calm && window.self !== window.top) { const ks = Object.keys(answers); let n = 1; auto = setInterval(() => show(ks[n++ % ks.length]), 2800); }
+  if (!calm && window.self !== window.top) { const ks = Object.keys(answers); let n = 1; auto = setInterval(() => { if (document.documentElement.dataset.motion === 'off') return; show(ks[n++ % ks.length]); }, 2800); }
 
   const el = document.querySelector('[data-open]');
   const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Denver' }));
@@ -228,5 +228,6 @@ img { display: block; max-width: 100%; }
   document.querySelectorAll('.rise').forEach((r, i) => { r.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(r); });
 })();
 </script>
+<script src="/js/sample-motion.js" defer></script>
 </body>
 </html>

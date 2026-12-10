@@ -267,7 +267,7 @@ tbody tr.is-on th { box-shadow: inset 4px 0 0 var(--amber); }
     calc.addEventListener('pointerleave', () => { calc.style.transform = ''; });
   }
   // When shown inside a frame, walk through the levels on its own
-  if (!calm && window.self !== window.top) { const order = [2, 6, 12, 26]; let n = 0; setInterval(() => { state.weeks = order[n++ % order.length]; update(); }, 2600); }
+  if (!calm && window.self !== window.top) { const order = [2, 6, 12, 26]; let n = 0; setInterval(() => { if (document.documentElement.dataset.motion === 'off') return; state.weeks = order[n++ % order.length]; update(); }, 2600); }
 
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.15 });
   document.querySelectorAll('.rise').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el); });
@@ -275,5 +275,6 @@ tbody tr.is-on th { box-shadow: inset 4px 0 0 var(--amber); }
   if (!calm) addEventListener('scroll', () => { const r = img.parentElement.getBoundingClientRect(); const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; img.style.transform = `translateY(${p * -8}%)`; }, { passive: true });
 })();
 </script>
+<script src="/js/sample-motion.js" defer></script>
 </body>
 </html>

@@ -244,8 +244,9 @@ p { margin: 0; }
     update();
   });
   update();
-  if (!calm) { const seq = [['knee', 'sport', 'sport'], ['shoulder', 'surgery', 'daily'], ['back', 'work', 'work'], ['hip', 'fall', 'daily'], ['back', 'pain', 'pain']]; let n = 0; setTimeout(() => { auto = setInterval(() => { [s.where, s.what, s.goal] = seq[n++ % seq.length]; update(); }, 2800); }, 2400); }
+  if (!calm) { const seq = [['knee', 'sport', 'sport'], ['shoulder', 'surgery', 'daily'], ['back', 'work', 'work'], ['hip', 'fall', 'daily'], ['back', 'pain', 'pain']]; let n = 0; setTimeout(() => { auto = setInterval(() => { if (document.documentElement.dataset.motion === 'off') return; [s.where, s.what, s.goal] = seq[n++ % seq.length]; update(); }, 2800); }, 2400); }
 })();
 </script>
+<script src="/js/sample-motion.js" defer></script>
 </body>
 </html>

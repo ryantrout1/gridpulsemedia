@@ -222,7 +222,7 @@ img { display: block; max-width: 100%; }
   if (calm) typed.textContent = '“tell us”';
   else {
     let n = 0;
-    const run = () => { const [word, key] = lines[n % lines.length]; let i = 0; typed.textContent = ''; const t = setInterval(() => { i++; typed.textContent = '“' + word.slice(0, i) + (i === word.length ? '”' : ''); if (i === word.length) { clearInterval(t); flash(key); n++; setTimeout(run, 2200); } }, 110); };
+    const run = () => { if (document.documentElement.dataset.motion === 'off') { setTimeout(run, 1000); return; } const [word, key] = lines[n % lines.length]; let i = 0; typed.textContent = ''; const t = setInterval(() => { i++; typed.textContent = '“' + word.slice(0, i) + (i === word.length ? '”' : ''); if (i === word.length) { clearInterval(t); flash(key); n++; setTimeout(run, 2200); } }, 110); };
     setTimeout(run, 1200);
   }
 
@@ -289,5 +289,6 @@ img { display: block; max-width: 100%; }
   });
 })();
 </script>
+<script src="/js/sample-motion.js" defer></script>
 </body>
 </html>

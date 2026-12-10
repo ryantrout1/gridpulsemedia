@@ -182,10 +182,11 @@ img { display: block; max-width: 100%; }
   let cur = 0, auto = null;
   btns.forEach((b, i) => { b.addEventListener('click', () => { cur = i; show(i); clearInterval(auto); }); b.addEventListener('mouseenter', () => { if (matchMedia('(hover: hover)').matches) { cur = i; show(i); clearInterval(auto); } }); });
   show(0);
-  if (!calm) auto = setInterval(() => { cur = (cur + 1) % goals.length; show(cur); }, 3200);
+  if (!calm) auto = setInterval(() => { if (document.documentElement.dataset.motion === 'off') return; cur = (cur + 1) % goals.length; show(cur); }, 3200);
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.2 });
   document.querySelectorAll('.rise, [data-steps]').forEach((r, i) => { r.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(r); });
 })();
 </script>
+<script src="/js/sample-motion.js" defer></script>
 </body>
 </html>
