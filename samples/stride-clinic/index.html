@@ -129,6 +129,15 @@ img { display: block; max-width: 100%; }
 @media (max-width: 64rem) { .hero, .split, .visit .wrap { grid-template-columns: minmax(0, 1fr); } .hero__copy { border-right: 0; border-bottom: 2px solid var(--rule); padding-right: 0; } .split > div:first-child { border-right: 0; border-bottom: 2px solid var(--rule); padding-right: 0; } .split > div:last-child { padding-left: 0; } .week { overflow-x: auto; grid-template-columns: 7ch repeat(6, minmax(120px, 1fr)); } }
 @media (max-width: 40rem) { .bar nav { display: none; } .bar .wrap { grid-template-columns: auto 1fr; } .mark { justify-self: start; } .colh, .row { grid-template-columns: 5ch minmax(0, 1fr) 7ch; } .colh span:nth-child(3), .row .who { display: none; } .meta { grid-template-columns: repeat(2, auto); } .board { margin-inline: calc(-1 * clamp(16px, 3vw, 40px)); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rise { opacity: 1; transform: none; } .hero h1 .hl { background-size: 100% 100%; } }
+/* Accessibility pass (Dec 10 2026): WCAG 2.2 AA fixes */
+:root { --muted: #5c5b55; }
+.colh { color: #8a8981; }
+.foot { color: #8c8b84; }
+.frame figcaption { background: rgba(0,0,0,.72); }
+.sheet__track:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.sheet__hint .steps { display: flex; gap: 8px; }
+.sheet__hint button { min-width: 44px; min-height: 44px; padding: 0; font: inherit; font-size: 1.1rem; color: var(--ink); background: transparent; border: 1.5px solid var(--ink); border-radius: 0; cursor: pointer; }
+.sheet__hint button:hover { background: var(--ink); color: var(--paper); }
 </style>
 </head>
 <body>
@@ -164,7 +173,7 @@ img { display: block; max-width: 100%; }
   </section>
 
   <section class="sheet" aria-label="Inside the clinic">
-    <div class="sheet__track" data-drag>
+    <div class="sheet__track" data-drag tabindex="0" role="region" aria-label="Photos from inside the clinic. Use the arrow keys or the buttons to scroll.">
       <figure class="frame"><img src="https://images.unsplash.com/photo-1649751361457-01d3a696c7e6?auto=format&fit=crop&w=700&h=930&q=70" alt="A therapist checking a patient's knee"><figcaption class="mono"><span>Knee assessment</span><b>01</b></figcaption></figure>
       <figure class="frame"><img src="https://images.unsplash.com/photo-1645005512968-0c1fe99f0093?auto=format&fit=crop&w=700&h=930&q=70" alt="A therapist working on a patient's shoulder" loading="lazy"><figcaption class="mono"><span>Shoulder work</span><b>02</b></figcaption></figure>
       <figure class="frame"><img src="https://images.unsplash.com/photo-1540205895360-4ad4cffb3aa8?auto=format&fit=crop&w=700&h=930&q=70" alt="A therapist pressing on a man's back as he kneels on a towel" loading="lazy"><figcaption class="mono"><span>Back mobility</span><b>03</b></figcaption></figure>
@@ -172,7 +181,7 @@ img { display: block; max-width: 100%; }
       <figure class="frame"><img src="https://images.unsplash.com/photo-1773227055624-07b515ba87c5?auto=format&fit=crop&w=700&h=930&q=70" alt="A therapist walking beside an older woman with a walker" loading="lazy"><figcaption class="mono"><span>Balance, 60 and over</span><b>05</b></figcaption></figure>
       <figure class="frame"><img src="https://images.unsplash.com/photo-1772122028843-9139d23af4fb?auto=format&fit=crop&w=700&h=930&q=70" alt="A therapist using an ultrasound device on a patient's arm" loading="lazy"><figcaption class="mono"><span>Elbow and wrist</span><b>06</b></figcaption></figure>
     </div>
-    <div class="wrap sheet__hint mono"><span>Inside the clinic, 1220 W Main</span><span>Drag &rarr;</span></div>
+    <div class="wrap sheet__hint mono"><span>Inside the clinic, 1220 W Main</span><span class="steps"><button type="button" data-sheet="-1" aria-label="Scroll the photos back">&larr;</button><button type="button" data-sheet="1" aria-label="Scroll the photos forward">&rarr;</button></span></div>
   </section>
 
   <section class="sect" id="week" aria-labelledby="week-title">
@@ -271,6 +280,7 @@ img { display: block; max-width: 100%; }
   tr.addEventListener('pointerdown', (e) => { down = true; sx = e.clientX; sl = tr.scrollLeft; tr.style.scrollSnapType = 'none'; tr.setPointerCapture(e.pointerId); });
   tr.addEventListener('pointermove', (e) => { if (down) tr.scrollLeft = sl - (e.clientX - sx); });
   tr.addEventListener('pointerup', () => { down = false; tr.style.scrollSnapType = ''; });
+  document.querySelectorAll('[data-sheet]').forEach((b) => b.addEventListener('click', () => { const f = tr.querySelector('.frame'); tr.scrollBy({ left: +b.dataset.sheet * (f ? f.offsetWidth + 2 : 300), behavior: calm ? 'auto' : 'smooth' }); }));
 
   // Notes, one at a time
   const qs = [...document.querySelectorAll('[data-quotes] blockquote')]; let q = 0, qt = null;

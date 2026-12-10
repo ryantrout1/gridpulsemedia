@@ -104,6 +104,8 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rise { opacity: 1; transform: none; } }
 /* Color pass (Dec 9 2026): this direction gets its own ground, not black or white */
 :root { --paper: #EBA071; --tag: #F5CBA8; --rule: #C97F55; --muted: #4D2F1C; --ink-2: #2A1F18; }
+/* Accessibility pass (Dec 10 2026): WCAG 2.2 AA fixes */
+.mark span { color: var(--ink); }
 </style>
 </head>
 <body>

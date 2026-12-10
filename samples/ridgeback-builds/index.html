@@ -171,6 +171,8 @@ img { display: block; max-width: 100%; }
 @media (max-width: 64rem) { .cover__in, .grid2, .grid2--flip { grid-template-columns: minmax(0, 1fr); gap: 36px; } .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 40rem) { .hdr nav a.nl, .mark span { display: none; } .cl { display: none; } .cs { display: inline; } .slip { grid-template-columns: repeat(2, 1fr); } .cover__in { padding-top: 110px; } .tires { gap: 22px; } .receipt__f { flex-direction: column; align-items: flex-start; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rev { opacity: 1; transform: none; } .dyno .draw { stroke-dashoffset: 0; } .dyno .area, .dyno .peak { opacity: 1; } .frame img { transform: none; } }
+/* Accessibility pass (Dec 10 2026): WCAG 2.2 AA fixes */
+.compare:has(input:focus-visible) .handle::after { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 7px var(--void); }
 </style>
 </head>
 <body>

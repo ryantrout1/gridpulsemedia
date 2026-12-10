@@ -120,6 +120,9 @@ tbody tr.is-on th { box-shadow: inset 4px 0 0 var(--amber); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rise { opacity: 1; transform: none; } }
 /* Color pass (Dec 9 2026): this direction gets its own ground, not black or white */
 :root { --navy: #4A1420; --navy-2: #5E1D2B; }
+/* Accessibility pass (Dec 10 2026): WCAG 2.2 AA fixes */
+:root { --muted: #5a6378; }
+.cover .num { color: #8a5a12; }
 </style>
 </head>
 <body>

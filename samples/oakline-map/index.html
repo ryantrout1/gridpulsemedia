@@ -49,10 +49,14 @@ h1 { font-family: "Marcellus", serif; font-weight: 400; font-size: clamp(46px, 6
 @media (max-width: 600px) { .card img { display: none; } .card { padding: 8px 12px; font-size: 12px; gap: 0; } }
 @media (max-width: 860px) { .bar nav a:not(.btn) { display: none; } .pin.far { display: none; } .world::after { background: linear-gradient(180deg, rgba(10,18,16,.2), rgba(10,18,16,.6)); } }
 @media (prefers-reduced-motion: reduce) { .photo, h1, .lead, .actions, .pin, .path path, .dot, .walk { animation: none; } }
+/* Accessibility pass (Dec 10 2026): WCAG 2.2 AA fixes */
+.bar { background: linear-gradient(180deg, rgba(10,18,16,.8) 0%, rgba(10,18,16,.55) 70%, rgba(10,18,16,0) 100%); }
+@media (max-width: 480px) { .card { white-space: normal; max-width: 38vw; } }
 </style>
 </head>
 <body>
 <p class="sample-tag">Sample design. Business and places made up.</p>
+<main>
 <section class="hero" aria-labelledby="hero-title">
   <div class="world">
     <img class="photo" src="https://images.unsplash.com/photo-1762944082182-26d4be85cc82?auto=format&fit=crop&w=2000&q=65" alt="" width="2000" height="1333">
@@ -70,6 +74,7 @@ h1 { font-family: "Marcellus", serif; font-weight: 400; font-size: clamp(46px, 6
   </div>
   <p class="walk"><b>2 min</b> walk from Mill Street Lofts to the river trail</p>
 </section>
+</main>
 <script src="/js/sample-motion.js" defer></script>
 </body>
 </html>

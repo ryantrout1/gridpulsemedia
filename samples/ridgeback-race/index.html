@@ -105,6 +105,10 @@ img { display: block; max-width: 100%; }
 @media (max-width: 64rem) { .racer, .season, .call .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; } .board ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } .board li:last-child { grid-column: 1 / -1; min-height: 0; } .speed { display: none; } .shot { aspect-ratio: 16 / 11; } }
 @media (max-width: 40rem) { .board ol { grid-template-columns: minmax(0, 1fr); } .board li { min-height: 0; } .board li:last-child { grid-column: auto; } .results li { grid-template-columns: minmax(0, 1fr); gap: 4px; } .count div { min-width: 0; flex: 1; } .bar .btn { min-height: 44px; padding: 0 16px; font-size: 1rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rise { opacity: 1; transform: none; } .shot img { transform: none; } }
+/* Accessibility pass (Dec 10 2026): WCAG 2.2 AA fixes */
+.mark span { color: #c01d14; }
+.poster h1 .ln:last-child > span { color: var(--red-2); }
+.poster::before { background: linear-gradient(90deg, rgba(12,12,11,.92) 0%, rgba(12,12,11,.75) 50%, rgba(12,12,11,.15) 100%), linear-gradient(0deg, rgba(12,12,11,.9) 0%, transparent 45%); }
 </style>
 </head>
 <body>

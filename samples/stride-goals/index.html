@@ -45,8 +45,8 @@ img { display: block; max-width: 100%; }
 .goal .tick { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--rule); transition: background .3s, border-color .3s, transform .45s var(--ease); }
 .goal .tick svg { width: 20px; height: 20px; stroke: var(--ink); transition: stroke .3s; }
 .goal:hover { padding-left: 12px; }
-.goal[aria-selected="true"] { color: var(--cobalt); padding-left: 12px; }
-.goal[aria-selected="true"] .tick { background: var(--lime); border-color: var(--lime); transform: rotate(-45deg); }
+.goal[aria-pressed="true"] { color: var(--cobalt); padding-left: 12px; }
+.goal[aria-pressed="true"] .tick { background: var(--lime); border-color: var(--lime); transform: rotate(-45deg); }
 .lead { margin-top: 26px; max-width: 46ch; font-size: 1.125rem; animation: in .8s .6s var(--ease) both; }
 
 .stage { position: sticky; top: 24px; animation: in 1s .2s var(--ease) both; }
@@ -98,6 +98,8 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rise { opacity: 1; transform: none; } }
 /* Color pass (Dec 9 2026): this direction gets its own ground, not black or white */
 :root { --paper: #FFD6C2; --card: #FFF6F1; --rule: #EDB49A; --muted: #5A4038; }
+/* Accessibility pass (Dec 10 2026): WCAG 2.2 AA fixes */
+.ask { color: var(--cobalt-2); }
 </style>
 </head>
 <body>
@@ -113,12 +115,12 @@ img { display: block; max-width: 100%; }
   <section class="wrap hero" aria-labelledby="hero-title">
     <div>
       <h1 id="hero-title" class="ask">What do you want to do again?</h1>
-      <ul class="goals" role="tablist" aria-label="Pick a goal">
-        <li style="--i:0"><button type="button" class="goal" role="tab" aria-selected="true" data-g="0">Run again.<span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></li>
-        <li style="--i:1"><button type="button" class="goal" role="tab" aria-selected="false" data-g="1">Lift the grandkids.<span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></li>
-        <li style="--i:2"><button type="button" class="goal" role="tab" aria-selected="false" data-g="2">Play 18 holes.<span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></li>
-        <li style="--i:3"><button type="button" class="goal" role="tab" aria-selected="false" data-g="3">Walk without pain.<span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></li>
-        <li style="--i:4"><button type="button" class="goal" role="tab" aria-selected="false" data-g="4">Get back to work.<span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></li>
+      <ul class="goals" aria-label="Pick a goal">
+        <li style="--i:0"><button type="button" class="goal" aria-pressed="true" data-g="0">Run again.<span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></li>
+        <li style="--i:1"><button type="button" class="goal" aria-pressed="false" data-g="1">Lift the grandkids.<span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></li>
+        <li style="--i:2"><button type="button" class="goal" aria-pressed="false" data-g="2">Play 18 holes.<span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></li>
+        <li style="--i:3"><button type="button" class="goal" aria-pressed="false" data-g="3">Walk without pain.<span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></li>
+        <li style="--i:4"><button type="button" class="goal" aria-pressed="false" data-g="4">Get back to work.<span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></li>
       </ul>
       <p class="lead">Physical therapy in Boise for knees, backs, shoulders and everything after surgery. Tell us the goal, and we build every visit around it.</p>
     </div>
@@ -176,7 +178,7 @@ img { display: block; max-width: 100%; }
   const show = (i) => {
     const g = goals[i];
     imgs.forEach((im, k) => im.classList.toggle('on', k === i));
-    btns.forEach((b, k) => b.setAttribute('aria-selected', k === i));
+    btns.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
     plan.innerHTML = '<div class="plan__top"><span>Typical plan</span><span>' + g.weeks + ' weeks · 2 visits a week</span></div><b>' + g.title + '</b><div class="weeks">' + Array.from({ length: 8 }, (_, k) => '<i class="' + (k < g.weeks ? 'on' : '') + '" style="--i:' + k + '"></i>').join('') + '</div><p>' + g.note + '</p>';
   };
   let cur = 0, auto = null;
