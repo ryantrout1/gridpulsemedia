@@ -19,7 +19,7 @@ const section = (open) => {
 test('the hero is one message: the outcome headline, the why line under it, no rotating slides', () => {
   const hero = section('<section class="hero"');
   assert.match(hero, /data-sc-act="pin"/, 'the hero is a pinned scroll act');
-  assert.deepEqual([...hero.matchAll(/<img class="hb-shot" style="--k:\d" src="\/images\/work\/([a-z-]+)\.webp/g)].map((m) => m[1]), ['oakline-front-desk', 'hartwell-cost', 'ridgeback-service', 'stride-goals'], 'four directions, each its own color and look');
+  assert.deepEqual([...hero.matchAll(/<img class="hb-shot" style="--k:\d" src="\/images\/work\/([a-z-]+)\.webp/g)].map((m) => m[1]), ['oakline-map', 'hartwell-cost', 'stride-clinic'], 'three directions, each its own color and look (Ryan, Dec 10 2026)');
   assert.doesNotMatch(home, /data-slide|hero-dot|aria-roledescription="carousel"|\[data-slide\]/);
   assert.match(hero, /<h1>More calls, more bookings, fuller slow days\.<\/h1>/);
   assert.match(hero, /<p class="lede">Good businesses shouldn't disappear because marketing is hard\. Tell us which one you want most, and we build your website, Google profile and posts around it\.<\/p>/);
@@ -386,7 +386,7 @@ test('early numbers say why there is no client list and offer an introduction', 
 // a labeled sample for the made-up Willow Salon and Spa, the goal picker is real buttons, and no client is named.
 test('design D hero shows labeled samples, real goal buttons, and no client names', () => {
   const hero = section('<section class="hero"');
-  assert.match(hero, /<div class="hero-build" role="img" aria-label="Four website designs we proposed to real clients, with names changed, plus a sample post, Google profile and weekly note for a made-up salon">/);
+  assert.match(hero, /<div class="hero-build" role="img" aria-label="Three website designs we proposed to real clients, with names changed, each with a sample post, Google profile and weekly note for that business">/);
   const tell = section('<section class="section tell-band"');
   assert.equal((tell.match(/<button type="button" class="goal/g) || []).length, 4);
   assert.match(home, /b\.setAttribute\('aria-pressed', on \? 'true' : 'false'\)/);
@@ -442,4 +442,20 @@ test('phone first: nothing pinned on phones, long parts fold, the check stays on
   assert.match(css, /\.js section:not\(\.m-open\) \.m-fold \{ display: none; \}/);
   assert.match(home, /<a class="m-bar" href="\/check\/">Free online check/);
   assert.ok(home.indexOf('ScrollCraft.mount') > home.indexOf("removeAttribute('data-sc-act')"), 'pins are stripped before the engine mounts');
+});
+
+// Ryan, Dec 10 2026: the post, Google profile and weekly note around the hero belong to the design behind them.
+test('each hero design has its own post, Google profile and weekly note, named for that business', () => {
+  const hero = section('<section class="hero"');
+  const urls = [...hero.matchAll(/<span style="--k:(\d)">([a-z]+\.com)<\/span>/g)].map((m) => m[2]);
+  assert.deepEqual(urls, ['oaklineresidential.com', 'hartwellinjurylaw.com', 'stridept.com']);
+  for (const k of [0, 1, 2]) {
+    assert.match(hero, new RegExp(`<div class="hp-v" style="--k:${k}">`), `post ${k}`);
+    assert.equal((hero.match(new RegExp(`<div class="hb-v" style="--k:${k}">`, 'g')) || []).length, 2, `Google and note ${k}`);
+  }
+  assert.match(hero, /<strong>Oakline Residential<\/strong>/);
+  assert.match(hero, /<strong>Hartwell Injury Law<\/strong>/);
+  assert.match(hero, /<strong>Stride Physical Therapy<\/strong>/);
+  assert.doesNotMatch(hero, /Willow|--k:3/);
+  assert.match(css, /\.hp-v\[style\*="--k:2"\], \.hb-v\[style\*="--k:2"\] \{ opacity: clamp\(0, \(var\(--r2\) - 0\.5\) \* 12, 1\); \}/);
 });

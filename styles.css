@@ -1247,9 +1247,8 @@ h1, h2 { font-weight: 700; letter-spacing: -0.035em; }
 
 .hero-build {
   --p: var(--sc-p, 0);
-  --r1: clamp(0, (var(--p) - 0.14) / 0.16, 1);
-  --r2: clamp(0, (var(--p) - 0.42) / 0.16, 1);
-  --r3: clamp(0, (var(--p) - 0.70) / 0.16, 1);
+  --r1: clamp(0, (var(--p) - 0.22) / 0.16, 1);
+  --r2: clamp(0, (var(--p) - 0.60) / 0.16, 1);
   position: relative; min-width: 0; padding: 26px 22px 34px 30px;
 }
 .hb-browser { position: relative; z-index: 1; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 2px 4px rgba(15, 29, 23, 0.06), 0 30px 70px -20px rgba(15, 29, 23, 0.32); animation: hb-in 1s var(--sc-ease-out) 0.1s both; }
@@ -1264,11 +1263,17 @@ h1, h2 { font-weight: 700; letter-spacing: -0.035em; }
 @keyframes hb-wipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 .hb-shot[style*="--k:1"] { clip-path: inset(0 0 calc((1 - var(--r1)) * 100%) 0); transform: scale(calc(1.06 - 0.06 * var(--r1))); }
 .hb-shot[style*="--k:2"] { clip-path: inset(0 0 calc((1 - var(--r2)) * 100%) 0); transform: scale(calc(1.06 - 0.06 * var(--r2))); }
-.hb-shot[style*="--k:3"] { clip-path: inset(0 0 calc((1 - var(--r3)) * 100%) 0); transform: scale(calc(1.06 - 0.06 * var(--r3))); }
-.hb-url span[style*="--k:0"], .hb-cap span[style*="--k:0"] { opacity: clamp(0, (0.5 - var(--r1)) * 12, 1); }
-.hb-url span[style*="--k:1"], .hb-cap span[style*="--k:1"] { opacity: calc(clamp(0, (var(--r1) - 0.5) * 12, 1) * clamp(0, (0.5 - var(--r2)) * 12, 1)); }
-.hb-url span[style*="--k:2"], .hb-cap span[style*="--k:2"] { opacity: calc(clamp(0, (var(--r2) - 0.5) * 12, 1) * clamp(0, (0.5 - var(--r3)) * 12, 1)); }
-.hb-url span[style*="--k:3"], .hb-cap span[style*="--k:3"] { opacity: clamp(0, (var(--r3) - 0.5) * 12, 1); }
+/* Each design's post, Google profile and weekly note change with it (Ryan, Dec 10 2026): three designs, three sets. */
+.hb-url span[style*="--k:0"], .hb-cap span[style*="--k:0"], .hp-v[style*="--k:0"], .hb-v[style*="--k:0"] { opacity: clamp(0, (0.5 - var(--r1)) * 12, 1); }
+.hb-url span[style*="--k:1"], .hb-cap span[style*="--k:1"], .hp-v[style*="--k:1"], .hb-v[style*="--k:1"] { opacity: calc(clamp(0, (var(--r1) - 0.5) * 12, 1) * clamp(0, (0.5 - var(--r2)) * 12, 1)); }
+.hb-url span[style*="--k:2"], .hb-cap span[style*="--k:2"], .hp-v[style*="--k:2"], .hb-v[style*="--k:2"] { opacity: clamp(0, (var(--r2) - 0.5) * 12, 1); }
+.hb-phone .hp-screen, .hb-google, .hb-note { display: grid; }
+.hp-v, .hb-v { grid-area: 1 / 1; display: flex; flex-direction: column; min-width: 0; }
+.hb-v { gap: 6px; }
+.hp-v[style*="--k:0"] .hp-post { background: #23342B; }
+.hp-v[style*="--k:1"] .hp-post { background: #3E1A1E; }
+.hp-v[style*="--k:2"] .hp-post { background: #111111; }
+.hp-v[style*="--k:2"] .hp-post small { color: #F5D90A; }
 
 /* The blank page that becomes a site on load */
 .hb-wire { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 28px 1fr; gap: 14px 22px; padding: 18px 22px; }
@@ -1294,12 +1299,12 @@ h1, h2 { font-weight: 700; letter-spacing: -0.035em; }
 .hb-phone .hp-post { height: 118px; background: #3B2430; padding: 14px; }
 .hb-phone .hp-post strong { font-size: 17px; }
 .hb-phone .hp-foot { padding: 10px 12px 12px; font-size: 12px; }
-.hb-google, .hb-note { display: flex; flex-direction: column; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: 0 2px 4px rgba(15, 29, 23, 0.06), 0 22px 44px -14px rgba(15, 29, 23, 0.3); }
+.hb-google, .hb-note { gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: 0 2px 4px rgba(15, 29, 23, 0.06), 0 22px 44px -14px rgba(15, 29, 23, 0.3); }
 .hb-google { right: -10px; top: -14px; width: 206px; animation: hb-pop 0.9s var(--sc-ease-out) 1.35s both; }
-.hb-google > *, .hb-note > * { animation: none; }
+.hb-google > *, .hb-note > *, .hb-v > * { animation: none; }
 .hb-google small, .hb-note small { font-size: 12px; font-weight: 700; color: var(--muted); }
 .hb-google strong { font-family: var(--display); font-weight: 700; font-size: 19px; line-height: 1.05; }
-.hb-google span { display: flex; align-items: center; gap: 6px; }
+.hb-google .hb-v > span { display: flex; align-items: center; gap: 6px; }
 .hb-note { right: -12px; bottom: -6px; width: 222px; animation: hb-pop 0.9s var(--sc-ease-out) 1.5s both; }
 .hb-note .hp-row strong { font-size: 24px; }
 .hb-note .hp-bars { height: 40px; }
