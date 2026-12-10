@@ -107,6 +107,8 @@ img { display: block; max-width: 100%; }
 @media (max-width: 64rem) { .hero__grid, .form { grid-template-columns: minmax(0, 1fr); } .photo { aspect-ratio: 16 / 10; } .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 40rem) { .big4, .qa, .facts { grid-template-columns: minmax(0, 1fr); } .tools .tool { padding: 0 12px; font-size: .9375rem; } .mark { font-size: 1.2rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rise { opacity: 1; transform: none; } }
+/* Color pass (Dec 9 2026): this direction gets its own ground, not black or white */
+:root { --paper: #E4DAF5; --card: #FBF8FF; --rule: #C3B2E3; --muted: #4A4160; }
 </style>
 </head>
 <body>

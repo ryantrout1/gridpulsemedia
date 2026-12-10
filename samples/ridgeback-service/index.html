@@ -102,6 +102,8 @@ img { display: block; max-width: 100%; }
 @media (max-width: 64rem) { .counter, .handoff__grid, .request__grid { grid-template-columns: minmax(0, 1fr); gap: 36px; } .stage { position: static; } }
 @media (max-width: 40rem) { .cl, .mark span { display: none; } .cs { display: inline; } .open { display: none; } .two { grid-template-columns: minmax(0, 1fr); } .form { padding: 20px; } .prices th, .prices td { padding: 12px 14px; } .tag { padding: 22px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rise { opacity: 1; transform: none; } }
+/* Color pass (Dec 9 2026): this direction gets its own ground, not black or white */
+:root { --paper: #EBA071; --tag: #F5CBA8; --rule: #C97F55; --muted: #4D2F1C; --ink-2: #2A1F18; }
 </style>
 </head>
 <body>
