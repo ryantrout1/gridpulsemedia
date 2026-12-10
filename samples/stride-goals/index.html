@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Stride Physical Therapy | Sample design by Grid Pulse Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root { --paper: #f3f0e9; --card: #fffdf8; --ink: #111214; --ink-2: #3a3d42; --muted: #6d7076; --rule: #dcd7cc; --cobalt: #2a4bff; --cobalt-2: #1a36d9; --lime: #d6f25c; --display: "Bricolage Grotesque", system-ui, sans-serif; --body: "Inter", system-ui, sans-serif; --ease: cubic-bezier(.16,1,.3,1); }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink-2); font: 400 1.0625rem/1.6 var(--body); overflow-x: clip; }
+:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 800; color: var(--ink); letter-spacing: -0.035em; line-height: .95; text-wrap: balance; }
+p { margin: 0; }
+img { display: block; max-width: 100%; }
+.wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 56px); }
+.sample-tag { position: relative; z-index: 60; display: block; margin: 0; padding: 7px 16px; text-align: center; font: 600 12px/1.3 system-ui, sans-serif; background: var(--ink); color: #fff; }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 999px; background: var(--cobalt); color: #fff; font: 600 1rem/1 var(--body); text-decoration: none; transition: background .2s, transform .25s var(--ease); }
+.btn:hover { background: var(--cobalt-2); transform: translateY(-2px); }
+.btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn--ghost:hover { background: var(--ink); color: #fff; }
+.cs { display: none; }
+
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 80px; }
+.mark { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font: 800 1.375rem/1 var(--display); letter-spacing: -0.03em; }
+.mark i { width: 28px; height: 28px; border-radius: 50%; background: conic-gradient(from 200deg, var(--cobalt), var(--lime), var(--cobalt)); animation: spin 8s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+.bar nav { display: flex; align-items: center; gap: 26px; }
+.bar nav a.nl { color: var(--ink); font-weight: 500; text-decoration: none; }
+.bar nav a.nl:hover { color: var(--cobalt); }
+.bar .btn { min-height: 44px; padding: 0 18px; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 64px); padding-block: 28px 80px; align-items: start; }
+.ask { font: 600 1rem/1 var(--body); color: var(--cobalt); display: flex; align-items: center; gap: 10px; animation: in .8s var(--ease) both; }
+.ask::before { content: ""; width: 28px; height: 2px; background: currentColor; }
+@keyframes in { from { opacity: 0; transform: translateY(16px); } }
+.goals { list-style: none; margin: 18px 0 0; padding: 0; border-top: 2px solid var(--ink); }
+.goals li { border-bottom: 1px solid var(--rule); animation: in .8s var(--ease) both; animation-delay: calc(var(--i) * 80ms + 120ms); }
+.goal { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 10px 0; border: 0; background: none; color: var(--ink); font: 800 clamp(2.4rem, 1rem + 4.2vw, 5.4rem)/1 var(--display); letter-spacing: -0.045em; text-align: left; cursor: pointer; transition: color .3s, padding .45s var(--ease); }
+.goal .tick { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--rule); transition: background .3s, border-color .3s, transform .45s var(--ease); }
+.goal .tick svg { width: 20px; height: 20px; stroke: var(--ink); transition: stroke .3s; }
+.goal:hover { padding-left: 12px; }
+.goal[aria-selected="true"] { color: var(--cobalt); padding-left: 12px; }
+.goal[aria-selected="true"] .tick { background: var(--lime); border-color: var(--lime); transform: rotate(-45deg); }
+.lead { margin-top: 26px; max-width: 46ch; font-size: 1.125rem; animation: in .8s .6s var(--ease) both; }
+
+.stage { position: sticky; top: 24px; animation: in 1s .2s var(--ease) both; }
+.photo { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; background: #d9d4c8; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity .8s var(--ease), transform 1.6s var(--ease); }
+.photo img.on { opacity: 1; transform: scale(1); }
+.plan { position: absolute; left: 16px; right: 16px; bottom: 16px; padding: 18px 20px; border-radius: 20px; background: rgba(255,253,248,.86); backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 20px 40px -24px rgba(0,0,0,.5); }
+.plan__top { display: flex; justify-content: space-between; gap: 12px; font-size: .8125rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.plan b { display: block; margin-top: 6px; font: 800 1.5rem/1.1 var(--display); color: var(--ink); letter-spacing: -0.02em; }
+.weeks { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-top: 14px; }
+.weeks i { height: 8px; border-radius: 4px; background: #e2ded4; transform-origin: left; }
+.weeks i.on { background: var(--cobalt); animation: fill .5s var(--ease) both; animation-delay: calc(var(--i) * 70ms); }
+@keyframes fill { from { transform: scaleX(0); } }
+.plan p { margin-top: 10px; font-size: .9375rem; color: var(--ink-2); }
+
+.sect { padding-block: clamp(80px, 9vw, 120px); }
+.sect h2 { font-size: clamp(2.4rem, 1rem + 3.6vw, 4.4rem); }
+.how { background: var(--ink); color: #c9ccd2; }
+.how h2 { color: #fff; }
+.how h2 em { font-style: normal; color: var(--lime); }
+.steps { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; position: relative; }
+.steps::before { content: ""; position: absolute; left: 0; right: 0; top: 23px; height: 2px; background: #2b2e33; }
+.steps::after { content: ""; position: absolute; left: 0; top: 23px; height: 2px; width: 100%; background: var(--lime); transform: scaleX(0); transform-origin: left; transition: transform 1.6s var(--ease); }
+.steps.in::after { transform: none; }
+.steps li { position: relative; display: grid; gap: 10px; align-content: start; }
+.steps .n { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--ink); border: 2px solid var(--lime); color: var(--lime); font: 800 1.125rem var(--display); }
+.steps b { margin-top: 10px; color: #fff; font: 800 1.75rem/1.05 var(--display); letter-spacing: -0.02em; }
+
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 48px; }
+.fact { padding: 26px; border-radius: 24px; background: var(--card); border: 1px solid var(--rule); transition: transform .4s var(--ease), box-shadow .4s; }
+.fact:hover { transform: translateY(-6px); box-shadow: 0 30px 50px -36px rgba(17,18,20,.5); }
+.fact b { display: block; font: 800 2.8rem/1 var(--display); color: var(--ink); letter-spacing: -0.04em; }
+.fact b span { color: var(--cobalt); }
+.fact p { margin-top: 10px; color: var(--muted); font-size: .9375rem; }
+
+.cta { position: relative; overflow: hidden; margin: 0 clamp(20px, 4vw, 56px) clamp(56px, 6vw, 80px); border-radius: 36px; background: var(--cobalt); color: #dfe5ff; }
+.cta .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: end; padding-block: 72px; }
+.cta h2 { color: #fff; font-size: clamp(2.6rem, 1rem + 4vw, 5rem); }
+.cta p { margin-top: 16px; max-width: 40ch; font-size: 1.125rem; }
+.cta .btn { background: var(--lime); color: var(--ink); }
+.cta .btn:hover { background: #e6ff7a; }
+.cta .ring { position: absolute; right: -120px; top: -160px; width: 520px; height: 520px; border-radius: 50%; border: 60px solid rgba(214,242,92,.18); animation: spin 30s linear infinite; }
+.cta .ring::after { content: ""; position: absolute; top: -40px; left: 50%; width: 30px; height: 30px; border-radius: 50%; background: var(--lime); }
+.foot { padding-block: 32px; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9375rem; }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.rise { opacity: 0; transform: translateY(28px); transition: opacity .8s, transform .9s var(--ease); }
+.rise.in { opacity: 1; transform: none; }
+@media (max-width: 64rem) { .hero, .cta .wrap { grid-template-columns: minmax(0, 1fr); } .stage { position: relative; top: 0; order: -1; } .photo { aspect-ratio: 16 / 11; } .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .bar nav a.nl, .cl { display: none; } .cs { display: inline; } .steps { grid-template-columns: minmax(0, 1fr); gap: 28px; } .steps::before, .steps::after { display: none; } .goal .tick { width: 38px; height: 38px; } .facts { grid-template-columns: minmax(0, 1fr); } .cta { border-radius: 24px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rise { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<p class="sample-tag">Sample design. Business and details made up.</p>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top"><i aria-hidden="true"></i>Stride</a>
+    <nav aria-label="Main"><a class="nl" href="#how">How it works</a><a class="nl" href="#facts">Insurance</a><a class="btn" href="#book"><span class="cl">Book your first visit</span><span class="cs">Book</span></a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <div>
+      <h1 id="hero-title" class="ask">What do you want to do again?</h1>
+      <ul class="goals" role="tablist" aria-label="Pick a goal">
+        <li style="--i:0"><button type="button" class="goal" role="tab" aria-selected="true" data-g="0">Run again.<span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></li>
+        <li style="--i:1"><button type="button" class="goal" role="tab" aria-selected="false" data-g="1">Lift the grandkids.<span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></li>
+        <li style="--i:2"><button type="button" class="goal" role="tab" aria-selected="false" data-g="2">Play 18 holes.<span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></li>
+        <li style="--i:3"><button type="button" class="goal" role="tab" aria-selected="false" data-g="3">Walk without pain.<span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></li>
+        <li style="--i:4"><button type="button" class="goal" role="tab" aria-selected="false" data-g="4">Get back to work.<span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></li>
+      </ul>
+      <p class="lead">Physical therapy in Boise for knees, backs, shoulders and everything after surgery. Tell us the goal, and we build every visit around it.</p>
+    </div>
+    <div class="stage" aria-live="polite">
+      <figure class="photo" data-photo></figure>
+      <div class="plan" data-plan></div>
+    </div>
+  </section>
+
+  <section class="sect how" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title" class="rise">From first visit to <em>finish line.</em></h2>
+      <ol class="steps" data-steps>
+        <li class="rise"><span class="n">1</span><b>An hour, one on one</b><p>We test how you move, find what's really causing the pain, and agree on the goal.</p></li>
+        <li class="rise"><span class="n">2</span><b>A plan you can see</b><p>Week by week: what we work on here and the 10 minutes a day you do at home.</p></li>
+        <li class="rise"><span class="n">3</span><b>Proof you're there</b><p>We retest every two weeks, so you see the progress, not just feel it.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sect wrap" id="facts" aria-labelledby="facts-title">
+    <h2 id="facts-title" class="rise">The things people ask first.</h2>
+    <div class="facts">
+      <div class="fact rise"><b>48<span>h</span></b><p>Most new patients are seen within two days.</p></div>
+      <div class="fact rise"><b>60<span>min</span></b><p>Every first visit is a full hour with your therapist.</p></div>
+      <div class="fact rise"><b>1<span>:1</span></b><p>The same therapist every visit. No hand-offs.</p></div>
+      <div class="fact rise"><b>12<span>+</span></b><p>Insurance plans accepted. We check yours before you come in.</p></div>
+    </div>
+  </section>
+
+  <section class="cta" id="book" aria-labelledby="book-title">
+    <div class="ring" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="rise"><h2 id="book-title">Pick the goal. We'll get you there.</h2><p>Book online in a minute, or call (208) 555-0119. Ask us about starting without a referral.</p></div>
+      <div class="rise"><a class="btn" href="#book">Book your first visit</a></div>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap"><p>Stride Physical Therapy · Boise, Idaho</p><p>Sample design by Grid Pulse Media.</p></div></footer>
+
+<script>
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const U = (id) => 'https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&w=1100&h=1375&q=70';
+  const goals = [
+    { photo: '1711598850173-0b0a0f69b4f4', alt: 'A woman running across a grassy hillside at golden hour', title: 'Knee and running plan', weeks: 8, note: 'Strength first, then a walk-run build back to your distance.' },
+    { photo: '1742696405936-fe5ef4f37b4b', alt: 'A grandfather holding his grandchild', title: 'Back and lifting plan', weeks: 6, note: 'Core strength and how to lift, so the back stops flaring up.' },
+    { photo: '1593282153762-a41e3cceb06c', alt: 'A golfer mid-swing on a course in low sun', title: 'Shoulder and swing plan', weeks: 6, note: 'Range and rotation, then a full swing without the pinch.' },
+    { photo: '1748969721837-2b290323022b', alt: 'A couple holding hands on a walking path', title: 'Hip and walking plan', weeks: 8, note: 'Balance, stride and stairs, after surgery or before it.' },
+    { photo: '1645005513713-9e2b92a687d3', alt: 'A man and a woman training with dumbbells', title: 'Back to work plan', weeks: 4, note: 'Built around the job you go back to: lifting, standing or desk.' },
+  ];
+  const fig = document.querySelector('[data-photo]'), plan = document.querySelector('[data-plan]');
+  goals.forEach((g, i) => { const im = new Image(); im.src = U(g.photo); im.alt = g.alt; if (i) im.loading = 'lazy'; fig.appendChild(im); });
+  const imgs = [...fig.querySelectorAll('img')], btns = [...document.querySelectorAll('.goal')];
+  const show = (i) => {
+    const g = goals[i];
+    imgs.forEach((im, k) => im.classList.toggle('on', k === i));
+    btns.forEach((b, k) => b.setAttribute('aria-selected', k === i));
+    plan.innerHTML = '<div class="plan__top"><span>Typical plan</span><span>' + g.weeks + ' weeks · 2 visits a week</span></div><b>' + g.title + '</b><div class="weeks">' + Array.from({ length: 8 }, (_, k) => '<i class="' + (k < g.weeks ? 'on' : '') + '" style="--i:' + k + '"></i>').join('') + '</div><p>' + g.note + '</p>';
+  };
+  let cur = 0, auto = null;
+  btns.forEach((b, i) => { b.addEventListener('click', () => { cur = i; show(i); clearInterval(auto); }); b.addEventListener('mouseenter', () => { if (matchMedia('(hover: hover)').matches) { cur = i; show(i); clearInterval(auto); } }); });
+  show(0);
+  if (!calm) auto = setInterval(() => { cur = (cur + 1) % goals.length; show(cur); }, 3200);
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.2 });
+  document.querySelectorAll('.rise, [data-steps]').forEach((r, i) => { r.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(r); });
+})();
+</script>
+</body>
+</html>

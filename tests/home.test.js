@@ -408,11 +408,11 @@ test('an outlined button on the dark closing band has light text and a light rin
 });
 
 // How your website gets designed (Ryan, Dec 9 2026): three real proposals, three directions each, disguised, shown live and never linked.
-test('the design section shows nine directions in three tabs, framed, with no links out', () => {
+test('the design section shows twelve directions in four tabs, framed, with no links out', () => {
   const design = section('<section class="section design" id="design"');
-  assert.equal((design.match(/role="tab"/g) || []).length, 3);
+  assert.equal((design.match(/role="tab"/g) || []).length, 4);
   const frames = [...design.matchAll(/<iframe data-src="(\/samples\/[a-z-]+\/)"/g)].map((m) => m[1]);
-  assert.equal(frames.length, 9);
+  assert.equal(frames.length, 12);
   frames.forEach((f) => assert.ok(existsSync('.' + f + 'index.html'), f + ' exists'));
   assert.doesNotMatch(design, /<a /, 'nothing in the section links to a design');
   assert.match(design, /Names, people, places and numbers are changed\./);

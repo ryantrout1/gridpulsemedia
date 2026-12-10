@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Stride Physical Therapy, your neighborhood clinic | Sample design by Grid Pulse Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --sand: #f1e9dc; --card: #fbf7f0; --clay: #c8553d; --clay-2: #a9432e; --navy: #1d2a44; --sage: #a9bfa2; --butter: #f2d98d; --ink: #1d2a44; --ink-2: #44506a; --muted: #77809a; --rule: #e0d5c3; --serif: "Instrument Serif", Georgia, serif; --sans: "Instrument Sans", system-ui, sans-serif; --ease: cubic-bezier(.16,1,.3,1); }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--sand); color: var(--ink-2); font: 400 1.0625rem/1.6 var(--sans); overflow-x: clip; }
+:focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
+h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; color: var(--ink); letter-spacing: -0.01em; line-height: 1; text-wrap: balance; }
+h1 em, h2 em { color: var(--clay); }
+p { margin: 0; }
+img { display: block; max-width: 100%; }
+.wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 56px); }
+.sample-tag { position: relative; z-index: 60; display: block; margin: 0; padding: 7px 16px; text-align: center; font: 600 12px/1.3 system-ui, sans-serif; background: var(--navy); color: #fff; }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 22px; border-radius: 999px; background: var(--clay); color: #fff; font: 600 1rem/1 var(--sans); text-decoration: none; transition: background .2s, transform .25s var(--ease); }
+.btn:hover { background: var(--clay-2); transform: translateY(-2px); }
+.btn--line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn--line:hover { background: var(--ink); color: #fff; }
+.cs { display: none; }
+
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 80px; }
+.mark { color: var(--ink); text-decoration: none; font: 400 1.75rem/1 var(--serif); }
+.mark em { color: var(--clay); }
+.bar nav { display: flex; align-items: center; gap: 24px; }
+.bar nav a.nl { color: var(--ink); text-decoration: none; font-weight: 500; }
+.bar nav a.nl:hover { color: var(--clay); }
+.bar .btn { min-height: 44px; padding: 0 18px; }
+
+/* bento */
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(120px, auto); gap: 14px; padding-block: 12px 72px; }
+.tile { position: relative; border-radius: 26px; overflow: hidden; background: var(--card); animation: pop .9s var(--ease) both; animation-delay: calc(var(--i) * 90ms); }
+@keyframes pop { from { opacity: 0; transform: translateY(20px) scale(.97); } }
+.tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.tile:hover img { transform: scale(1.05); }
+.t-hello { grid-column: span 7; grid-row: span 3; padding: clamp(26px, 3vw, 44px); display: flex; flex-direction: column; justify-content: space-between; gap: 28px; background: var(--card); }
+.t-hello h1 { font-size: clamp(3rem, 1rem + 4.4vw, 6rem); }
+.t-hello p { max-width: 42ch; font-size: 1.125rem; }
+.next { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: #e9f1e6; color: #2f5a2a; font: 600 .9375rem var(--sans); align-self: flex-start; }
+.next i { width: 9px; height: 9px; border-radius: 50%; background: #3f9a4a; animation: live 2s infinite; }
+@keyframes live { 0% { box-shadow: 0 0 0 0 rgba(63,154,74,.5); } 70% { box-shadow: 0 0 0 9px rgba(63,154,74,0); } }
+.acts { display: flex; flex-wrap: wrap; gap: 10px; }
+.t-p1 { grid-column: span 5; grid-row: span 2; }
+.t-stars { grid-column: span 2; grid-row: span 1; padding: 20px; background: var(--butter); display: grid; align-content: center; }
+.t-stars b { font: 400 2.6rem/1 var(--serif); color: var(--ink); }
+.t-stars span { font-size: .875rem; color: var(--ink-2); }
+.t-hours { grid-column: span 3; grid-row: span 1; padding: 20px; background: var(--navy); color: #cfd6e6; display: grid; align-content: center; gap: 4px; }
+.t-hours b { color: #fff; font: 400 1.75rem/1.05 var(--serif); }
+.t-p2 { grid-column: span 4; grid-row: span 2; }
+.t-p3 { grid-column: span 4; grid-row: span 2; }
+.t-near { grid-column: span 4; grid-row: span 2; padding: 24px; background: var(--sage); display: flex; flex-direction: column; justify-content: space-between; }
+.t-near b { font: 400 2rem/1.05 var(--serif); color: var(--ink); }
+.t-near .walk { position: relative; height: 70px; }
+.t-near svg { width: 100%; height: 100%; }
+.t-near .route { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 6 7; animation: march 1.4s linear infinite; }
+@keyframes march { to { stroke-dashoffset: -26; } }
+.cap { position: absolute; left: 14px; bottom: 14px; padding: 6px 12px; border-radius: 999px; background: rgba(251,247,240,.92); color: var(--ink); font-size: .8125rem; font-weight: 600; }
+
+/* notes marquee */
+.notes { padding-block: 40px; border-block: 1px solid var(--rule); overflow: hidden; }
+.notes__track { display: flex; gap: 16px; width: max-content; animation: run 48s linear infinite; }
+.notes:hover .notes__track { animation-play-state: paused; }
+.note { width: 340px; padding: 22px; border-radius: 20px; background: var(--card); }
+.note p { font: 400 1.375rem/1.25 var(--serif); color: var(--ink); }
+.note span { display: block; margin-top: 12px; font-size: .875rem; color: var(--muted); }
+.note:nth-child(3n+2) { background: #f6e3d9; } .note:nth-child(3n) { background: #e6ede2; }
+@keyframes run { to { transform: translateX(-50%); } }
+
+.sect { padding-block: clamp(80px, 9vw, 120px); }
+.sect h2 { font-size: clamp(2.6rem, 1rem + 3.6vw, 4.6rem); }
+.events { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ev { display: grid; grid-template-columns: 76px 1fr; gap: 18px; padding: 22px; border-radius: 22px; background: var(--card); border: 1px solid var(--rule); transition: transform .4s var(--ease), box-shadow .4s; }
+.ev:hover { transform: translateY(-6px) rotate(-.4deg); box-shadow: 0 30px 50px -36px rgba(29,42,68,.55); }
+.date { display: grid; place-items: center; align-content: center; height: 76px; border-radius: 16px; background: var(--clay); color: #fff; }
+.date b { font: 400 2rem/1 var(--serif); }
+.date span { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.ev:nth-child(2) .date { background: var(--navy); } .ev:nth-child(3) .date { background: #4d7a49; }
+.ev h3 { font: 600 1.125rem/1.25 var(--sans); color: var(--ink); }
+.ev p { margin-top: 6px; font-size: .9375rem; color: var(--muted); }
+
+.team { background: var(--navy); color: #cfd6e6; }
+.team h2 { color: #fff; }
+.team h2 em { color: var(--butter); }
+.people { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.person { padding: 24px; border-radius: 22px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); transition: background .3s; }
+.person:hover { background: rgba(255,255,255,.09); }
+.av { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; font: 400 1.75rem var(--serif); color: var(--navy); }
+.person b { display: block; margin-top: 16px; color: #fff; font: 400 1.6rem/1.1 var(--serif); }
+.person span { display: block; margin-top: 4px; font-size: .9375rem; }
+.person em { display: block; margin-top: 12px; color: var(--butter); font-style: italic; font-family: var(--serif); font-size: 1.125rem; }
+
+.visit { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 48px; align-items: center; }
+.visit dl { margin: 28px 0 0; }
+.visit dl div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--rule); }
+.visit dt { color: var(--muted); }
+.visit dd { margin: 0; color: var(--ink); font-weight: 600; }
+.visit .btn { margin-top: 24px; }
+.visit figure { margin: 0; border-radius: 28px; overflow: hidden; aspect-ratio: 4 / 3; }
+.visit figure img { width: 100%; height: 100%; object-fit: cover; }
+.foot { padding-block: 32px; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9375rem; }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.rise { opacity: 0; transform: translateY(26px); transition: opacity .8s, transform .9s var(--ease); }
+.rise.in { opacity: 1; transform: none; }
+@media (max-width: 64rem) { .bento > * { grid-column: span 6; } .t-hello { grid-column: 1 / -1; } .t-stars, .t-hours { grid-column: span 6; } .events { grid-template-columns: minmax(0, 1fr); } .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } .visit { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 40rem) { .bento > * { grid-column: 1 / -1 !important; } .t-p1, .t-p2, .t-p3 { min-height: 260px; } .bar nav a.nl, .cl { display: none; } .cs { display: inline; } .people { grid-template-columns: minmax(0, 1fr); } .note { width: 280px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rise { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<p class="sample-tag">Sample design. Business, people and reviews made up.</p>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top">Stride <em>PT</em></a>
+    <nav aria-label="Main"><a class="nl" href="#events">This month</a><a class="nl" href="#team">The team</a><a class="nl" href="#visit">Visit</a><a class="btn" href="#visit"><span class="cl">Book a visit</span><span class="cs">Book</span></a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap bento" aria-labelledby="hero-title">
+    <div class="tile t-hello" style="--i:0">
+      <span class="next"><i aria-hidden="true"></i>Next opening: tomorrow, 7:30 AM</span>
+      <h1 id="hero-title">Your neighborhood PT, <em>two blocks</em> from the Greenbelt.</h1>
+      <div>
+        <p>Physical therapy for backs, knees, shoulders and life after surgery. Same therapist every visit, and a plan you can see.</p>
+        <div class="acts" style="margin-top:20px"><a class="btn" href="#visit">Book a visit</a><a class="btn btn--line" href="#visit">Call (208) 555-0119</a></div>
+      </div>
+    </div>
+    <figure class="tile t-p1" style="--i:1;margin:0"><img src="https://images.unsplash.com/photo-1649751361457-01d3a696c7e6?auto=format&fit=crop&w=900&h=700&q=70" alt="A therapist checking a patient's knee"><figcaption class="cap">First visits are a full hour</figcaption></figure>
+    <div class="tile t-stars" style="--i:2"><b>4.9</b><span>from 312 Google reviews</span></div>
+    <div class="tile t-hours" style="--i:3"><span>Open early, open late</span><b>7 to 7, and Saturday mornings</b></div>
+    <figure class="tile t-p2" style="--i:4;margin:0"><img src="https://images.unsplash.com/photo-1645005512968-0c1fe99f0093?auto=format&fit=crop&w=800&h=700&q=70" alt="A therapist working on a patient's shoulder" loading="lazy"><figcaption class="cap">Shoulders and necks</figcaption></figure>
+    <figure class="tile t-p3" style="--i:5;margin:0"><img src="https://images.unsplash.com/photo-1586401100295-7a8096fd231a?auto=format&fit=crop&w=800&h=700&q=70" alt="Hands holding light dumbbells" loading="lazy"><figcaption class="cap">Strength that lasts</figcaption></figure>
+    <div class="tile t-near" style="--i:6">
+      <b>Free parking out front. Walk the Greenbelt after.</b>
+      <div class="walk" aria-hidden="true"><svg viewBox="0 0 300 70" preserveAspectRatio="none"><path class="route" d="M10 55 C 70 10, 120 60, 170 30 S 260 10, 290 40"/><circle cx="10" cy="55" r="7" fill="#c8553d"/><circle cx="290" cy="40" r="7" fill="#1d2a44"/></svg></div>
+    </div>
+  </section>
+
+  <section class="notes" aria-label="Notes from patients">
+    <div class="notes__track">
+      <div class="note"><p>"Back on my bike six weeks after knee surgery."</p><span>Dana W., cyclist</span></div>
+      <div class="note"><p>"They figured out it was my hip, not my back. Two years of guessing, gone."</p><span>Mike S., contractor</span></div>
+      <div class="note"><p>"I can pick up my granddaughter again."</p><span>Rosa P., retired teacher</span></div>
+      <div class="note"><p>"Same therapist every time. She knew my story on day two."</p><span>Kevin L., runner</span></div>
+      <div class="note"><p>"Saturday appointments saved my job."</p><span>Priya N., nurse</span></div>
+      <div class="note"><p>"Back on my bike six weeks after knee surgery."</p><span>Dana W., cyclist</span></div>
+      <div class="note"><p>"They figured out it was my hip, not my back. Two years of guessing, gone."</p><span>Mike S., contractor</span></div>
+      <div class="note"><p>"I can pick up my granddaughter again."</p><span>Rosa P., retired teacher</span></div>
+      <div class="note"><p>"Same therapist every time. She knew my story on day two."</p><span>Kevin L., runner</span></div>
+      <div class="note"><p>"Saturday appointments saved my job."</p><span>Priya N., nurse</span></div>
+    </div>
+  </section>
+
+  <section class="sect wrap" id="events" aria-labelledby="events-title">
+    <h2 id="events-title" class="rise">This month <em>at the clinic.</em></h2>
+    <ul class="events">
+      <li class="ev rise"><span class="date"><b>10</b><span>Jan</span></span><div><h3>Free running form check</h3><p>Ten minutes on the treadmill, filmed and slowed down. Saturday, 8 to noon.</p></div></li>
+      <li class="ev rise"><span class="date"><b>14</b><span>Jan</span></span><div><h3>Steady on your feet, 60 and over</h3><p>A small-group balance class, every Tuesday at 10. Bring a friend.</p></div></li>
+      <li class="ev rise"><span class="date"><b>22</b><span>Jan</span></span><div><h3>Golf mobility night</h3><p>Hips, back and shoulders for a smoother swing. Thursday at 6.</p></div></li>
+    </ul>
+  </section>
+
+  <section class="sect team" id="team" aria-labelledby="team-title">
+    <div class="wrap">
+      <h2 id="team-title" class="rise">Four therapists. <em>One of them is yours.</em></h2>
+      <ul class="people">
+        <li class="person rise"><span class="av" style="background:#f2d98d">M</span><b>Maya R.</b><span>Doctor of physical therapy</span><em>"Ask me about running."</em></li>
+        <li class="person rise"><span class="av" style="background:#a9bfa2">J</span><b>James T.</b><span>Doctor of physical therapy</span><em>"Ask me about backs."</em></li>
+        <li class="person rise"><span class="av" style="background:#f6c7b6">A</span><b>Ana L.</b><span>Physical therapist</span><em>"Pregúntame en español."</em></li>
+        <li class="person rise"><span class="av" style="background:#cfd6e6">O</span><b>Owen K.</b><span>Doctor of physical therapy</span><em>"Ask me about golf."</em></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sect wrap" id="visit" aria-labelledby="visit-title">
+    <div class="visit">
+      <div class="rise">
+        <h2 id="visit-title">Come see us.</h2>
+        <dl>
+          <div><dt>Where</dt><dd>1220 W Main St, Boise</dd></div>
+          <div><dt>Weekdays</dt><dd>7 AM to 7 PM</dd></div>
+          <div><dt>Saturday</dt><dd>8 AM to noon</dd></div>
+          <div><dt>Insurance</dt><dd>We check yours before you come</dd></div>
+        </dl>
+        <a class="btn" href="#visit">Book a visit</a>
+      </div>
+      <figure class="rise"><img src="https://images.unsplash.com/photo-1773227055624-07b515ba87c5?auto=format&fit=crop&w=1100&h=825&q=70" alt="A therapist walking beside an older woman using a walker" loading="lazy"></figure>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap"><p>Stride Physical Therapy · Boise, Idaho · (208) 555-0119</p><p>Sample design by Grid Pulse Media.</p></div></footer>
+<script>
+(() => {
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.2 });
+  document.querySelectorAll('.rise').forEach((r, i) => { r.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(r); });
+})();
+</script>
+</body>
+</html>
