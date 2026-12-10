@@ -94,7 +94,7 @@ test('home page headline is the outcome, the why line follows, and neither has d
   assert.match(lede[1], /^Good businesses shouldn't disappear because marketing is hard\./);
   assert.ok(!/[‒–—―]/.test(lede[1]));
   assert.ok(html.indexOf('<h1>') > html.indexOf('class="hero"'));
-  assert.ok(html.indexOf('<h1>') < html.indexOf('class="section familiar"'));
+  assert.ok(html.indexOf('<h1>') < html.indexOf('class="familiar"'));
 });
 
 // "Check our numbers yourself": a prompt visitors copy into an AI tool to check the cost table.

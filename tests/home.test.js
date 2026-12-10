@@ -18,17 +18,18 @@ const section = (open) => {
 
 test('the hero is one message: the outcome headline, the why line under it, no rotating slides', () => {
   const hero = section('<section class="hero"');
-  assert.equal((hero.match(/class="hero-grid hero-slide is-active"/g) || []).length, 1);
+  assert.match(hero, /data-sc-act="pin"/, 'the hero is a pinned scroll act');
+  assert.equal((hero.match(/<img class="hb-shot"/g) || []).length, 4, 'four proposal directions swap in the browser');
   assert.doesNotMatch(home, /data-slide|hero-dot|aria-roledescription="carousel"|\[data-slide\]/);
   assert.match(hero, /<h1>More calls, more bookings, fuller slow days\.<\/h1>/);
   assert.match(hero, /<p class="lede">Good businesses shouldn't disappear because marketing is hard\. Tell us which one you want most, and we build your website, Google profile and posts around it\.<\/p>/);
-  assert.deepEqual([...hero.matchAll(/<button type="button" class="goal[^"]*" aria-pressed="(?:true|false)" data-goal="\d">([^<]*)<\/button>/g)].map((m) => m[1]), ['More calls', 'More bookings', 'Fuller slow days', 'More foot traffic']);
-  assert.match(css, /\.js \.hero-slide\.is-active \.hero-copy > \*/, 'the entrance animation still has its hook');
+  assert.deepEqual([...section('<section class="section tell-band"').matchAll(/<button type="button" class="goal[^"]*" aria-pressed="(?:true|false)" data-goal="\d">([^<]*)<\/button>/g)].map((m) => m[1]), ['More calls', 'More bookings', 'Fuller slow days', 'More foot traffic']);
+  assert.match(css, /\.hero-copy > \* \{ animation: hb-rise/, 'the copy has its entrance');
   assert.doesNotMatch(css, /\.hero-dots?\b/, 'no rules left for the dots');
 });
 
 test('Sound familiar comes right after the hero, then How it works, pricing, questions and the close', () => {
-  const order = ['<section class="hero"', '<section class="section familiar"', 'id="how"', 'id="pricing"', 'id="faq"', 'id="book"'].map(at);
+  const order = ['<section class="hero"', '<section class="familiar"', 'id="how"', 'id="pricing"', 'id="faq"', 'id="book"'].map(at);
   assert.deepEqual([...order].sort((a, b) => a - b), order);
 });
 
@@ -145,7 +146,7 @@ test('step 5 shows the next quarter: what to keep, drop and try', () => {
 });
 
 test('What changes follows Sound familiar, then the channels row, then How it works', () => {
-  const order = ['<section class="section familiar"', 'id="outcomes"', '<section class="channels"', 'id="how"'].map(at);
+  const order = ['<section class="familiar"', 'id="outcomes"', '<section class="channels"', 'id="how"'].map(at);
   assert.deepEqual([...order].sort((a, b) => a - b), order);
   assert.doesNotMatch(home, /id="included-title"|What's included/);
 });
@@ -153,7 +154,7 @@ test('What changes follows Sound familiar, then the channels row, then How it wo
 test('What changes: three outcomes, each a worry, the outcome and what changes, with its cards under it, then the plan band', () => {
   const sec = section('<section class="section outcomes" id="outcomes"');
   assert.match(sec, /<h2 id="outcomes-title">What changes<\/h2>\s*<p>Each of those has an answer, and one plan ties them together\.<\/p>/);
-  const blocks = sec.split('<div class="outcome">').slice(1);
+  const blocks = sec.split(/<div class="outcome"[^>]*>/).slice(1);
   assert.equal(blocks.length, 3);
   const want = [
     ["Quiet weeks you can't explain", 'People find you', 'When someone nearby searches for what you do, on Google, on the map or in an AI answer, you show up with the right hours, address and phone.', ['Show up in nearby searches']],
@@ -172,7 +173,7 @@ test('What changes: three outcomes, each a worry, the outcome and what changes, 
   const fronts = [...home.matchAll(/<div class="flip-face flip-front">\s*<h3>([^<]*)<\/h3>/g)].map((m) => m[1]);
   assert.deepEqual(fronts.sort(), want.flatMap((w) => w[3]).sort(), 'each card once, all inside an outcome');
   const band = sec.slice(sec.lastIndexOf('<div class="included-grid">'));
-  assert.ok(sec.lastIndexOf('<div class="included-grid">') > sec.lastIndexOf('<div class="outcome">'), 'the plan band comes after the three outcomes');
+  assert.ok(sec.lastIndexOf('<div class="included-grid">') > sec.lastIndexOf('<div class="outcome"'), 'the plan band comes after the three outcomes');
   assert.match(band, /^<div class="included-grid">\s*<article class="inc-card">\s*<h3>A marketing plan built around your goals<\/h3>/);
   assert.doesNotMatch(band, /has-flip/);
 });
@@ -187,9 +188,9 @@ test('moved cards still rise in, still peek on touch, and the outcome rows stack
 });
 
 test('the whole page runs hero, Sound familiar, What changes, channels, early numbers, See where you stand, How it works, design, pricing, questions, close', () => {
-  const order = ['<section class="hero"', '<section class="section familiar"', 'id="outcomes"', '<section class="channels"', 'id="early"', 'id="see"', 'id="how"', 'id="design"', 'id="pricing"', 'id="faq"', 'id="book"'].map(at);
+  const order = ['<section class="hero"', '<section class="section tell-band"', '<section class="familiar"', 'id="outcomes"', '<section class="channels"', 'id="early"', 'id="see"', 'id="how"', 'id="design"', 'id="pricing"', 'id="faq"', 'id="book"'].map(at);
   assert.deepEqual([...order].sort((a, b) => a - b), order);
-  assert.equal((home.match(/<section /g) || []).length, 12);
+  assert.equal((home.match(/<section /g) || []).length, 13);
 });
 
 test('See where you stand shows a labeled sample check in the check page\'s own tiles and map, and sends them to run theirs', () => {
@@ -354,7 +355,7 @@ test('early numbers sit between the channels row and See where you stand, three 
   assert.deepEqual([...order].sort((a, b) => a - b), order);
   const sec = section('<section class="section early" id="early"');
   assert.match(sec, /<h2 id="early-title">[^<]+<\/h2>/);
-  const rows = [...sec.matchAll(/<li class="early-row">\s*<span class="early-who">([^<]*)<\/span>\s*<span class="early-num"><span>([\d,]+)<\/span> to <b>([\d,]+)<\/b><\/span>\s*<span class="early-up">\+(\d+)%<\/span>\s*<span class="early-when">([^<]*)<\/span>\s*<\/li>/g)]
+  const rows = [...sec.matchAll(/<li class="early-row">\s*<span class="early-who">([^<]*)<\/span>\s*<span class="early-num"><span>([\d,]+)<\/span> to <b[^>]*>([\d,]+)<\/b><\/span>\s*<span class="early-up">\+<span[^>]*>(\d+)<\/span>%<\/span>\s*<span class="early-when">([^<]*)<\/span>\s*<\/li>/g)]
     .map((m) => [m[1], m[2], m[3], m[4], m[5]]);
   assert.deepEqual(rows.map((r) => r.slice(0, 4)), [
     ['Restaurant', '215', '299', '39'],
@@ -382,16 +383,16 @@ test('early numbers say why there is no client list and offer an introduction', 
 
 // Design D (Ryan, Dec 9 2026, plan claude/gpm-home-design-d-plan.md): the site itself is the proof. The hero picture is
 // a labeled sample for the made-up Willow Salon and Spa, the goal picker is real buttons, and no client is named.
-test('design D hero shows a labeled sample week, real goal buttons, and no client names', () => {
+test('design D hero shows labeled samples, real goal buttons, and no client names', () => {
   const hero = section('<section class="hero"');
-  assert.match(hero, /<div class="hero-pic" role="img" aria-label="Sample: one week for a made-up business, Willow Salon and Spa\./);
-  assert.match(hero, /<span class="hp-tag" aria-hidden="true">Sample: a made-up salon<\/span>/);
-  assert.equal((hero.match(/<button type="button" class="goal/g) || []).length, 4);
+  assert.match(hero, /<div class="hero-build" role="img" aria-label="Four website designs we proposed to real clients, with names changed, plus a sample post, Google profile and weekly note for a made-up salon">/);
+  const tell = section('<section class="section tell-band"');
+  assert.equal((tell.match(/<button type="button" class="goal/g) || []).length, 4);
   assert.match(home, /b\.setAttribute\('aria-pressed', on \? 'true' : 'false'\)/);
-  assert.match(hero, /<p class="tell-foot r" style="--i:5" aria-live="polite">/);
-  assert.doesNotMatch(hero, /Heaven Sent|Casa de Leyva|Cardinal Oak|Precision Window|Full Bolt|Buckeye Premier|Ironstone/i);
-  assert.match(css, /\.hero \.goal \{ min-height: 44px;/);
-  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{\s*\.hero-tag i, \.hero-pulse path, \.hp-phone, \.hp-note \{ animation: none; \}/);
+  assert.match(tell, /<p class="tell-foot r" style="--i:5" aria-live="polite">/);
+  assert.doesNotMatch(hero + tell, /Heaven Sent|Casa de Leyva|Cardinal Oak|Precision Window|Full Bolt|Buckeye Premier|Ironstone|Touchstone|Spinal Cord/i);
+  assert.match(css, /\.tell-band \.goal \{ min-height: 44px;/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{\s*\.hero-copy > \*, \.hb-browser/);
 });
 
 // Fast launch (Ryan, Dec 9 2026): live in two weeks, custom not templated, no design counts or "pick from".
