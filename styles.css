@@ -1199,6 +1199,8 @@ p a, li a, dd a { overflow-wrap: anywhere; }
 .dp-view { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #EEF1EF; }
 .dp-view iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; }
 .dp-note { margin-top: 28px; max-width: 720px; color: var(--muted); font-size: 16px; }
+.dp-access { margin-top: 20px; max-width: 720px; padding-left: 16px; border-left: 3px solid var(--forest); color: var(--ink); font-size: 18px; }
+.dp-access b { color: var(--forest); }
 @media (max-width: 960px) { .dp-cards { grid-template-columns: minmax(0, 1fr); max-width: 560px; } }
 
 /* Designs band (Ryan, Dec 9 2026): two rows of real proposal directions, disguised, drifting opposite ways. Square edges. */
