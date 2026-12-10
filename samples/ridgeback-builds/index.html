@@ -175,6 +175,14 @@ img { display: block; max-width: 100%; }
 .compare:has(input:focus-visible) .handle::after { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 7px var(--void); }
 /* Design stories pass (Dec 10 2026): gunmetal and hazard yellow, so this is the only build-book look and no other dark page shares its warm accent. */
 :root { --void: #11151a; --iron: #181d24; --ash: #212831; --grate: #2f3843; --smoke: #93a0ae; --text-3: #c4ccd6; --e: #f2c200; --e-hot: #ffe066; --e-dull: #7a6200; --e-white: #fff4c2; --edge: #8a9bb0; }
+/* Design stories pass (Dec 10 2026): a magazine spread, not a full-bleed poster. Solid gunmetal page on the left, the photo as the right-hand page. */
+@media (min-width: 64.01rem) {
+  .cover { align-items: center; }
+  .cover__img { left: 46%; width: 54%; border-left: 6px solid var(--e); }
+  .cover::before { display: none; }
+  .cover::after { background: linear-gradient(90deg, var(--void) 0%, var(--void) 46%, rgba(17,21,26,.15) 46%, rgba(17,21,26,0) 100%); }
+  .cover__in { grid-template-columns: minmax(0, 1fr); gap: 32px; max-width: 46%; margin-left: 0; padding-block: 120px 56px; }
+}
 </style>
 </head>
 <body>
