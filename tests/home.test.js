@@ -189,7 +189,7 @@ test('moved cards still rise in, still peek on touch, and the outcome rows stack
 test('the whole page runs hero, Sound familiar, What changes, channels, early numbers, See where you stand, How it works, design, pricing, questions, close', () => {
   const order = ['<section class="hero"', '<section class="section familiar"', 'id="outcomes"', '<section class="channels"', 'id="early"', 'id="see"', 'id="how"', 'id="design"', 'id="pricing"', 'id="faq"', 'id="book"'].map(at);
   assert.deepEqual([...order].sort((a, b) => a - b), order);
-  assert.equal((home.match(/<section /g) || []).length, 11);
+  assert.equal((home.match(/<section /g) || []).length, 12);
 });
 
 test('See where you stand shows a labeled sample check in the check page\'s own tiles and map, and sends them to run theirs', () => {
@@ -418,4 +418,15 @@ test('the design section shows twelve directions in four tabs, framed, with no l
   assert.match(design, /Names, people, places and numbers are changed\./);
   const order = ['id="how"', 'id="design"', 'id="pricing"'].map(at);
   assert.deepEqual([...order].sort((a, b) => a - b), order);
+});
+
+test('designs band: two rows of the 12 real sample stills, no links out', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const at = html.indexOf('<section class="work"');
+  const band = html.slice(at, html.indexOf('</section>', at));
+  assert.equal((band.match(/<ul class="work-row /g) || []).length, 2);
+  const imgs = [...new Set([...band.matchAll(/src="\/images\/work\/([a-z-]+)\.webp"/g)].map((m) => m[1]))];
+  assert.equal(imgs.length, 12);
+  for (const s of imgs) assert.ok(existsSync(new URL(`../images/work/${s}.webp`, import.meta.url)), s);
+  assert.ok(!/href="https?:/.test(band));
 });

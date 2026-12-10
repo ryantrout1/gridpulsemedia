@@ -1199,3 +1199,24 @@ p a, li a, dd a { overflow-wrap: anywhere; }
 .dp-view iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; }
 .dp-note { margin-top: 28px; max-width: 720px; color: var(--muted); font-size: 16px; }
 @media (max-width: 960px) { .dp-cards { grid-template-columns: minmax(0, 1fr); max-width: 560px; } }
+
+/* Designs band (Ryan, Dec 9 2026): two rows of real proposal directions, disguised, drifting opposite ways. Square edges. */
+.work { padding: clamp(40px, 6vw, 72px) 0 clamp(56px, 8vw, 96px); overflow: hidden; border-block: 1px solid var(--line); }
+.work-head { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; margin-bottom: 28px; }
+.work-pause { min-height: 44px; padding: 10px 20px; font: inherit; font-size: 16px; font-weight: 600; color: var(--ink); background: transparent; border: 1.5px solid var(--ink); border-radius: 0; cursor: pointer; }
+.work-pause:hover { background: var(--ink); color: var(--on-dark); }
+.work-pause[hidden] { display: none; }
+.work-rows { display: flex; flex-direction: column; gap: 24px; }
+.work-row { list-style: none; margin: 0; padding: 0; display: flex; gap: 24px; width: max-content; }
+.work-row-a { animation: work-left 90s linear infinite; }
+.work-row-b { animation: work-right 100s linear infinite; }
+.work:hover .work-row, .work:focus-within .work-row, .work.is-paused .work-row { animation-play-state: paused; }
+@keyframes work-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes work-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.work-card { width: 400px; flex: none; display: flex; flex-direction: column; gap: 10px; }
+.work-card img { display: block; width: 100%; height: auto; border: 1px solid var(--ink); background: var(--tint); }
+.work-name { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; color: var(--ink); font-size: 16px; }
+.work-name span { font-weight: 500; color: var(--muted); }
+.work-note { margin-top: 24px; color: var(--muted); font-size: 16px; }
+@media (max-width: 600px) { .work-card { width: 280px; } }
+@media (prefers-reduced-motion: reduce) { .work-row { animation: none; width: auto; flex-wrap: nowrap; overflow-x: auto; } }
