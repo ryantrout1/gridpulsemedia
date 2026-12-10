@@ -12,7 +12,7 @@
   --color-accent: oklch(51% 0.15 42); --color-accent-2: oklch(45% 0.14 42); --color-accent-ink: oklch(99% 0.003 60); --color-link: oklch(48% 0.15 42);
   --color-desk: oklch(23% 0.012 250); --color-on-desk: oklch(97% 0.004 250); --color-on-desk-2: oklch(82% 0.008 250); --color-desk-rule: oklch(38% 0.012 250);
   --color-focus: oklch(46% 0.17 262); --color-focus-desk: oklch(86% 0.12 80);
-  --font-display: "Barlow Semi Condensed", ui-sans-serif, sans-serif; --font-body: "Barlow", ui-sans-serif, sans-serif;
+  --font-display: "Barlow Semi Condensed", ui-sans-serif, sans-serif; --font-body: "Figtree", ui-sans-serif, sans-serif;
   --swatch-1a: oklch(96% 0.004 250); --swatch-1b: oklch(51% 0.15 42); --swatch-1c: oklch(23% 0.012 250);
   --swatch-2a: oklch(96.5% 0.006 85); --swatch-2b: oklch(72% 0.13 78); --swatch-2c: oklch(17% 0.005 60);
   --swatch-3a: oklch(96% 0.006 210); --swatch-3b: oklch(47% 0.09 200); --swatch-3c: oklch(23% 0.015 230);

@@ -43,11 +43,14 @@ test('each sample loads its own fonts, never one another sample uses', () => {
 test('only one sample is a dark page with a red or orange accent', () => {
   const warmDark = samples.filter((d) => {
     const s = src(d);
+    // Later rules win, so each color is its last definition in the file.
+    const vars = {};
+    for (const m of s.matchAll(/(--[a-z0-9-]+):\s*(#[0-9a-fA-F]{3,6})\b/g)) vars[m[1]] = m[2];
     const bg = (s.match(/body ?\{[^}]*?background(?:-color)?:\s*([^;}]+)/) || [])[1] || '';
     const v = bg.match(/var\((--[a-z-]+)\)/);
-    const val = v ? (s.match(new RegExp(`${v[1]}:\\s*(#[0-9a-fA-F]{3,6})`)) || [])[1] : bg.trim();
+    const val = v ? vars[v[1]] : bg.trim();
     if (!val || !/^#/.test(val) || lum(hex(val)) > 0.05) return false;
-    return [...s.matchAll(/--[a-z-]+:\s*(#[0-9a-fA-F]{6})\b/g)].map((m) => hsl(hex(m[1]))).some(([h, sat, l]) => (h < 35 || h > 345) && sat > 0.7 && l > 0.4 && l < 0.65);
+    return Object.values(vars).filter((x) => x.length === 7).map((x) => hsl(hex(x))).some(([h, sat, l]) => (h < 35 || h > 345) && sat > 0.7 && l > 0.4 && l < 0.65);
   });
   assert.ok(warmDark.length <= 1, `dark and red or orange: ${warmDark.join(', ')}`);
 });

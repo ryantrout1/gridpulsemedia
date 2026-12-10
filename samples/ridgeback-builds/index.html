@@ -7,9 +7,9 @@
 <title>The Build Book | Sample design by Grid Pulse Media</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root { --void: #0a0908; --iron: #131110; --ash: #1e1a17; --grate: #2c2621; --smoke: #8b8177; --bone: #efeae3; --text-3: #c9bfb4; --e: #ff5a00; --e-hot: #ffa51f; --e-dull: #8c1a05; --e-white: #ffe9a8; --tq: #4f8ae8; --edge: #aa926a; --d: "Archivo", system-ui, sans-serif; --b: "IBM Plex Sans", system-ui, sans-serif; --m: "IBM Plex Mono", ui-monospace, monospace; --ease: cubic-bezier(.16,1,.3,1); }
+:root { --void: #0a0908; --iron: #131110; --ash: #1e1a17; --grate: #2c2621; --smoke: #8b8177; --bone: #efeae3; --text-3: #c9bfb4; --e: #ff5a00; --e-hot: #ffa51f; --e-dull: #8c1a05; --e-white: #ffe9a8; --tq: #4f8ae8; --edge: #aa926a; --d: "Archivo", system-ui, sans-serif; --b: "IBM Plex Sans", system-ui, sans-serif; --m: "Space Mono", ui-monospace, monospace; --ease: cubic-bezier(.16,1,.3,1); }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--void); color: var(--bone); font: 400 1rem/1.6 var(--b); -webkit-font-smoothing: antialiased; overflow-x: clip; }
@@ -173,6 +173,8 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rev { opacity: 1; transform: none; } .dyno .draw { stroke-dashoffset: 0; } .dyno .area, .dyno .peak { opacity: 1; } .frame img { transform: none; } }
 /* Accessibility pass (Dec 10 2026): WCAG 2.2 AA fixes */
 .compare:has(input:focus-visible) .handle::after { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 7px var(--void); }
+/* Design stories pass (Dec 10 2026): gunmetal and hazard yellow, so this is the only build-book look and no other dark page shares its warm accent. */
+:root { --void: #11151a; --iron: #181d24; --ash: #212831; --grate: #2f3843; --smoke: #93a0ae; --text-3: #c4ccd6; --e: #f2c200; --e-hot: #ffe066; --e-dull: #7a6200; --e-white: #fff4c2; --edge: #8a9bb0; }
 </style>
 </head>
 <body>

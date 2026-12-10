@@ -128,6 +128,18 @@ img { display: block; max-width: 100%; }
 /* Accessibility pass (Dec 10 2026): WCAG 2.2 AA fixes */
 .against span { color: #dcd9d1; }
 .against li:hover span { color: var(--loud-2); }
+/* Design stories pass (Dec 10 2026): a light page. The headline runs full width and who they take on sits under it as one scoreboard row. */
+:root { --ink: #f2efe7; --ink-2: #e6e1d5; --paper: #141517; --loud: #b8320d; --loud-2: #9c290a; --muted: #57544e; --line: rgba(20,21,23,.2); }
+.hero__photo { filter: grayscale(1) contrast(1.1) brightness(1.15); }
+.hero::before { background: linear-gradient(180deg, rgba(242,239,231,.97) 0%, rgba(242,239,231,.9) 60%, rgba(242,239,231,.78) 100%); }
+.hero__grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+.hero h1 { max-width: none; font-size: clamp(3.6rem, 1rem + 7vw, 9rem); }
+.against { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border-top: 0; }
+.against li { flex-direction: column; justify-content: flex-start; gap: 6px; padding: 16px 16px 0 0; border-bottom: 0; border-top: 6px solid var(--paper); margin-right: 12px; }
+.against b { font-size: clamp(1.6rem, 1rem + 1.4vw, 2.6rem); }
+.against span { text-align: start; color: var(--muted); }
+.target p, .start__grid > div > p { color: var(--muted); } .res span { color: #cfcbc1; } .res-note { color: #b3afa5; } .res b i { color: #ff7a52; }
+@media (max-width: 64rem) { .against { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; } }
 </style>
 </head>
 <body>
