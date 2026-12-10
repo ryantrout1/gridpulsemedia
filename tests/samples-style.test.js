@@ -24,3 +24,13 @@ test('no sample uses frosted glass or gradient blobs', () => {
     assert.doesNotMatch(css, /radial-gradient|conic-gradient/, `${f}: gradient blob`);
   }
 });
+
+test('the site itself squares its corners; only the drawn phones keep theirs', () => {
+  const css = readFileSync('styles.css', 'utf8');
+  const devices = /^\s*\.(phone|phone-screen|hp-phone|hp-screen) \{/;
+  css.split('\n').forEach((line, i) => {
+    if (devices.test(line)) return;
+    for (const m of line.matchAll(/border-radius:\s*([^;}!]+)/g)) assert.ok(/^0(px)?$/.test(m[1].trim()), `styles.css line ${i + 1}: border-radius ${m[1].trim()}`);
+  });
+  assert.doesNotMatch(css, /backdrop-filter/);
+});
