@@ -100,6 +100,14 @@ img { display: block; max-width: 100%; }
 :root { --paper: #FFD6C2; --card: #FFF6F1; --rule: #EDB49A; --muted: #5A4038; }
 /* Accessibility pass (Dec 10 2026): WCAG 2.2 AA fixes */
 .ask { color: var(--cobalt-2); }
+/* Design stories pass (Dec 10 2026): the photo stands as a tall column on the left and the goals read right to left, so this is not another list beside a photo. */
+@media (min-width: 64.01rem) {
+  .hero { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .hero > div:first-child { order: 2; text-align: right; }
+  .stage { order: 1; }
+  .goal { flex-direction: row-reverse; }
+  .hero .lead { margin-left: auto; }
+}
 </style>
 </head>
 <body>
