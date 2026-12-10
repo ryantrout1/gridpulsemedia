@@ -19,7 +19,7 @@ const section = (open) => {
 test('the hero is one message: the outcome headline, the why line under it, no rotating slides', () => {
   const hero = section('<section class="hero"');
   assert.match(hero, /data-sc-act="pin"/, 'the hero is a pinned scroll act');
-  assert.equal((hero.match(/<img class="hb-shot"/g) || []).length, 4, 'four proposal directions swap in the browser');
+  assert.deepEqual([...hero.matchAll(/<img class="hb-shot" style="--k:\d" src="\/images\/work\/([a-z-]+)\.webp/g)].map((m) => m[1]), ['oakline-front-desk', 'hartwell-cost', 'ridgeback-service', 'stride-goals'], 'four directions, each its own color and look');
   assert.doesNotMatch(home, /data-slide|hero-dot|aria-roledescription="carousel"|\[data-slide\]/);
   assert.match(hero, /<h1>More calls, more bookings, fuller slow days\.<\/h1>/);
   assert.match(hero, /<p class="lede">Good businesses shouldn't disappear because marketing is hard\. Tell us which one you want most, and we build your website, Google profile and posts around it\.<\/p>/);
