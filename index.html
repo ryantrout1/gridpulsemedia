@@ -829,7 +829,7 @@ Start with a short summary: the typical monthly price for the full bundle from o
     t.addEventListener('click', () => show(t));
     t.addEventListener('keydown', (e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); } });
   });
-  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); load(root.querySelector('.dp-panel:not([hidden])')); } }, { rootMargin: '400px' }).observe(root);
+  load(root.querySelector('.dp-panel:not([hidden])'));
 })();
 </script>
 </body>
