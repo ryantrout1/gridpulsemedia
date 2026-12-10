@@ -186,10 +186,10 @@ test('moved cards still rise in, still peek on touch, and the outcome rows stack
   assert.match(css, /\.outcome-cards \{ display: grid; grid-template-columns: repeat\(auto-fit, minmax\(min\(100%, 260px\), 1fr\)\);/);
 });
 
-test('the whole page runs hero, Sound familiar, What changes, channels, early numbers, See where you stand, How it works, pricing, questions, close', () => {
-  const order = ['<section class="hero"', '<section class="section familiar"', 'id="outcomes"', '<section class="channels"', 'id="early"', 'id="see"', 'id="how"', 'id="pricing"', 'id="faq"', 'id="book"'].map(at);
+test('the whole page runs hero, Sound familiar, What changes, channels, early numbers, See where you stand, How it works, design, pricing, questions, close', () => {
+  const order = ['<section class="hero"', '<section class="section familiar"', 'id="outcomes"', '<section class="channels"', 'id="early"', 'id="see"', 'id="how"', 'id="design"', 'id="pricing"', 'id="faq"', 'id="book"'].map(at);
   assert.deepEqual([...order].sort((a, b) => a - b), order);
-  assert.equal((home.match(/<section /g) || []).length, 10);
+  assert.equal((home.match(/<section /g) || []).length, 11);
 });
 
 test('See where you stand shows a labeled sample check in the check page\'s own tiles and map, and sends them to run theirs', () => {
@@ -405,4 +405,17 @@ test('the site says live in two weeks, in the hero and How it works, without tem
 
 test('an outlined button on the dark closing band has light text and a light ring', () => {
   assert.match(css, /\.book \.btn-line \{ color: var\(--on-dark\); box-shadow: inset 0 0 0 2px rgba\(255, 255, 255, 0\.7\); \}/);
+});
+
+// How your website gets designed (Ryan, Dec 9 2026): three real proposals, three directions each, disguised, shown live and never linked.
+test('the design section shows nine directions in three tabs, framed, with no links out', () => {
+  const design = section('<section class="section design" id="design"');
+  assert.equal((design.match(/role="tab"/g) || []).length, 3);
+  const frames = [...design.matchAll(/<iframe data-src="(\/samples\/[a-z-]+\/)"/g)].map((m) => m[1]);
+  assert.equal(frames.length, 9);
+  frames.forEach((f) => assert.ok(existsSync('.' + f + 'index.html'), f + ' exists'));
+  assert.doesNotMatch(design, /<a /, 'nothing in the section links to a design');
+  assert.match(design, /Names, people, places and numbers are changed\./);
+  const order = ['id="how"', 'id="design"', 'id="pricing"'].map(at);
+  assert.deepEqual([...order].sort((a, b) => a - b), order);
 });
