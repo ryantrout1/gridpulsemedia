@@ -478,3 +478,19 @@ test('each hero design has its own post, Google profile and weekly note, named f
   assert.doesNotMatch(hero, /Willow|--k:3/);
   assert.match(css, /\.hp-v\[style\*="--k:2"\], \.hb-v\[style\*="--k:2"\] \{ opacity: clamp\(0, \(var\(--r2\) - 0\.5\) \* 12, 1\); \}/);
 });
+
+// Ryan, Dec 10 2026: the hero post looks like a real feed post, not a color card.
+test('each hero post has a profile, a photo with its designed band, the action icons, likes and a caption', () => {
+  const hero = section('<section class="hero"');
+  const posts = hero.split('<div class="hp-v"').slice(1);
+  assert.equal(posts.length, 3);
+  for (const p of posts) {
+    assert.match(p, /class="ig-status"/);
+    assert.match(p, /class="hp-av ig-av"/);
+    assert.match(p, /<div class="hp-post ig-pic"[^>]*><img src="https:\/\/images\.unsplash\.com\/photo-[^"]+" alt=""/);
+    assert.match(p, /class="ig-band"><small>[A-Z ]+<\/small><strong>[^<]+<\/strong>/);
+    assert.equal((p.match(/<svg viewBox="0 0 24 24"/g) || []).length, 4, 'like, comment, share, save');
+    assert.match(p, /<b>\d+ likes<\/b><span class="ig-cap"><b>[a-z]+<\/b> [^<]+<em>#[a-z]+<\/em><\/span>/);
+    assert.doesNotMatch(p, /Sample post/);
+  }
+});
