@@ -965,7 +965,7 @@ Start with a short summary: the typical monthly price for the full bundle from o
       pause.textContent = paused ? 'Play' : 'Pause';
     });
   }
-  window.addEventListener('scroll', function () { var y = window.scrollY; boost = Math.min(9, boost + Math.abs(y - lastY) * 0.06); lastY = y; }, { passive: true });
+  window.addEventListener('scroll', function () { var y = window.scrollY; boost = Math.min(7, boost + Math.min(Math.abs(y - lastY), 80) * 0.05); lastY = y; }, { passive: true });
   (function tick() {
     var now = performance.now();
     state.forEach(function (s) {
