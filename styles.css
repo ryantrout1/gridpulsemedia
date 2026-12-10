@@ -383,7 +383,7 @@ p { margin: 0; }
 .pm .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: center; }
 .pm .pm-pic { position: relative; min-height: 520px; }
 .pm .pm-pic img { position: absolute; inset: 0 0 60px 40px; width: calc(100% - 40px); height: calc(100% - 60px); object-fit: cover; border-radius: 28px; box-shadow: 0 30px 60px rgba(15, 29, 23, 0.18); }
-.pm .pm-listing { left: 0; bottom: 0; width: 270px; animation: d-float 8s ease-in-out infinite; }
+.pm .pm-listing { left: 0; bottom: 0; width: 270px; animation: d-float 4s ease-in-out 1; } /* one float, done inside 5s (WCAG 2.2.2) */
 .pm .pm-listing strong { font-family: var(--display); font-weight: 800; font-size: 21px; line-height: 1.05; }
 .pm .pm-listing em { font-style: normal; color: var(--cta); }
 .pm .pm-reply { right: 16px; top: 24px; width: 250px; }
@@ -825,7 +825,7 @@ p { margin: 0; }
 .guide-finder { margin-top: 32px; padding: 20px; background: var(--sand); border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; gap: 18px; }
 .guide-finder[hidden], .guide-card[hidden], .topic[hidden], .topics[hidden], .start-here[hidden], .finder-clear[hidden] { display: none; }
 .finder-search label, .finder-label { display: block; margin: 0 0 8px; font-size: 16px; font-weight: 700; color: var(--muted); }
-.finder-input { display: block; width: 100%; min-height: 44px; padding: 10px 14px; font: inherit; font-size: 18px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.finder-input { display: block; width: 100%; min-height: 44px; padding: 10px 14px; font: inherit; font-size: 18px; color: var(--ink); background: var(--surface); border: 1px solid var(--field-line); border-radius: 10px; }
 .finder-input:focus-visible, .chip:focus-visible, .finder-clear:focus-visible { outline: 3px solid var(--forest); outline-offset: 2px; }
 .finder-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { min-height: 44px; padding: 8px 16px; font: inherit; font-size: 17px; font-weight: 600; line-height: 1.2; color: var(--ink); background: var(--page); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
