@@ -85,6 +85,7 @@
           <span class="hp-bars"><i style="--h:40%"></i><i style="--h:55%"></i><i style="--h:48%"></i><i style="--h:62%"></i><i style="--h:70%"></i><i class="on" style="--h:84%"></i><i class="top" style="--h:100%"></i></span>
         </div>
       </div>
+      <div class="hb-ctrl" hidden><button type="button" class="hb-btn" data-hb-pause aria-pressed="false">Pause</button><button type="button" class="hb-btn" data-hb-next>Next design</button></div>
     </div>
   </div>
 </section>
@@ -112,7 +113,7 @@
 <section class="work" id="work" aria-labelledby="work-title">
   <div class="wrap work-head">
     <h2 id="work-title">Designs we've proposed lately</h2>
-    <button type="button" class="work-pause" aria-pressed="false" hidden>Pause</button>
+    <div class="work-ctrl"><button type="button" class="work-step" data-step="-1" aria-label="Scroll the designs back">&larr;</button><button type="button" class="work-step" data-step="1" aria-label="Scroll the designs forward">&rarr;</button><button type="button" class="work-pause" aria-pressed="false" hidden>Pause</button></div>
   </div>
   <div class="work-rows">
     <ul class="work-row work-row-a" tabindex="0" aria-label="Sample designs, first row. Drag or swipe to look through them."><li class="work-card"><img src="/images/work/hartwell-push.webp?v=2" alt="Hartwell Injury Law, a sample law firm design" width="800" height="488" decoding="async" draggable="false"><p class="work-name">Hartwell Injury Law<span>Law firm</span></p></li><li class="work-card"><img src="/images/work/oakline-owners.webp?v=2" alt="Oakline Residential, a sample property management design" width="800" height="488" decoding="async" draggable="false"><p class="work-name">Oakline Residential<span>Property management</span></p></li><li class="work-card"><img src="/images/work/hartwell-cost.webp?v=2" alt="Hartwell Injury Law, a sample law firm design" width="800" height="488" decoding="async" draggable="false"><p class="work-name">Hartwell Injury Law<span>Law firm</span></p></li><li class="work-card"><img src="/images/work/stride-goals.webp?v=2" alt="Stride Physical Therapy, a sample physical therapy design" width="800" height="488" decoding="async" draggable="false"><p class="work-name">Stride Physical Therapy<span>Physical therapy</span></p></li><li class="work-card"><img src="/images/work/oakline-front-desk.webp?v=2" alt="Oakline Residential, a sample property management design" width="800" height="488" decoding="async" draggable="false"><p class="work-name">Oakline Residential<span>Property management</span></p></li><li class="work-card" aria-hidden="true"><img src="/images/work/hartwell-push.webp?v=2" alt="" width="800" height="488" decoding="async" draggable="false"><p class="work-name">Hartwell Injury Law<span>Law firm</span></p></li><li class="work-card" aria-hidden="true"><img src="/images/work/oakline-owners.webp?v=2" alt="" width="800" height="488" decoding="async" draggable="false"><p class="work-name">Oakline Residential<span>Property management</span></p></li><li class="work-card" aria-hidden="true"><img src="/images/work/hartwell-cost.webp?v=2" alt="" width="800" height="488" decoding="async" draggable="false"><p class="work-name">Hartwell Injury Law<span>Law firm</span></p></li><li class="work-card" aria-hidden="true"><img src="/images/work/stride-goals.webp?v=2" alt="" width="800" height="488" decoding="async" draggable="false"><p class="work-name">Stride Physical Therapy<span>Physical therapy</span></p></li><li class="work-card" aria-hidden="true"><img src="/images/work/oakline-front-desk.webp?v=2" alt="" width="800" height="488" decoding="async" draggable="false"><p class="work-name">Oakline Residential<span>Property management</span></p></li></ul>
@@ -288,7 +289,7 @@
 <section class="channels" aria-labelledby="channels-title">
   <div class="wrap">
     <span class="eyebrow" id="channels-title">Where we keep you showing up</span>
-    <div class="channel-grid">
+    <div class="channel-grid" tabindex="0" role="region" aria-label="Where we keep you showing up">
       <div class="channel">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color: var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg>
         <b>Your website</b>
@@ -906,8 +907,14 @@ Start with a short summary: the typical monthly price for the full bundle from o
   if (phone && build) {
     var stops = [0, 0.3, 0.58, 0.86], at = 0, timer = null;
     var go = function (i) { at = (i + stops.length) % stops.length; build.style.setProperty('--hb-p', stops[at]); };
-    var run = function () { clearInterval(timer); if (!still) timer = setInterval(function () { go(at + 1); }, 3200); };
+    var held = false, ctrl = document.querySelector('.hb-ctrl'), hbPause = ctrl && ctrl.querySelector('[data-hb-pause]');
+    var run = function () { clearInterval(timer); if (!still && !held) timer = setInterval(function () { go(at + 1); }, 3200); };
     build.classList.add('is-flip'); go(0); run();
+    if (ctrl) {
+      ctrl.hidden = false; hbPause.hidden = still;
+      hbPause.addEventListener('click', function () { held = !held; hbPause.setAttribute('aria-pressed', held ? 'true' : 'false'); hbPause.textContent = held ? 'Play' : 'Pause'; run(); });
+      ctrl.querySelector('[data-hb-next]').addEventListener('click', function () { go(at + 1); run(); });
+    }
     var x0 = null;
     build.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     build.addEventListener('touchend', function (e) {
@@ -956,6 +963,9 @@ Start with a short summary: the typical monthly price for the full bundle from o
     window.addEventListener('pointermove', function (e) { if (!drag) return; touch(s); el.scrollLeft = drag.left - (e.clientX - drag.x); s.pos = el.scrollLeft; });
     window.addEventListener('pointerup', function () { if (!drag) return; drag = null; el.classList.remove('is-drag'); });
     el.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); touch(s); el.scrollBy({ left: d * 420, behavior: 'smooth' }); });
+  });
+  band.querySelectorAll('[data-step]').forEach(function (b) {
+    b.addEventListener('click', function () { var d = +b.getAttribute('data-step'); state.forEach(function (s) { touch(s); s.hold += 400; var el = s.el; if (s.half) { if (d < 0 && el.scrollLeft < 420) el.scrollLeft += s.half; else if (d > 0 && el.scrollLeft > s.half) el.scrollLeft -= s.half; } el.scrollBy({ left: d * 420, behavior: still ? 'auto' : 'smooth' }); }); });
   });
   if (pause) {
     pause.hidden = still;
