@@ -45,29 +45,29 @@ test('How it works has five steps, each with what the owner does and a sample pi
   assert.match(how, /<p class="how-note">The samples are for a made-up business, Willow Salon and Spa\.<\/p>/);
   const steps = howSteps();
   assert.deepEqual(steps.map((s) => text(/<h3>([\s\S]*?)<\/h3>/.exec(s)[1])), [
-    'A call, then your 90-day plan',
-    'Your website, built for you',
+    'Your designs, ready for our first call',
+    'Your 90-day plan',
     'It runs every week',
     'You see what it brought in',
     'Every 90 days, we plan again',
   ]);
   assert.deepEqual(steps.map((s) => text(/<p class="your-part">([\s\S]*?)<\/p>/.exec(s)[1])), [
-    'Your part: one call, then read the plan and ask for changes. It arrives within a couple of days, and nothing is charged until you approve it and your website.',
-    'Your part: about an hour to give us access to your Google profile and social accounts. We show you exactly how.',
+    'Your part: fill in what you can on the Get started form, come to the call, then about an hour to give us access to your Google profile and social accounts. We show you exactly how.',
+    'Your part: read the plan and ask for changes. It arrives within a couple of days, and nothing is charged until you approve it and your website.',
     'Your part: tell us when something changes, like new hours or an event.',
     'Your part: read it.',
     'Your part: one hour, then approve the next plan.',
   ]);
   for (const s of steps) assert.match(s, /<div class="how-pic m-fold">/);
   const links = steps.map((s) => /<a class="how-more" href="(\/[a-z0-9-]+\/)">/.exec(s)?.[1] ?? null);
-  assert.deepEqual(links, ['/90-day-plan-faq/', '/local-business-website-design/', '/instagram-facebook-posting-service/', null, null]);
+  assert.deepEqual(links, ['/local-business-website-design/', '/90-day-plan-faq/', '/instagram-facebook-posting-service/', null, null]);
   for (const l of links.filter(Boolean)) assert.ok(existsSync('.' + l + 'index.html'), l + ' is a page on the site');
   assert.doesNotMatch(how, /how-samples|Lunch rush|class="lane|class="receipt|Posts published/);
   assert.doesNotMatch(css, /\.how-samples|\.lanes \{|\.lane-us|\.receipt/);
 });
 
-test('step 1 shows a page of the plan: the goal, the campaigns and posts from one week', () => {
-  const s = howSteps()[0];
+test('step 2 shows a page of the plan: the goal, the campaigns and posts from one week', () => {
+  const s = howSteps()[1];
   const rows = [...s.matchAll(/<li><span>([^<]*)<\/span><b>([^<]*)<\/b><\/li>/g)].map((m) => [m[1], m[2]]);
   assert.deepEqual(rows, [
     ['Goal', 'Fill Tuesday and Wednesday chairs'],
@@ -82,8 +82,9 @@ test('step 1 shows a page of the plan: the goal, the campaigns and posts from on
   assert.match(text(s), /Every week of the quarter is planned like this, plus 2 articles a month\./);
 });
 
-test('step 2 shows the website on a phone, matching the Google profile', () => {
-  const s = howSteps()[1];
+test('step 1 shows the website on a phone, matching the Google profile, with designs before the call', () => {
+  const s = howSteps()[0];
+  assert.match(text(s), /We come to our first call with a few design starting points/);
   assert.match(s, /<div class="phone"/);
   assert.match(text(s), /Willow Salon and Spa/);
   assert.match(text(s), /Book an appointment/);
@@ -400,7 +401,7 @@ test('the site says live in two weeks, in the hero and How it works, without tem
   assert.match(section('<section class="hero"'), /<p class="hero-fine">Live in two weeks\./);
   const how = section('<section class="section" id="how"');
   assert.match(how, /it's live within two weeks/);
-  assert.deepEqual([...how.matchAll(/<li><b>([^<]*)<\/b><span>([^<]*)<\/span><\/li>/g)].map((m) => m[1] + ': ' + m[2]), ['Day 1: Our call', 'Next: Your first design', "Day 14: You're live"]);
+  assert.deepEqual([...how.matchAll(/<li><b>([^<]*)<\/b><span>([^<]*)<\/span><\/li>/g)].map((m) => m[1] + ': ' + m[2]), ['First: You tell us about you', 'Our call: Your first designs', "Day 14: You're live"]);
   assert.doesNotMatch(how, /pick from|5 or 6|designs to choose/i);
 });
 

@@ -7,7 +7,7 @@
 import crypto from 'node:crypto';
 
 // Key, label (used in the email fallback) and the longest value kept, the same limits the engine keeps.
-// The order is the order of the payload sent to the engine. The last 7 are the optional answers; the
+// The order is the order of the payload sent to the engine. The last 9 are the optional answers; the
 // engine keeps the same list (apps/engine/src/lib/leads/answers.ts in the miloe repo), so change both together.
 const FIELDS = [
   ['business', 'Business', 200],
@@ -27,6 +27,8 @@ const FIELDS = [
   ['admired', 'Businesses they admire or compete with', 500],
   ['branding', 'Branding', 500],
   ['photos', 'Photos link', 500],
+  ['goal', 'What they want most', 200],
+  ['customers', 'Their best customers', 500],
 ];
 
 // The types on the form. The engine maps each to an industry (apps/engine/src/lib/leads/derive.ts).
@@ -39,7 +41,7 @@ const MIN_FILL_MS = 3000;
 // Junk filters (Miloe plan: block junk submissions). The audience is US only, so any
 // letter outside the Latin script is refused in the typed fields, and business and name may not hold a link.
 // The website, Google, Instagram and Facebook fields and the photos link are links by nature and are not checked.
-const SCRIPT_CHECKED = ['business', 'name', 'type', 'fix', 'heard', 'phone', 'doWhat', 'otherSocial', 'likedSites', 'admired', 'branding'];
+const SCRIPT_CHECKED = ['business', 'name', 'type', 'fix', 'heard', 'phone', 'doWhat', 'otherSocial', 'likedSites', 'admired', 'branding', 'goal', 'customers'];
 const FOREIGN_SCRIPT = /[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u;
 const LINK = /:\/\/|\bwww\.|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}\/\S*/i;
 

@@ -10,7 +10,7 @@ import handler from '../api/start.js';
 // These two lists are pinned in the engine's tests too (apps/engine/tests/leads-answers.test.js and
 // leads-pure.test.ts in the miloe repo). Change them in both repos, engine first.
 const TYPES = ['Esthetician or spa', 'Hair salon or barber', 'Plumber', 'Electrician', 'HVAC', 'Restaurant or food', 'Retail', 'Professional services', 'Something else'];
-const ANSWER_KEYS = ['phone', 'doWhat', 'otherSocial', 'likedSites', 'admired', 'branding', 'photos'];
+const ANSWER_KEYS = ['phone', 'doWhat', 'otherSocial', 'likedSites', 'admired', 'branding', 'photos', 'goal', 'customers'];
 const PAYLOAD_KEYS = ['source', 'business', 'name', 'email', 'type', 'website', 'google', 'instagram', 'facebook', 'fix', 'heard', ...ANSWER_KEYS];
 
 const SECRET = 'k'.repeat(40);
@@ -19,6 +19,7 @@ const GOOD = { business: 'Sunrise Plumbing', name: 'Dana Reyes', email: 'dana@ex
 const ALL_ANSWERS = {
   phone: '555 0100', doWhat: 'Plumbing and water heaters', otherSocial: 'TikTok @sunriseplumbing', likedSites: 'joesplumbing.com, clean photos',
   admired: 'Joe\'s Plumbing', branding: 'Navy and gold, logo at https://example.com/logo.png', photos: 'https://drive.google.com/drive/folders/abc',
+  goal: 'More calls', customers: 'Homeowners in Buckeye with older water heaters',
 };
 
 const saved = {};
@@ -80,7 +81,7 @@ test('a good submission goes to the engine once and lands on the thank-you page'
   assert.equal(toEngine(calls).length, 1);
 });
 
-test('the engine payload carries the 11 original keys and the 7 optional answers, in this order', async () => {
+test('the engine payload carries the 11 original keys and the 9 optional answers, in this order', async () => {
   const calls = installFetch();
   await post({ ...GOOD, ...ALL_ANSWERS, website: 'sunrise.com', google: 'g', instagram: '@s', facebook: 'f', fix: 'More calls', heard: 'A friend' });
   const payload = payloadOf(calls);
@@ -293,7 +294,8 @@ test('the page says nothing is charged until the plan and website are approved, 
   assert.ok(after, 'the section is there');
   const [call, ...rest] = after[1].split('</p>');
   const later = rest.join(' ');
-  assert.match(call, /setup call/);
+  assert.match(call, /pick a time for a call, usually within one business day/);
+  assert.match(call, /Before the call we design a few starting points for your website/);
   assert.doesNotMatch(call, /90-day/);
   assert.match(later, /pick a launch date/);
   assert.doesNotMatch(later, /after you pay/i);

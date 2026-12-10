@@ -47,14 +47,21 @@ test('the 90-day plan FAQ leads with what the plan is and how the channels work 
 
 test('the home page does not say the 90-day plan is built on the setup call, and says what the plan is', () => {
   const home = readFileSync('index.html', 'utf8');
-  const step = /<h3>(A call, then your[\s\S]*?)<\/h3>\s*<p>([^<]*)<\/p>/.exec(home);
-  assert.ok(step, 'step 1 is there');
-  assert.equal(step[1].replace(/<[^>]*>/g, ''), 'A call, then your 90-day plan');
+  const step = /<h3>(Your <span[^>]*>90-day<\/span> plan)<\/h3>\s*<p>([^<]*)<\/p>/.exec(home);
+  assert.ok(step, 'the plan step is there');
   assert.doesNotMatch(step[2], /then map out the next 90 days/);
-  assert.match(step[2], /Once you start, we write the plan: the goal for the quarter, the campaigns, and every post/);
-  assert.match(home, /<p class="your-part"><b>Your part:<\/b> one call, then read the plan and ask for changes\./);
+  assert.match(step[2], /Once you start, we write the plan around your goals: the goal for the quarter, the campaigns, and every post/);
+  assert.match(home, /<p class="your-part"><b>Your part:<\/b> read the plan and ask for changes\./);
   assert.doesNotMatch(step[2], /everywhere/i);
   for (const re of ON_THE_CALL) assert.doesNotMatch(home, re);
+});
+
+// Ryan, Dec 10 2026: the form comes first, then designs, then the call. No page says designs come after the call.
+test('the site says the designs come before the call, not after', () => {
+  for (const f of ['index.html', 'start/index.html', 'start/thanks/index.html', 'industries/property-management/index.html', 'content/pages/local-business-website-design.md']) {
+    assert.doesNotMatch(readFileSync(f, 'utf8'), /After our call, we design/i, f);
+  }
+  assert.match(readFileSync('start/thanks/index.html', 'utf8'), /usually within one business day\. We'll bring a few design starting points/);
 });
 
 test('the plan leads the included list and the pricing section says it is built around goals', () => {

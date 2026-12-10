@@ -35,7 +35,7 @@ works the visitor sees an error rather than a thank-you.
 
 ## Form fields and bot checks
 
-Four fields are required: business, name, email and type of business. Everything else is optional and helps prepare the first call. The list of types and the 7 optional answers (`phone`, `doWhat`, `otherSocial`, `likedSites`, `admired`, `branding`, `photos`) live in `api/start.js`, and the engine keeps the same lists (`derive.ts` and `answers.ts` under `apps/engine/src/lib/leads/` in the miloe repo). Change both together, engine first, or answers are dropped.
+Four fields are required: business, name, email and type of business. Everything else is optional and helps prepare the first call. The list of types and the 9 optional answers (`phone`, `doWhat`, `otherSocial`, `likedSites`, `admired`, `branding`, `photos`) live in `api/start.js`, and the engine keeps the same lists (`derive.ts` and `answers.ts` under `apps/engine/src/lib/leads/` in the miloe repo). Change both together, engine first, or answers are dropped.
 
 Bot checks, in order: the hidden `fax` field (a quiet thank-you), a timing check (the page fills in `ms`, how long it was open; under 3 seconds gets a retry page and nothing is sent), then Turnstile.
 
