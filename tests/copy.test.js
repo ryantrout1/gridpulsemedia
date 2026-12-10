@@ -116,7 +116,7 @@ test('the home page has a copyable, neutral prompt that lists every service in t
   assert.match(prompt, /setup fees and contract lengths/);
   assert.doesNotMatch(prompt, /small business|Buckeye|Arizona|Phoenix|West Valley|Grid Pulse|\$/i);
   assert.doesNotMatch(prompt, /[<>&]|[‒–—―]/);
-  assert.ok(home.indexOf('class="diy-check"') > home.indexOf('class="compare"'), 'it sits under the cost table');
+  assert.ok(home.indexOf('class="diy-check"') > home.indexOf('class="compare'), 'it sits under the cost table');
   assert.ok(home.indexOf('class="diy-check"') < home.indexOf('id="faq"'), 'and before the questions');
 });
 

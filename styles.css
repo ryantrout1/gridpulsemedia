@@ -1208,19 +1208,16 @@ p a, li a, dd a { overflow-wrap: anywhere; }
 .work-pause:hover { background: var(--ink); color: var(--on-dark); }
 .work-pause[hidden] { display: none; }
 .work-rows { display: flex; flex-direction: column; gap: 24px; }
-.work-row { list-style: none; margin: 0; padding: 0; display: flex; gap: 24px; width: max-content; }
-.work-row-a { animation: work-left 90s linear infinite; }
-.work-row-b { animation: work-right 100s linear infinite; }
-.work:hover .work-row, .work:focus-within .work-row, .work.is-paused .work-row { animation-play-state: paused; }
-@keyframes work-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@keyframes work-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-.work-card { width: 400px; flex: none; display: flex; flex-direction: column; gap: 10px; }
+.work-row { list-style: none; margin: 0; padding: 0; display: flex; gap: 24px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; outline-offset: -3px; }
+.work-row::-webkit-scrollbar { display: none; }
+.work-row.is-drag { cursor: grabbing; user-select: none; }
+.work-card img { pointer-events: none; }
+.work-card { width: 440px; flex: none; display: flex; flex-direction: column; gap: 10px; }
 .work-card img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: var(--tint); }
 .work-name { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; color: var(--ink); font-size: 16px; }
 .work-name span { font-weight: 500; color: var(--muted); }
 .work-note { margin-top: 24px; color: var(--muted); font-size: 16px; }
 @media (max-width: 600px) { .work-card { width: 280px; } }
-@media (prefers-reduced-motion: reduce) { .work-row { animation: none; width: auto; flex-wrap: nowrap; overflow-x: auto; } }
 
 /* ===== Motion pass (Dec 9 2026): scroll-craft engine + Impeccable. The hero builds a site as you scroll. ===== */
 ::selection { background: var(--cta); color: var(--on-cta); }
@@ -1339,4 +1336,67 @@ h1, h2 { font-weight: 700; letter-spacing: -0.035em; }
 @media (prefers-reduced-motion: reduce) {
   .hero-copy > *, .hb-browser, .hb-shot, .hb-wire i, .hb-plane > *, .hb-google, .hb-note { animation: none !important; }
   .hb-shot { transform: none !important; }
+}
+
+/* ===== Phone first (Dec 9 2026, plan claude/gpm-mobile-first-plan.md) ===== */
+.m-more, .m-bar { display: none; }
+@property --hb-p { syntax: '<number>'; inherits: true; initial-value: 0; }
+@media (max-width: 900px) {
+  /* Long parts fold behind one button; without JS everything shows */
+  .js section:not(.m-open) .m-fold { display: none; }
+  .m-more { display: inline-flex; align-items: center; min-height: 48px; margin-top: 20px; padding: 0 22px; font: inherit; font-weight: 600; font-size: 17px; color: inherit; background: transparent; border: 1.5px solid currentColor; border-radius: 999px; cursor: pointer; }
+  .m-more::after { content: ""; width: 8px; height: 8px; margin-left: 12px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform 0.25s ease; }
+  .m-more[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
+  html:not(.js) .m-more { display: none; }
+  .section { padding: 56px 0; }
+  .section-head { margin-bottom: 28px; }
+
+  /* Hero: no pin; the browser flips on its own */
+  .hero-stage { min-height: 0; height: auto; padding: 28px 0 8px; }
+  .hero-build.is-flip { --p: var(--hb-p); transition: --hb-p 0.9s cubic-bezier(0.77, 0, 0.175, 1); touch-action: pan-y; }
+  .hero-build { padding: 8px 0 0; }
+  .hb-browser { border-radius: 10px; }
+  .hb-bar { height: 30px; }
+  .hb-url { height: 20px; line-height: 20px; font-size: 12px; }
+  .hero .cta-row { gap: 10px 18px; }
+  .hero .btn-line { background: none; box-shadow: none; padding: 0; min-height: 44px; text-decoration: underline; text-underline-offset: 5px; }
+
+  /* Worries: stacked, no pin */
+  .familiar { padding: 56px 0; }
+  .fam-stage { height: auto; }
+  .fam-lines { gap: 22px; }
+  .fam-lines p { grid-area: auto; font-size: clamp(24px, 6.4vw, 32px); }
+  .fam-ticks { display: none; }
+
+  /* Channels: one swipeable row */
+  .channel-grid { display: flex; overflow-x: auto; gap: 12px; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -24px; padding-inline: 24px; }
+  .channel-grid::-webkit-scrollbar { display: none; }
+  .channel { flex: 0 0 64%; scroll-snap-align: start; }
+
+  /* Early numbers: tighter */
+  .early-when { font-size: 13px; }
+  .early-note { font-size: 15px; }
+
+  /* The deep design walk-through is a desktop thing; the band carries it on phones */
+  .design, .work-note a { display: none; }
+  .work-card { width: 290px; }
+  .tell-band { padding: 8px 0 40px; }
+
+  /* How it works: titles and your part show; the long text opens with the button */
+  .js #how:not(.m-open) .how-copy > p:not(.your-part), .js #how:not(.m-open) .how-copy > .how-more { display: none; }
+  .how-steps { gap: 20px; }
+  /* Early numbers: one compact row per client */
+  .early-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; padding: 16px 18px; border-radius: 16px; }
+  .early-up { order: 0; grid-column: 2; grid-row: 1 / span 3; align-self: center; font-size: 40px; }
+  .early-num { font-size: 22px; }
+  .early-who, .early-num, .early-when { grid-column: 1; }
+  .early-rows { gap: 10px; }
+  .launch-line { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .launch-line li { padding: 12px !important; min-width: 0; }
+  .early-why { padding: 20px; gap: 8px; }
+  /* Free check bar */
+  .m-bar { display: flex; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 70; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 20px; border-radius: 999px; background: var(--cta); color: var(--on-cta); font-weight: 700; font-size: 17px; text-decoration: none; box-shadow: 0 2px 4px rgba(15, 29, 23, 0.12), 0 14px 30px -10px rgba(15, 29, 23, 0.45); transform: translateY(140%); transition: transform 0.35s var(--sc-ease-out); }
+  .m-bar span { font-weight: 500; font-size: 14px; }
+  .m-bar.is-on { transform: none; }
+  .site-footer { padding-bottom: 96px; }
 }

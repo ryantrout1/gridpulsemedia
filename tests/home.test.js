@@ -58,7 +58,7 @@ test('How it works has five steps, each with what the owner does and a sample pi
     'Your part: read it.',
     'Your part: one hour, then approve the next plan.',
   ]);
-  for (const s of steps) assert.match(s, /<div class="how-pic">/);
+  for (const s of steps) assert.match(s, /<div class="how-pic m-fold">/);
   const links = steps.map((s) => /<a class="how-more" href="(\/[a-z0-9-]+\/)">/.exec(s)?.[1] ?? null);
   assert.deepEqual(links, ['/90-day-plan-faq/', '/local-business-website-design/', '/instagram-facebook-posting-service/', null, null]);
   for (const l of links.filter(Boolean)) assert.ok(existsSync('.' + l + 'index.html'), l + ' is a page on the site');
@@ -166,15 +166,15 @@ test('What changes: three outcomes, each a worry, the outcome and what changes, 
     const copy = /<div class="outcome-copy">\s*<span class="eyebrow">([^<]*)<\/span>\s*<h3>([^<]*)<\/h3>\s*<p>([^<]*)<\/p>\s*<\/div>/.exec(b);
     assert.ok(copy, title + ': worry, outcome and line');
     assert.deepEqual(copy.slice(1), [eyebrow, title, line]);
-    const inCards = b.slice(b.indexOf('<div class="outcome-cards">'));
-    assert.ok(b.indexOf('<div class="outcome-cards">') > b.indexOf('<div class="outcome-copy">'), title + ': cards come under the outcome');
+    const inCards = b.slice(b.indexOf('<div class="outcome-cards m-fold">'));
+    assert.ok(b.indexOf('<div class="outcome-cards m-fold">') > b.indexOf('<div class="outcome-copy">'), title + ': cards come under the outcome');
     assert.deepEqual([...inCards.matchAll(/<div class="flip-face flip-front">\s*<h3>([^<]*)<\/h3>/g)].map((m) => m[1]), cards, title + ': its cards');
   });
   const fronts = [...home.matchAll(/<div class="flip-face flip-front">\s*<h3>([^<]*)<\/h3>/g)].map((m) => m[1]);
   assert.deepEqual(fronts.sort(), want.flatMap((w) => w[3]).sort(), 'each card once, all inside an outcome');
-  const band = sec.slice(sec.lastIndexOf('<div class="included-grid">'));
-  assert.ok(sec.lastIndexOf('<div class="included-grid">') > sec.lastIndexOf('<div class="outcome"'), 'the plan band comes after the three outcomes');
-  assert.match(band, /^<div class="included-grid">\s*<article class="inc-card">\s*<h3>A marketing plan built around your goals<\/h3>/);
+  const band = sec.slice(sec.lastIndexOf('<div class="included-grid m-fold">'));
+  assert.ok(sec.lastIndexOf('<div class="included-grid m-fold">') > sec.lastIndexOf('<div class="outcome"'), 'the plan band comes after the three outcomes');
+  assert.match(band, /^<div class="included-grid m-fold">\s*<article class="inc-card">\s*<h3>A marketing plan built around your goals<\/h3>/);
   assert.doesNotMatch(band, /has-flip/);
 });
 
@@ -290,7 +290,7 @@ const EVERY_MONTH = [
 const dollars = (s) => Number(s.replace(/,/g, ''));
 
 test('the cost table runs one time, then every month, then the cheapest of each added up, each row with real companies', () => {
-  const box = home.slice(at('<div class="compare">'), at('<div class="diy-check"'));
+  const box = home.slice(at('<div class="compare m-fold">'), at('<div class="diy-check"'));
   assert.match(box, /<h3>What this costs elsewhere<\/h3>\s*<p class="compare-lede">Real companies and the prices they publish\. Click a name to check it yourself\.<\/p>/);
   assert.match(box, /<h4 class="compare-part">1\. Buy it piece by piece<\/h4>/);
   assert.match(box, /<thead><tr><th scope="col">What you need<\/th><th scope="col">Who sells it, and for how much<\/th><th scope="col">With us<\/th><\/tr><\/thead>/);
@@ -327,7 +327,7 @@ test('the cost table runs one time, then every month, then the cheapest of each 
 });
 
 test('then one company that bundles it, then Grid Pulse Media, then where the prices come from', () => {
-  const box = home.slice(at('<div class="compare">'), at('<div class="diy-check"'));
+  const box = home.slice(at('<div class="compare m-fold">'), at('<div class="diy-check"'));
   assert.ok(box.indexOf('2. Or one company that bundles it') > box.indexOf('</table>'));
   const bundles = [...box.matchAll(/<article class="bundle"><h5><a href="([^"]+)" target="_blank" rel="noopener">([^<]+)<\/a><\/h5><p>([^<]+)<\/p><\/article>/g)].map((m) => [m[2], m[1], m[3]]);
   assert.deepEqual(bundles, [
@@ -421,13 +421,24 @@ test('the design section shows twelve directions in four tabs, framed, with no l
   assert.deepEqual([...order].sort((a, b) => a - b), order);
 });
 
-test('designs band: two rows of the 12 real sample stills, no links out', () => {
-  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  const at = html.indexOf('<section class="work"');
-  const band = html.slice(at, html.indexOf('</section>', at));
-  assert.equal((band.match(/<ul class="work-row /g) || []).length, 2);
-  const imgs = [...new Set([...band.matchAll(/src="\/images\/work\/([a-z-]+)\.webp"/g)].map((m) => m[1]))];
-  assert.equal(imgs.length, 12);
-  for (const s of imgs) assert.ok(existsSync(new URL(`../images/work/${s}.webp`, import.meta.url)), s);
+test('designs band: dark designs on top, light below, no look-alikes, drag and swipe, no links out', () => {
+  const at = home.indexOf('<section class="work"');
+  const band = home.slice(at, home.indexOf('</section>', at));
+  const row = (cls) => [...new Set([...band.slice(band.indexOf(cls)).split('</ul>')[0].matchAll(/src="\/images\/work\/([a-z-]+)\.webp"/g)].map((m) => m[1]))];
+  const top = row('work-row-a'), bottom = row('work-row-b');
+  assert.deepEqual(top, ['hartwell-push', 'oakline-map', 'stride-clinic', 'hartwell-cost']);
+  assert.deepEqual(bottom, ['oakline-front-desk', 'stride-goals', 'hartwell-voice', 'ridgeback-service', 'stride-start', 'oakline-owners']);
+  for (const twin of ['ridgeback-race', 'ridgeback-builds']) assert.ok(!band.includes(twin), twin + ' looks too much like Hartwell push to share the band');
+  for (const s of [...top, ...bottom]) assert.ok(existsSync(new URL(`../images/work/${s}.webp`, import.meta.url)), s);
   assert.ok(!/href="https?:/.test(band));
+  assert.doesNotMatch(css, /\.work:hover \.work-row/, 'no hover pause, it sticks on touch');
+  assert.match(home, /el\.addEventListener\('pointerdown'/, 'mouse drag');
+});
+
+test('phone first: nothing pinned on phones, long parts fold, the check stays one tap away', () => {
+  assert.match(home, /if \(phone\) \{\s*document\.querySelectorAll\('\[data-sc-act\]'\)/);
+  assert.equal((home.match(/class="m-more"/g) || []).length, 4);
+  assert.match(css, /\.js section:not\(\.m-open\) \.m-fold \{ display: none; \}/);
+  assert.match(home, /<a class="m-bar" href="\/check\/">Free online check/);
+  assert.ok(home.indexOf('ScrollCraft.mount') > home.indexOf("removeAttribute('data-sc-act')"), 'pins are stripped before the engine mounts');
 });
