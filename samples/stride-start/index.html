@@ -7,224 +7,244 @@
 <title>Find your starting point | Sample design by Grid Pulse Media</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root { --bg: #0c1f1a; --bg-2: #12302a; --line: rgba(206,255,232,.14); --text: #d9ece4; --muted: #8fb0a4; --mint: #7cf5c4; --mint-2: #b8ffe2; --white: #f4fbf8; --display: "Space Grotesk", system-ui, sans-serif; --body: "Inter", system-ui, sans-serif; --ease: cubic-bezier(.16,1,.3,1); }
-*, *::before, *::after { box-sizing: border-box; }
+:root { --paper: #f1ede4; --paper-2: #e8e3d7; --ink: #1b1a17; --ink-2: #4a473f; --muted: #8a857a; --red: #d2261c; --blue: #1f3fae; --grid: rgba(27,26,23,.07); --serif: "Libre Caslon Text", Georgia, serif; --mono: "IBM Plex Mono", ui-monospace, monospace; --ease: cubic-bezier(.16,1,.3,1); }
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.6 var(--body); overflow-x: clip; }
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(60% 50% at 80% 10%, rgba(124,245,196,.14), transparent 60%), radial-gradient(50% 50% at 0% 100%, rgba(60,140,255,.12), transparent 60%); }
-:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
-h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 700; color: var(--white); letter-spacing: -0.03em; line-height: 1; text-wrap: balance; }
+body { margin: 0; background: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; color: var(--ink-2); font: 400 .9375rem/1.55 var(--mono); overflow-x: clip; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; color: var(--ink); letter-spacing: -0.015em; line-height: 1.02; }
 p { margin: 0; }
-.wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 56px); }
-.sample-tag { position: relative; z-index: 60; display: block; margin: 0; padding: 7px 16px; text-align: center; font: 600 12px/1.3 system-ui, sans-serif; background: var(--mint); color: var(--bg); }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 14px; background: var(--mint); color: var(--bg); font: 600 1rem/1 var(--body); text-decoration: none; border: 0; cursor: pointer; transition: background .2s, transform .25s var(--ease), box-shadow .3s; }
-.btn:hover { background: var(--mint-2); transform: translateY(-2px); box-shadow: 0 10px 30px -10px rgba(124,245,196,.6); }
-.btn--line { background: transparent; color: var(--white); box-shadow: inset 0 0 0 1px var(--line); }
-.btn--line:hover { background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px var(--mint); }
+.wrap { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: clamp(16px, 3vw, 40px); }
+.label { font: 500 .6875rem/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.sample-tag { position: relative; z-index: 60; display: block; margin: 0; padding: 7px 16px; text-align: center; font: 600 12px/1.3 system-ui, sans-serif; background: var(--ink); color: var(--paper); }
 .cs { display: none; }
 
-.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 80px; border-bottom: 1px solid var(--line); }
-.mark { display: inline-flex; align-items: center; gap: 10px; color: var(--white); text-decoration: none; font: 700 1.25rem/1 var(--display); }
-.mark svg { width: 28px; height: 28px; }
-.bar nav { display: flex; align-items: center; gap: 24px; }
-.bar nav a.nl { color: var(--text); text-decoration: none; font-weight: 500; }
-.bar nav a.nl:hover { color: var(--mint); }
-.bar .btn { min-height: 44px; padding: 0 18px; }
+.bar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; border-bottom: 1px solid var(--ink); }
+.mark { color: var(--ink); text-decoration: none; font: 700 1.25rem/1 var(--serif); }
+.mark span { font: 500 .6875rem var(--mono); letter-spacing: .14em; color: var(--red); margin-left: 8px; vertical-align: middle; }
+.bar nav { display: flex; gap: 24px; align-items: center; }
+.bar nav a { color: var(--ink); text-decoration: none; }
+.bar nav a:hover { color: var(--red); }
+.bar .call { padding: 10px 14px; border: 1px solid var(--ink); }
+.bar .call:hover { background: var(--ink); color: var(--paper); }
 
-.top { padding-block: 48px 24px; }
-.top h1 { font-size: clamp(2.6rem, 1rem + 4vw, 4.8rem); animation: in .8s var(--ease) both; }
-.top h1 span { color: var(--mint); }
-.top p { margin-top: 14px; max-width: 54ch; color: var(--muted); font-size: 1.125rem; animation: in .8s .1s var(--ease) both; }
-@keyframes in { from { opacity: 0; transform: translateY(16px); } }
+.title { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; align-items: end; padding-block: 40px 28px; border-bottom: 1px solid var(--ink); }
+.title h1 { font-size: clamp(2.8rem, 1rem + 4.6vw, 6rem); }
+.title h1 em { color: var(--red); }
+.title p { max-width: 44ch; }
+.title .no { justify-self: end; text-align: right; }
 
-.tool { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr); gap: 20px; padding-bottom: 96px; align-items: start; }
-.panel { border: 1px solid var(--line); border-radius: 24px; background: rgba(18,48,42,.6); backdrop-filter: blur(10px); padding: 24px; animation: in .9s var(--ease) both; }
-.panel:nth-child(2) { animation-delay: .1s; } .panel:nth-child(3) { animation-delay: .2s; }
-.q { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
-.q h2 { font-size: 1.25rem; letter-spacing: -0.01em; }
-.q span { font: 500 .8125rem var(--display); color: var(--muted); }
+/* the chart */
+.chart { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr); border-bottom: 1px solid var(--ink); }
+.chart > section { padding: 24px clamp(16px, 2vw, 28px) 32px; }
+.chart > section + section { border-left: 1px solid var(--ink); }
+.step { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+.step b { font: 600 .75rem var(--mono); color: var(--paper); background: var(--ink); padding: 2px 6px; }
+.step h2 { font-size: 1.75rem; }
 
-/* body map */
-.body { position: relative; margin: 4px auto 0; width: min(100%, 300px); }
-.body svg { width: 100%; height: auto; display: block; }
-.body .fig { fill: rgba(206,255,232,.07); stroke: rgba(206,255,232,.28); stroke-width: 1.5; }
-.spot { position: absolute; left: var(--x); top: var(--y); width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
-.spot::before { content: ""; position: absolute; inset: 13px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 0 rgba(124,245,196,.6); animation: ping 2.4s infinite; animation-delay: var(--d); }
-.spot::after { content: attr(data-label); position: absolute; left: 50%; top: -6px; transform: translate(-50%, -100%); padding: 4px 8px; border-radius: 8px; background: var(--white); color: var(--bg); font: 600 .75rem/1 var(--body); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s; }
-.spot:hover::after, .spot:focus-visible::after, .spot[aria-pressed="true"]::after { opacity: 1; }
-.spot[aria-pressed="true"]::before { inset: 9px; background: var(--white); box-shadow: 0 0 0 8px rgba(124,245,196,.35), 0 0 30px rgba(124,245,196,.9); animation: none; }
-@keyframes ping { 70% { box-shadow: 0 0 0 14px rgba(124,245,196,0); } 100% { box-shadow: 0 0 0 0 rgba(124,245,196,0); } }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: transparent; color: var(--text); font: 500 .9375rem/1.2 var(--body); cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
-.chip:hover { border-color: var(--mint); }
-.chip[aria-pressed="true"] { background: var(--mint); border-color: var(--mint); color: var(--bg); }
-.qgroup + .qgroup { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.fig { position: relative; max-width: 360px; margin: 8px auto 0; }
+.fig svg { width: 100%; height: auto; display: block; overflow: visible; }
+.fig .outline { fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linejoin: round; stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: draw 2.4s var(--ease) .2s forwards; }
+.fig .center { stroke: var(--red); stroke-width: .8; stroke-dasharray: 3 4; opacity: .6; }
+.fig .tick { stroke: var(--ink); stroke-width: .8; }
+.fig text { font: 500 8px var(--mono); fill: var(--muted); letter-spacing: .08em; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.pt { position: absolute; left: var(--x); top: var(--y); width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: none; cursor: pointer; }
+.pt::before, .pt::after { content: ""; position: absolute; left: 50%; top: 50%; background: var(--ink); transform: translate(-50%, -50%); transition: background .2s, width .3s var(--ease), height .3s var(--ease); }
+.pt::before { width: 18px; height: 1.5px; } .pt::after { width: 1.5px; height: 18px; }
+.pt span { position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; font: 500 .6875rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); pointer-events: none; }
+.pt.l span { right: 40px; } .pt.r span { left: 40px; }
+.pt span::before { content: ""; position: absolute; top: 50%; width: 22px; height: 1px; background: var(--ink); }
+.pt.l span::before { right: -28px; } .pt.r span::before { left: -28px; }
+.pt:hover::before, .pt:hover::after { background: var(--red); }
+.pt[aria-pressed="true"]::before, .pt[aria-pressed="true"]::after { background: var(--red); width: 26px; }
+.pt[aria-pressed="true"]::after { width: 1.5px; height: 26px; }
+.pt[aria-pressed="true"] span { color: var(--red); }
+.pt[aria-pressed="true"] { animation: hit .5s var(--ease); }
+@keyframes hit { 30% { transform: scale(1.4); } }
 
-/* plan */
-.plan { position: sticky; top: 20px; background: linear-gradient(160deg, rgba(124,245,196,.16), rgba(18,48,42,.7) 40%); border-color: rgba(124,245,196,.35); }
-.plan h2 { font-size: 1.75rem; }
-.plan .sub { margin-top: 8px; color: var(--muted); font-size: .9375rem; }
-.rows { margin: 18px 0 0; }
-.rows div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); }
-.rows dt { font: 500 .8125rem/1.5 var(--display); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
-.rows dd { margin: 0; color: var(--white); font-weight: 500; }
-.rows dd.flash { animation: flash .7s var(--ease); }
-@keyframes flash { 0% { color: var(--mint); transform: translateX(6px); } 100% { transform: none; } }
-.tl { margin-top: 18px; }
-.tl__bars { display: flex; align-items: flex-end; gap: 5px; height: 64px; }
-.tl__bars i { flex: 1; border-radius: 6px 6px 2px 2px; background: rgba(124,245,196,.25); height: var(--h); transition: height .7s var(--ease), background .3s; }
-.tl__bars i.on { background: var(--mint); }
-.tl__ax { display: flex; justify-content: space-between; margin-top: 6px; font: 500 .75rem var(--display); color: var(--muted); }
-.slots { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-.slot { min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1px dashed rgba(124,245,196,.45); background: transparent; color: var(--white); font: 500 .875rem var(--body); cursor: pointer; }
-.slot:hover, .slot[aria-pressed="true"] { border-style: solid; background: rgba(124,245,196,.12); }
-.plan .btn { width: 100%; margin-top: 18px; }
-.plan .alt { margin-top: 10px; text-align: center; font-size: .875rem; color: var(--muted); }
+.boxes { display: grid; gap: 0; border-top: 1px solid var(--ink); }
+.box { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: center; width: 100%; min-height: 48px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--ink); background: none; color: var(--ink); font: 400 .9375rem var(--mono); text-align: left; cursor: pointer; }
+.box i { position: relative; width: 18px; height: 18px; border: 1.5px solid var(--ink); }
+.box[aria-pressed="true"] i::before, .box[aria-pressed="true"] i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 20px; height: 2px; background: var(--red); transform: translate(-50%, -50%) rotate(45deg); }
+.box[aria-pressed="true"] i::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.box[aria-pressed="true"] { color: var(--red); }
+.box:hover { background: var(--paper-2); }
+.group + .group { margin-top: 28px; }
 
-.team { padding-block: 80px 100px; border-top: 1px solid var(--line); }
-.team h2 { font-size: clamp(2rem, 1rem + 2.6vw, 3.2rem); }
-.people { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.person { padding: 22px; border-radius: 20px; border: 1px solid var(--line); background: rgba(18,48,42,.5); transition: border-color .3s, transform .4s var(--ease); }
-.person:hover { border-color: var(--mint); transform: translateY(-4px); }
-.av { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(135deg, var(--mint), #3c8cff); color: var(--bg); font: 700 1.25rem var(--display); }
-.person b { display: block; margin-top: 14px; color: var(--white); font: 700 1.125rem var(--display); }
-.person span { display: block; color: var(--muted); font-size: .9375rem; }
-.person em { display: inline-block; margin-top: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(124,245,196,.12); color: var(--mint); font-style: normal; font-size: .8125rem; }
-.foot { padding-block: 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9375rem; }
-.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-.rise { opacity: 0; transform: translateY(24px); transition: opacity .8s, transform .9s var(--ease); }
-.rise.in { opacity: 1; transform: none; }
-@media (max-width: 70rem) { .tool { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .plan { grid-column: 1 / -1; position: static; } .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 40rem) { .tool { grid-template-columns: minmax(0, 1fr); } .bar nav a.nl, .cl { display: none; } .cs { display: inline; } .people { grid-template-columns: minmax(0, 1fr); } .rows div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rise { opacity: 1; transform: none; } }
+/* the slip */
+.slip { position: relative; background: #fbf9f4; border: 1px solid var(--ink); padding: 22px 20px 20px; }
+.slip::before { content: ""; position: absolute; left: -1px; right: -1px; top: -7px; height: 7px; background: radial-gradient(circle at 5px 7px, var(--paper) 3.5px, transparent 4px) 0 0 / 12px 7px repeat-x; }
+.slip h2 { font-size: 1.5rem; }
+.slip .rx { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+.slip .rx b { font: 700 2.2rem/1 var(--serif); color: var(--red); }
+.slip dl { margin: 0; }
+.slip dl div { display: grid; grid-template-columns: 9ch 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px dotted var(--ink-2); }
+.slip dd { margin: 0; color: var(--ink); font-weight: 500; }
+.slip dd.ty { animation: ty .5s steps(12) both; overflow: hidden; white-space: nowrap; }
+@keyframes ty { from { max-width: 0; } to { max-width: 100%; } }
+.weeks { display: grid; grid-template-columns: repeat(10, 1fr); gap: 0; margin-top: 14px; border: 1px solid var(--ink); }
+.weeks i { height: 22px; border-right: 1px solid var(--ink); }
+.weeks i:last-child { border-right: 0; }
+.weeks i.on { background: repeating-linear-gradient(-45deg, var(--ink) 0 1.5px, transparent 1.5px 5px); }
+.weeks i.on:first-child { background: var(--red); }
+.wk { display: flex; justify-content: space-between; margin-top: 4px; }
+.times { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 16px; border: 1px solid var(--ink); }
+.time { min-height: 46px; border: 0; border-right: 1px solid var(--ink); background: none; color: var(--ink); font: 500 .8125rem/1.2 var(--mono); cursor: pointer; }
+.time:last-child { border-right: 0; }
+.time:hover { background: var(--paper-2); }
+.time[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.go { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 16px; min-height: 54px; padding: 0 18px; background: var(--red); color: #fff; font: 600 .9375rem var(--mono); letter-spacing: .04em; text-decoration: none; }
+.go:hover { background: var(--ink); }
+.stamp { position: absolute; right: 14px; top: 64px; padding: 6px 10px; border: 2px solid var(--blue); color: var(--blue); font: 600 .6875rem/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; transform: rotate(-8deg); opacity: .85; }
+.stamp.thunk { animation: thunk .45s var(--ease); }
+@keyframes thunk { 0% { transform: rotate(-8deg) scale(1.8); opacity: 0; } 100% { transform: rotate(-8deg) scale(1); opacity: .85; } }
+
+.team { padding-block: 64px 80px; }
+.team h2 { font-size: clamp(2.2rem, 1rem + 3vw, 3.6rem); max-width: 18ch; }
+.roll { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 32px; border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.roll li { list-style: none; padding: 18px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); background: rgba(251,249,244,.6); }
+.roll b { display: block; margin-top: 10px; font: 400 1.5rem/1.1 var(--serif); color: var(--ink); }
+.roll p { margin-top: 6px; }
+.roll ul { margin: 12px 0 0; padding: 0; list-style: none; }
+.roll ul li { padding: 0; border: 0; background: none; }
+.roll ul li::before { content: "+ "; color: var(--red); }
+.roll { padding: 0; }
+.foot { padding-block: 20px; border-top: 1px solid var(--ink); }
+.foot .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+@media (max-width: 70rem) { .chart { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .chart > section:last-child { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--ink); } .roll { grid-template-columns: repeat(2, minmax(0, 1fr)); } .title { grid-template-columns: minmax(0, 1fr); } .title .no { justify-self: start; text-align: left; } }
+@media (max-width: 40rem) { .chart { grid-template-columns: minmax(0, 1fr); } .chart > section + section { border-left: 0; border-top: 1px solid var(--ink); } .bar nav a:not(.call), .cl { display: none; } .cs { display: inline; } .roll { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .fig .outline { stroke-dashoffset: 0; } }
 </style>
 </head>
 <body>
 <p class="sample-tag">Sample design. Business and details made up.</p>
 <header class="bar">
   <div class="wrap">
-    <a class="mark" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#7cf5c4" stroke-width="3" stroke-dasharray="60 30"/><circle cx="16" cy="16" r="5" fill="#7cf5c4"/></svg>Stride PT</a>
-    <nav aria-label="Main"><a class="nl" href="#tool">Start here</a><a class="nl" href="#team">Our team</a><a class="btn" href="#tool"><span class="cl">Call (208) 555-0119</span><span class="cs">Call</span></a></nav>
+    <a class="mark" href="#top">Stride<span>Physical therapy · Boise</span></a>
+    <nav class="label" aria-label="Main"><a href="#chart">Start here</a><a href="#team">Therapists</a><a class="call" href="#chart"><span class="cl">(208) 555-0119</span><span class="cs">Call</span></a></nav>
   </div>
 </header>
 
 <main id="top">
-  <section class="wrap top" aria-labelledby="hero-title">
-    <h1 id="hero-title">Let's find your <span>starting point.</span></h1>
-    <p>Three quick answers. We'll show the plan that fits, who you'd work with and the next opening. Rather talk? Call (208) 555-0119.</p>
+  <section class="wrap title" aria-labelledby="hero-title">
+    <h1 id="hero-title">Mark where it hurts. <em>We'll write the plan.</em></h1>
+    <div class="no">
+      <p class="label">Form PT-1 · New patient</p>
+      <p style="margin-top:10px">Three answers. You get the program, your therapist and the next opening. Rather talk? Call (208) 555-0119.</p>
+    </div>
   </section>
 
-  <section class="wrap tool" id="tool" aria-label="Build your starting plan">
-    <div class="panel">
-      <div class="q"><h2>Where does it hurt?</h2><span>1 of 3</span></div>
-      <div class="body">
-        <svg viewBox="0 0 200 400" aria-hidden="true">
-          <g class="fig">
-            <circle cx="100" cy="36" r="24"/>
-            <rect x="90" y="58" width="20" height="16" rx="6"/>
-            <path d="M62 78 Q100 66 138 78 L146 190 Q100 204 54 190 Z"/>
-            <path d="M60 82 Q44 90 40 120 L30 200 Q28 212 38 212 Q46 212 48 200 L60 128 Z"/>
-            <path d="M140 82 Q156 90 160 120 L170 200 Q172 212 162 212 Q154 212 152 200 L140 128 Z"/>
-            <path d="M58 190 Q100 206 142 190 L136 290 L132 380 Q130 392 118 392 Q108 392 108 380 L104 270 L96 270 L92 380 Q92 392 82 392 Q70 392 68 380 L64 290 Z"/>
-          </g>
+  <div class="wrap chart" id="chart">
+    <section aria-labelledby="q1">
+      <div class="step"><b>01</b><h2 id="q1">Where</h2></div>
+      <div class="fig">
+        <svg viewBox="0 0 240 470" aria-hidden="true">
+          <line class="center" x1="120" y1="0" x2="120" y2="470"/>
+          <g class="tick"><line x1="10" y1="20" x2="18" y2="20"/><line x1="10" y1="120" x2="18" y2="120"/><line x1="10" y1="220" x2="18" y2="220"/><line x1="10" y1="320" x2="18" y2="320"/><line x1="10" y1="420" x2="18" y2="420"/><line x1="14" y1="20" x2="14" y2="420"/></g>
+          <text x="22" y="23">0</text><text x="22" y="223">50</text><text x="22" y="423">100</text>
+          <path class="outline" d="M120 18 C 104 18 97 30 98 44 C 99 58 107 68 112 71 L 111 82 C 96 86 78 90 70 98 C 62 106 60 122 58 140 L 50 200 C 47 222 44 238 44 246 C 44 252 50 254 53 250 L 62 206 L 72 150 L 76 186 C 78 210 76 224 76 240 L 78 262 C 76 300 78 336 82 372 L 86 430 C 86 444 82 450 90 452 L 108 452 C 112 450 110 444 108 436 L 110 372 L 114 290 L 120 266 L 126 290 L 130 372 L 132 436 C 130 444 128 450 132 452 L 150 452 C 158 450 154 444 154 430 L 158 372 C 162 336 164 300 162 262 L 164 240 C 164 224 162 210 164 186 L 168 150 L 178 206 L 187 250 C 190 254 196 252 196 246 C 196 238 193 222 190 200 L 182 140 C 180 122 178 106 170 98 C 162 90 144 86 129 82 L 128 71 C 133 68 141 58 142 44 C 143 30 136 18 120 18 Z"/>
         </svg>
-        <button type="button" class="spot" style="--x:50%;--y:17%;--d:0s" data-where="neck" data-label="Neck" aria-pressed="false" aria-label="Neck"></button>
-        <button type="button" class="spot" style="--x:30%;--y:21%;--d:.3s" data-where="shoulder" data-label="Shoulder" aria-pressed="false" aria-label="Shoulder"></button>
-        <button type="button" class="spot" style="--x:50%;--y:38%;--d:.6s" data-where="back" data-label="Low back" aria-pressed="true" aria-label="Low back"></button>
-        <button type="button" class="spot" style="--x:64%;--y:50%;--d:.9s" data-where="hip" data-label="Hip" aria-pressed="false" aria-label="Hip"></button>
-        <button type="button" class="spot" style="--x:40%;--y:71%;--d:1.2s" data-where="knee" data-label="Knee" aria-pressed="false" aria-label="Knee"></button>
-        <button type="button" class="spot" style="--x:59%;--y:93%;--d:1.5s" data-where="ankle" data-label="Ankle or foot" aria-pressed="false" aria-label="Ankle or foot"></button>
+        <button type="button" class="pt r" style="--x:50%;--y:16.5%" data-where="neck" aria-pressed="false"><span>Neck</span></button>
+        <button type="button" class="pt l" style="--x:30%;--y:21%" data-where="shoulder" aria-pressed="false"><span>Shoulder</span></button>
+        <button type="button" class="pt r" style="--x:50%;--y:46%" data-where="back" aria-pressed="true"><span>Low back</span></button>
+        <button type="button" class="pt r" style="--x:60%;--y:55%" data-where="hip" aria-pressed="false"><span>Hip</span></button>
+        <button type="button" class="pt l" style="--x:39%;--y:73%" data-where="knee" aria-pressed="false"><span>Knee</span></button>
+        <button type="button" class="pt r" style="--x:60%;--y:93%" data-where="ankle" aria-pressed="false"><span>Ankle, foot</span></button>
       </div>
-    </div>
+    </section>
 
-    <div class="panel">
-      <div class="qgroup">
-        <div class="q"><h2>What happened?</h2><span>2 of 3</span></div>
-        <div class="chips" role="group" aria-label="What happened">
-          <button type="button" class="chip" data-what="surgery" aria-pressed="false">I had surgery</button>
-          <button type="button" class="chip" data-what="sport" aria-pressed="false">Sports injury</button>
-          <button type="button" class="chip" data-what="pain" aria-pressed="true">Pain that won't quit</button>
-          <button type="button" class="chip" data-what="fall" aria-pressed="false">A fall</button>
-          <button type="button" class="chip" data-what="work" aria-pressed="false">Hurt at work</button>
+    <section aria-labelledby="q2">
+      <div class="group">
+        <div class="step"><b>02</b><h2 id="q2">What happened</h2></div>
+        <div class="boxes" role="group" aria-labelledby="q2">
+          <button type="button" class="box" data-what="surgery" aria-pressed="false"><i></i>I had surgery</button>
+          <button type="button" class="box" data-what="sport" aria-pressed="false"><i></i>A sports injury</button>
+          <button type="button" class="box" data-what="pain" aria-pressed="true"><i></i>Pain that won't quit</button>
+          <button type="button" class="box" data-what="fall" aria-pressed="false"><i></i>A fall</button>
+          <button type="button" class="box" data-what="work" aria-pressed="false"><i></i>Hurt at work</button>
         </div>
       </div>
-      <div class="qgroup">
-        <div class="q"><h2>What matters most?</h2><span>3 of 3</span></div>
-        <div class="chips" role="group" aria-label="What matters most">
-          <button type="button" class="chip" data-goal="pain" aria-pressed="true">Less pain, fast</button>
-          <button type="button" class="chip" data-goal="sport" aria-pressed="false">Back to my sport</button>
-          <button type="button" class="chip" data-goal="daily" aria-pressed="false">Everyday things</button>
-          <button type="button" class="chip" data-goal="work" aria-pressed="false">Back to work</button>
+      <div class="group">
+        <div class="step"><b>03</b><h2 id="q3">What matters most</h2></div>
+        <div class="boxes" role="group" aria-labelledby="q3">
+          <button type="button" class="box" data-goal="pain" aria-pressed="true"><i></i>Less pain, soon</button>
+          <button type="button" class="box" data-goal="sport" aria-pressed="false"><i></i>Back to my sport</button>
+          <button type="button" class="box" data-goal="daily" aria-pressed="false"><i></i>Stairs, sleep, the car</button>
+          <button type="button" class="box" data-goal="work" aria-pressed="false"><i></i>Back to work</button>
         </div>
       </div>
-    </div>
+    </section>
 
-    <aside class="panel plan" aria-live="polite" aria-labelledby="plan-title">
-      <h2 id="plan-title">Your starting point</h2>
-      <p class="sub" data-sub>It updates as you answer.</p>
-      <dl class="rows">
-        <div><dt>Program</dt><dd data-k="program"></dd></div>
-        <div><dt>You'd see</dt><dd data-k="who"></dd></div>
-        <div><dt>How often</dt><dd data-k="often"></dd></div>
-      </dl>
-      <div class="tl" aria-hidden="true"><div class="tl__bars" data-bars></div><div class="tl__ax"><span>Week 1</span><span data-end>Week 6</span></div></div>
-      <div class="slots" role="group" aria-label="Next openings">
-        <button type="button" class="slot" aria-pressed="true">Tomorrow 7:30 AM</button>
-        <button type="button" class="slot" aria-pressed="false">Tomorrow 4:15 PM</button>
-        <button type="button" class="slot" aria-pressed="false">Thu 12:00 PM</button>
+    <section aria-labelledby="plan-title" aria-live="polite">
+      <div class="step"><b>04</b><h2 id="plan-title">Your plan</h2></div>
+      <div class="slip">
+        <div class="rx"><b>Rx</b><span class="label">Stride PT · Boise</span></div>
+        <span class="stamp" data-stamp>Reviewed · Maya R.</span>
+        <dl>
+          <div><dt class="label">Program</dt><dd data-k="program"></dd></div>
+          <div><dt class="label">With</dt><dd data-k="who"></dd></div>
+          <div><dt class="label">Visits</dt><dd data-k="often"></dd></div>
+          <div><dt class="label">Focus</dt><dd data-k="focus"></dd></div>
+        </dl>
+        <div class="weeks" data-weeks aria-hidden="true"></div>
+        <div class="wk label"><span>Wk 1</span><span data-end>Wk 6</span></div>
+        <div class="times" role="group" aria-label="Next openings">
+          <button type="button" class="time" aria-pressed="true">Tue 7:30</button>
+          <button type="button" class="time" aria-pressed="false">Tue 4:15</button>
+          <button type="button" class="time" aria-pressed="false">Thu 12:00</button>
+        </div>
+        <a class="go" href="#chart"><span>Book this visit</span><span>&rarr;</span></a>
+        <p class="label" style="margin-top:12px">Insurance checked before you come in.</p>
       </div>
-      <a class="btn" href="#tool">Book this visit</a>
-      <p class="alt">We check your insurance before you come in.</p>
-    </aside>
-  </section>
+    </section>
+  </div>
 
-  <section class="team" id="team" aria-labelledby="team-title">
-    <div class="wrap">
-      <h2 id="team-title" class="rise">You'd work with one of us.</h2>
-      <ul class="people">
-        <li class="person rise"><span class="av">MR</span><b>Maya R., DPT</b><span>Knees and running</span><em>Ran 3 marathons</em></li>
-        <li class="person rise"><span class="av">JT</span><b>James T., DPT</b><span>Backs and necks</span><em>Ex-firefighter</em></li>
-        <li class="person rise"><span class="av">AL</span><b>Ana L., PT</b><span>After surgery</span><em>Hablo español</em></li>
-        <li class="person rise"><span class="av">OK</span><b>Owen K., DPT</b><span>Shoulders and golf</span><em>Single-digit handicap</em></li>
-      </ul>
-    </div>
+  <section class="wrap team" id="team" aria-labelledby="team-title">
+    <h2 id="team-title">Your plan is signed by the person who treats you.</h2>
+    <ul class="roll">
+      <li><span class="label">PT-01</span><b>Maya R., DPT</b><p>Knees and running.</p><ul><li>Three marathons</li><li>ACL return to sport</li></ul></li>
+      <li><span class="label">PT-02</span><b>James T., DPT</b><p>Backs and necks.</p><ul><li>Former firefighter</li><li>Lifting at work</li></ul></li>
+      <li><span class="label">PT-03</span><b>Ana L., PT</b><p>After surgery.</p><ul><li>Hips and knees</li><li>Habla español</li></ul></li>
+      <li><span class="label">PT-04</span><b>Owen K., DPT</b><p>Shoulders.</p><ul><li>Golf and throwing</li><li>Rotator cuff repair</li></ul></li>
+    </ul>
   </section>
 </main>
-<footer class="foot"><div class="wrap"><p>Stride Physical Therapy · Boise, Idaho · (208) 555-0119</p><p>Sample design by Grid Pulse Media.</p></div></footer>
+<footer class="foot label"><div class="wrap"><span>Stride Physical Therapy · 1220 W Main St, Boise</span><span>Sample design by Grid Pulse Media</span></div></footer>
 
 <script>
 (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const where = { neck: ['Neck and posture', 'James T., DPT'], shoulder: ['Shoulder', 'Owen K., DPT'], back: ['Back pain', 'James T., DPT'], hip: ['Hip', 'Ana L., PT'], knee: ['Knee', 'Maya R., DPT'], ankle: ['Ankle and foot', 'Maya R., DPT'] };
-  const what = { surgery: ['after surgery', 8, '2 visits a week, then 1'], sport: ['return to sport', 6, '2 visits a week'], pain: ['relief', 6, '2 visits a week'], fall: ['and balance', 6, '2 visits a week'], work: ['back to work', 4, '2 to 3 visits a week'] };
-  const goal = { pain: 'We start with what calms it down, then build strength.', sport: 'We finish with your sport’s moves, tested before you go back.', daily: 'Stairs, sleep, the car and the grocery run come first.', work: 'We train the exact work you go back to.' };
+  const where = { neck: ['Neck and posture', 'James T., DPT'], shoulder: ['Shoulder', 'Owen K., DPT'], back: ['Low back', 'James T., DPT'], hip: ['Hip', 'Ana L., PT'], knee: ['Knee', 'Maya R., DPT'], ankle: ['Ankle and foot', 'Maya R., DPT'] };
+  const what = { surgery: ['after surgery', 8, '2 a week, then 1'], sport: ['return to sport', 6, '2 a week'], pain: ['pain care', 6, '2 a week'], fall: ['and balance', 6, '2 a week'], work: ['back to work', 4, '3 a week'] };
+  const goal = { pain: 'Calm it down first', sport: 'Your sport, tested', daily: 'Stairs, sleep, the car', work: 'The job you go back to' };
   const s = { where: 'back', what: 'pain', goal: 'pain' };
-  const set = (k, v) => { const el = document.querySelector('[data-k="' + k + '"]'); if (el.textContent !== v) { el.textContent = v; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } };
-  const bars = document.querySelector('[data-bars]');
-  for (let i = 0; i < 10; i++) bars.appendChild(document.createElement('i'));
+  const set = (k, v) => { const el = document.querySelector('[data-k="' + k + '"]'); if (el.textContent === v) return; el.textContent = v; el.classList.remove('ty'); void el.offsetWidth; if (!calm) el.classList.add('ty'); };
+  const weeks = document.querySelector('[data-weeks]'); for (let i = 0; i < 10; i++) weeks.appendChild(document.createElement('i'));
+  const stamp = document.querySelector('[data-stamp]');
   const update = () => {
-    const [part, who] = where[s.where], [tail, weeks, often] = what[s.what];
-    set('program', part + ' ' + tail); set('who', who); set('often', often);
-    document.querySelector('[data-sub]').textContent = goal[s.goal];
-    document.querySelector('[data-end]').textContent = 'Week ' + weeks;
-    [...bars.children].forEach((b, i) => { b.classList.toggle('on', i < weeks); b.style.setProperty('--h', (i < weeks ? 20 + (i / (weeks - 1 || 1)) * 80 : 10) + '%'); });
+    const [part, who] = where[s.where], [tail, n, often] = what[s.what];
+    set('program', part + ', ' + tail); set('who', who); set('often', often); set('focus', goal[s.goal]);
+    stamp.textContent = 'Reviewed · ' + who.split(',')[0];
+    stamp.classList.remove('thunk'); void stamp.offsetWidth; if (!calm) stamp.classList.add('thunk');
+    [...weeks.children].forEach((w, i) => w.classList.toggle('on', i < n));
+    document.querySelector('[data-end]').textContent = 'Wk ' + n;
     document.querySelectorAll('[data-where]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.where === s.where));
     document.querySelectorAll('[data-what]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.what === s.what));
     document.querySelectorAll('[data-goal]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.goal === s.goal));
   };
-  let auto = null; const stop = () => clearInterval(auto);
+  let auto = null;
   document.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-where],[data-what],[data-goal],.slot'); if (!b) return; stop();
-    if (b.classList.contains('slot')) { document.querySelectorAll('.slot').forEach((x) => x.setAttribute('aria-pressed', x === b)); return; }
+    const b = e.target.closest('[data-where],[data-what],[data-goal],.time'); if (!b) return; clearInterval(auto);
+    if (b.classList.contains('time')) { document.querySelectorAll('.time').forEach((x) => x.setAttribute('aria-pressed', x === b)); return; }
     for (const k of ['where', 'what', 'goal']) if (b.dataset[k]) s[k] = b.dataset[k];
     update();
   });
   update();
-  if (!calm) { const seq = [['knee', 'sport', 'sport'], ['shoulder', 'surgery', 'daily'], ['back', 'work', 'work'], ['hip', 'fall', 'daily'], ['back', 'pain', 'pain']]; let n = 0; auto = setInterval(() => { [s.where, s.what, s.goal] = seq[n++ % seq.length]; update(); }, 2600); }
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.2 });
-  document.querySelectorAll('.rise').forEach((r, i) => { r.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(r); });
+  if (!calm) { const seq = [['knee', 'sport', 'sport'], ['shoulder', 'surgery', 'daily'], ['back', 'work', 'work'], ['hip', 'fall', 'daily'], ['back', 'pain', 'pain']]; let n = 0; setTimeout(() => { auto = setInterval(() => { [s.where, s.what, s.goal] = seq[n++ % seq.length]; update(); }, 2800); }, 2400); }
 })();
 </script>
 </body>
