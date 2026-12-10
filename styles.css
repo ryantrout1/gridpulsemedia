@@ -1430,3 +1430,16 @@ h1, h2 { font-weight: 700; letter-spacing: -0.035em; }
   .finder-chips::-webkit-scrollbar { display: none; }
   .finder-chips .chip { flex: none; }
 }
+
+/* Client posts strip (Miloe plan claude/social-proof-plan.md, Phase 4): real client posts, names taken out, written by the engine at build. */
+.posts { border-top: 1px solid var(--line); }
+.posts .section-head { margin-bottom: 28px; }
+.posts-row { list-style: none; margin: 0; padding: 0 0 12px; display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; outline-offset: 3px; }
+.post-card { flex: none; width: 300px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; }
+.post-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); background: var(--tint); }
+.post-meta { margin: 0; display: flex; flex-direction: column; gap: 2px; font-size: 16px; }
+.post-meta b { color: var(--ink); }
+.post-meta span { color: var(--muted); font-size: 15px; }
+.post-cap { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink); }
+.posts-note { margin-top: 20px; font-size: 16px; color: var(--muted); max-width: 720px; }
+@media (max-width: 600px) { .post-card { width: 250px; } }

@@ -2,6 +2,6 @@
   "name": "gridpulsemedia",
   "private": true,
   "type": "module",
-  "scripts": { "build": "node scripts/build-guides.mjs" },
+  "scripts": { "build": "node scripts/build-guides.mjs && node scripts/build-work.mjs" },
   "dependencies": { "marked": "^15.0.0" }
 }

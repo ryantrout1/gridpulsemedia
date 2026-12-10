@@ -1,5 +1,5 @@
 {
-  "buildCommand": "node scripts/build-guides.mjs",
+  "buildCommand": "node scripts/build-guides.mjs && node scripts/build-work.mjs",
   "outputDirectory": ".",
   "functions": {
     "api/check.js": {
