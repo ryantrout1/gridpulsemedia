@@ -363,7 +363,6 @@ p { margin: 0; }
 .three p { font-size: 20px; line-height: 1.55; color: var(--muted); }
 
 /* How */
-.section-head .how-note { font-size: 16px; }
 .how-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 72px; }
 .how-step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px; align-items: start; border-top: 1px solid var(--line); padding-top: 32px; }
 @media (max-width: 820px) { .how-step { grid-template-columns: minmax(0, 1fr); gap: 24px; } }

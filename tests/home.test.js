@@ -42,7 +42,7 @@ const howSteps = () => {
 
 test('How it works has five steps, each with what the owner does and a sample picture', () => {
   const how = section('<section class="section" id="how"');
-  assert.match(how, /<p class="how-note">The samples are for a made-up business, Willow Salon and Spa\.<\/p>/);
+  assert.doesNotMatch(how, /how-note|made-up business/);
   const steps = howSteps();
   assert.deepEqual(steps.map((s) => text(/<h3>([\s\S]*?)<\/h3>/.exec(s)[1])), [
     'Your designs, ready for our first call',
