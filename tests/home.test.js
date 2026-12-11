@@ -517,3 +517,14 @@ test('the channel row shows one renter\'s path to a tour, labeled a sample, each
   assert.match(sec, /4\.8 stars from 138 reviews/, 'same Google numbers as the hero');
   assert.match(home, /prefers-reduced-motion: reduce\)'\)\.matches\) return;/, 'reduced motion shows the steps without playing');
 });
+
+// Ryan, Dec 11 2026: show that each direction comes in the owner's colors a few ways. Direction 1 switches its live
+// preview between the color sets its own stylesheet defines (each checked for WCAG AA contrast).
+test('direction 1 has color swatches, each tied to a color set the sample defines', () => {
+  const home = readFileSync('index.html', 'utf8');
+  const css = readFileSync('samples/oakline-front-desk/style.css', 'utf8');
+  const sets = [...home.matchAll(/class="dp-swatch" data-theme="([a-z]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(sets, ['teal', 'gold', 'sky', 'copper']);
+  for (const t of ['teal', 'gold', 'sky']) assert.match(css, new RegExp(`:root\\[data-theme="${t}"\\]`));
+  assert.match(home, /Every direction comes in your colors, a few ways/);
+});

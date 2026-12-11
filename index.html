@@ -540,7 +540,7 @@
   <div class="wrap">
     <div class="section-head" data-sc-in data-sc-stagger="70">
       <h2 id="design-title">How your website gets designed</h2>
-      <p>No templates. From what you tell us on the Get started form, we design a few different directions built around your business and bring them to our first call. You pick the one that feels right, and we shape it with you until it's yours. Here is what that looked like for four real businesses.</p>
+      <p>No templates. From what you tell us on the Get started form, we design a few different directions built around your business and bring them to our first call. You pick the one that feels right, and we shape it with you until it's yours. Every direction comes in your colors, a few ways, so you can switch them on the call until it looks right. Here is what that looked like for four real businesses.</p>
     </div>
     <div class="dp-tabs" role="tablist" aria-label="Sample proposals"><button type="button" class="dp-tab" role="tab" id="dp-tab-pm" aria-controls="dp-panel-pm" aria-selected="true">Property management</button><button type="button" class="dp-tab" role="tab" id="dp-tab-law" aria-controls="dp-panel-law" aria-selected="false" tabindex="-1">Law firm</button><button type="button" class="dp-tab" role="tab" id="dp-tab-auto" aria-controls="dp-panel-auto" aria-selected="false" tabindex="-1">Powersports</button><button type="button" class="dp-tab" role="tab" id="dp-tab-pt" aria-controls="dp-panel-pt" aria-selected="false" tabindex="-1">Physical therapy</button></div>
     
@@ -552,6 +552,7 @@
               <div class="dp-bar"><i></i><i></i><i></i><span>Direction 1</span></div>
               <div class="dp-view"><iframe data-src="/samples/oakline-front-desk/" title="The front desk, a sample design" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin" scrolling="no"></iframe></div>
             </div>
+            <div class="dp-colors" role="group" aria-label="Try the front desk in other colors"><span>Try other colors</span><button type="button" class="dp-swatch" data-theme="teal" aria-pressed="true" aria-label="Sage and teal" title="Sage and teal" style="--a:#D9E3CF;--b:#00696F;--c:#161E23"></button><button type="button" class="dp-swatch" data-theme="gold" aria-pressed="false" aria-label="Cream and gold" title="Cream and gold" style="--a:#F5F3EF;--b:#D19936;--c:#110F0D"></button><button type="button" class="dp-swatch" data-theme="sky" aria-pressed="false" aria-label="Cream and blue" title="Cream and blue" style="--a:#F7F3EC;--b:#1B62A7;--c:#162330"></button><button type="button" class="dp-swatch" data-theme="copper" aria-pressed="false" aria-label="Gray and copper" title="Gray and copper" style="--a:#F0F2F4;--b:#A94008;--c:#191D22"></button></div>
             <h4><span>Direction 1.</span> The front desk</h4>
             <p>Four doors: rent, live here, own, buy.</p>
             <p class="dp-for"><b>Built for</b> anyone who lands on the site, whatever they came for.</p>
@@ -931,6 +932,17 @@ Start with a short summary: the typical monthly price for the full bundle from o
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => show(t));
     t.addEventListener('keydown', (e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); } });
+  });
+  // Direction 1 colors: switch the live preview between its color sets
+  root.querySelectorAll('.dp-colors').forEach((g) => {
+    const f = g.closest('.dp-card').querySelector('iframe');
+    const apply = () => { try { const d = f.contentDocument && f.contentDocument.documentElement; if (d && f.dataset.theme) d.dataset.theme = f.dataset.theme; } catch (e) {} };
+    f.addEventListener('load', apply);
+    g.querySelectorAll('.dp-swatch').forEach((b) => b.addEventListener('click', () => {
+      g.querySelectorAll('.dp-swatch').forEach((x) => x.setAttribute('aria-pressed', x === b));
+      f.dataset.theme = b.dataset.theme === 'copper' ? 'none' : b.dataset.theme;
+      apply();
+    }));
   });
   load(root.querySelector('.dp-panel:not([hidden])'));
   document.querySelectorAll('.work-story').forEach((a) => a.addEventListener('click', () => { const t = document.getElementById('dp-tab-' + a.dataset.story); if (t) show(t); }));
