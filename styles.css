@@ -1502,3 +1502,13 @@ h1, h2 { font-weight: 700; letter-spacing: -0.035em; }
   #how .how-step:nth-child(4) { --stack: 3; }
   #how .how-step:nth-child(5) { --stack: 4; }
 }
+
+/* How it works step 2: the plan card mirrors the plan clients see in their portal (Ryan, Dec 11 2026). */
+.plan-card { gap: 14px; }
+.plan-block { display: flex; flex-direction: column; gap: 2px; }
+.plan-h { font-family: var(--display); font-weight: 700; font-size: 15px; color: var(--ink); }
+.plan-told { margin: 4px 0 0; font-size: 16px; color: var(--muted); font-style: italic; }
+.plan-nums b { font-family: var(--display); color: var(--good); white-space: nowrap; }
+.plan-nums i { font-style: normal; margin: 0 6px; color: var(--muted); font-weight: 400; }
+.plan-moves b, .plan-asks b { font-size: 15px; color: var(--muted); font-weight: 500; }
+.plan-approve { align-self: flex-start; margin-top: 4px; padding: 9px 18px; border-radius: 999px; background: var(--good); color: var(--on-dark); font-weight: 600; font-size: 15px; }

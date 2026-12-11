@@ -66,20 +66,24 @@ test('How it works has five steps, each with what the owner does and a sample pi
   assert.doesNotMatch(css, /\.how-samples|\.lanes \{|\.lane-us|\.receipt/);
 });
 
-test('step 2 shows a page of the plan: the goal, the campaigns and posts from one week', () => {
+// Ryan, Dec 11 2026: step 2's card mirrors the plan clients see in their portal (what you told us, the numbers,
+// the big moves, what we need from you), for the same made-up salon as step 1.
+test('step 2 shows the plan the way the portal does: what you told us, the numbers, the big moves, the asks', () => {
   const s = howSteps()[1];
+  assert.match(s, /Sample plan, Willow Salon and Spa, January to March/);
+  assert.deepEqual([...s.matchAll(/<span class="plan-h">([^<]*)<\/span>/g)].map((m) => m[1]), ['What you told us', "The numbers we're aiming for", 'The big moves', 'What we need from you']);
+  assert.match(s, /<p class="plan-told">"Fill Tuesday and Wednesday chairs, and get more reviews\."<\/p>/);
+  const nums = [...s.matchAll(/<li><span>([^<]*)<\/span><b>(\d+)<i aria-hidden="true">&rarr;<\/i><span class="sr">to<\/span>(\d+)<\/b><\/li>/g)].map((m) => [m[1], m[2], m[3]]);
+  assert.deepEqual(nums, [['Google reviews', '38', '50'], ['Bookings a month', '96', '120'], ['New clients', '11', '18']]);
   const rows = [...s.matchAll(/<li><span>([^<]*)<\/span><b>([^<]*)<\/b><\/li>/g)].map((m) => [m[1], m[2]]);
   assert.deepEqual(rows, [
-    ['Goal', 'Fill Tuesday and Wednesday chairs'],
-    ['December', 'Holiday gift cards'],
-    ['January and February', 'New year, fresh color'],
-    ['Monday, carousel', '3 ways to keep color longer'],
-    ['Tuesday, Google post', 'Tuesday blowout special'],
-    ['Thursday, reel', 'A blowout in 30 seconds'],
+    ['Color of the month', 'All quarter, a new one each month'],
+    ['Tuesday blowout special', 'Every Tuesday'],
+    ["Valentine's gift cards", 'February 1 to 14'],
+    ["Confirm your Valentine's hours", 'By January 25'],
   ]);
-  assert.match(s, /Sample plan, winter quarter/);
-  assert.match(s, /From the week of January 4/);
-  assert.match(text(s), /Every week of the quarter is planned like this, plus 2 articles a month\./);
+  assert.match(s, /<a class="how-more" href="\/90-day-plan-faq\/">Questions about the plan<\/a>/);
+  assert.doesNotMatch(s, /<button/, 'the Approve plan pill is a picture, not a control');
 });
 
 test('step 1 shows the website on a phone, matching the Google profile, with designs before the call', () => {
