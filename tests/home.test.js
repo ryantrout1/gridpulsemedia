@@ -70,14 +70,14 @@ test('How it works has five steps, each with what the owner does and a sample pi
 // the big moves, what we need from you), for the same made-up salon as step 1.
 test('step 2 shows the plan the way the portal does: what you told us, the numbers, the big moves, the asks', () => {
   const s = howSteps()[1];
-  assert.match(s, /Sample plan, Willow Salon and Spa, January to March/);
+  assert.match(s, /Sample plan, January to March/);
   assert.deepEqual([...s.matchAll(/<span class="plan-h">([^<]*)<\/span>/g)].map((m) => m[1]), ['What you told us', "The numbers we're aiming for", 'The big moves', 'What we need from you']);
   assert.match(s, /<p class="plan-told">"Fill Tuesday and Wednesday chairs, and get more reviews\."<\/p>/);
   const nums = [...s.matchAll(/<li><span>([^<]*)<\/span><b>(\d+)<i aria-hidden="true">&rarr;<\/i><span class="sr">to<\/span>(\d+)<\/b><\/li>/g)].map((m) => [m[1], m[2], m[3]]);
   assert.deepEqual(nums, [['Google reviews', '38', '50'], ['Bookings a month', '96', '120'], ['New clients', '11', '18']]);
   const rows = [...s.matchAll(/<li><span>([^<]*)<\/span><b>([^<]*)<\/b><\/li>/g)].map((m) => [m[1], m[2]]);
   assert.deepEqual(rows, [
-    ['Color of the month', 'All quarter, a new one each month'],
+    ['Color of the month', 'A new one each month'],
     ['Tuesday blowout special', 'Every Tuesday'],
     ["Valentine's gift cards", 'February 1 to 14'],
     ["Confirm your Valentine's hours", 'By January 25'],

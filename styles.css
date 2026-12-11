@@ -1512,3 +1512,6 @@ h1, h2 { font-weight: 700; letter-spacing: -0.035em; }
 .plan-nums i { font-style: normal; margin: 0 6px; color: var(--muted); font-weight: 400; }
 .plan-moves b, .plan-asks b { font-size: 15px; color: var(--muted); font-weight: 500; }
 .plan-approve { align-self: flex-start; margin-top: 4px; padding: 9px 18px; border-radius: 999px; background: var(--good); color: var(--on-dark); font-weight: 600; font-size: 15px; }
+.plan-card { gap: 10px; padding-top: 18px; padding-bottom: 18px; }
+.plan-card .pic-rows li { padding: 6px 0; font-size: 15px; }
+.plan-told { margin-top: 2px; font-size: 15px; }
