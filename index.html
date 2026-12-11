@@ -742,7 +742,7 @@
       <p class="compare-note">Prices from each company's own page or listing, checked November 2026. Yours will vary.</p>
       <div class="diy-check" role="region" aria-labelledby="diy-title">
         <h3 id="diy-title">Check our numbers yourself</h3>
-        <p>Don't take our word for it. Copy this question into ChatGPT, Claude, Gemini or Copilot and see what it says.</p>
+        <p>Don't take our word for it. Copy this prompt into ChatGPT, Claude, Gemini or Copilot and see what it says.</p>
         <pre class="diy-prompt" id="diy-prompt">I run an established business and I'm pricing a professional, done-for-you marketing service that includes:
 - A custom website, built and set up
 - Keeping the website current
@@ -753,7 +753,7 @@
 - A marketing plan for our whole online presence, checked weekly, refreshed quarterly, with a quarterly planning meeting
 
 Start with a short summary: the typical monthly price for the full bundle from one company, and the typical one-time website cost. Then name real US companies that publish their prices for each item, and show what agencies and freelancers in the US typically charge. Give ranges, cite sources, note what's usually included vs. extra, any setup fees and contract lengths, and say how prices change between smaller markets and major cities.</pre>
-        <button type="button" class="btn btn-sm copy-btn" data-copy="diy-prompt" hidden>Copy the question</button>
+        <button type="button" class="btn btn-sm copy-btn" data-copy="diy-prompt" hidden>Copy the prompt</button>
         <p class="copy-done" role="status" aria-live="polite"></p>
       </div>
     </div>
@@ -831,7 +831,7 @@ Start with a short summary: the typical monthly price for the full bundle from o
   }
   btn.addEventListener('click', function () {
     var text = box.textContent;
-    var ok = function () { done.textContent = 'Copied. Paste it into your AI tool.'; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy the question'; }, 2500); };
+    var ok = function () { done.textContent = 'Copied. Paste it into your AI tool.'; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy the prompt'; }, 2500); };
     var manual = function () { selectText(); done.textContent = 'Press Ctrl+C (or Cmd+C on a Mac) to copy.'; };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, manual);
     else manual();
