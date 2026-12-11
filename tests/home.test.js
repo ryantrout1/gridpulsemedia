@@ -55,7 +55,7 @@ test('How it works has five steps, each with what the owner does and a sample pi
     'Your part: fill in what you can on the Get started form, come to the call, then about an hour to give us access to your Google profile and social accounts. We show you exactly how.',
     'Your part: read the plan there and ask for changes. It shows up within a couple of days, and nothing is charged until you approve it and your website.',
     'Your part: tell us when something changes, like new hours or an event.',
-    'Your part: read it.',
+    'Your part: look whenever you like, and read the weekly note.',
     'Your part: one hour, then approve the next plan.',
   ]);
   for (const s of steps) assert.match(s, /<div class="how-pic m-fold">/);
