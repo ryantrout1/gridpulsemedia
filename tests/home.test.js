@@ -524,7 +524,20 @@ test('direction 1 has color swatches, each tied to a color set the sample define
   const home = readFileSync('index.html', 'utf8');
   const css = readFileSync('samples/oakline-front-desk/style.css', 'utf8');
   const sets = [...home.matchAll(/class="dp-swatch" data-theme="([a-z]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(sets, ['teal', 'gold', 'sky', 'copper']);
+  assert.deepEqual(sets.slice(0, 4), ['teal', 'gold', 'sky', 'copper']);
   for (const t of ['teal', 'gold', 'sky']) assert.match(css, new RegExp(`:root\\[data-theme="${t}"\\]`));
   assert.match(home, /Every direction comes in your colors, a few ways/);
+});
+
+// Ryan, Dec 11 2026: every direction gets swatches. Each set is declared in that sample's color-sets block.
+test('all twelve directions have four color swatches, and every set exists in its sample', () => {
+  const home = readFileSync('index.html', 'utf8');
+  const cards = [...home.matchAll(/data-src="\/samples\/([a-z-]+)\/"[\s\S]*?<div class="dp-colors"[^>]*>([\s\S]*?)<\/div>/g)];
+  assert.equal(cards.length, 12);
+  for (const [, sample, group] of cards) {
+    const sets = [...group.matchAll(/data-theme="([a-z]+)"/g)].map((m) => m[1]);
+    assert.equal(sets.length, 4, sample);
+    const html = readFileSync(`samples/${sample}/index.html`, 'utf8') + (existsSync(`samples/${sample}/style.css`) ? readFileSync(`samples/${sample}/style.css`, 'utf8') : '');
+    for (const t of sets.slice(1)) if (sample !== 'oakline-front-desk' || t !== 'copper') assert.match(html, new RegExp(`:root\\[data-theme="${t}"\\]`), `${sample} ${t}`);
+  }
 });

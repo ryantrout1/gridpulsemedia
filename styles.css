@@ -1199,9 +1199,9 @@ p a, li a, dd a { overflow-wrap: anywhere; }
 .dp-view iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; }
 .dp-colors { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
 .dp-colors span { margin-right: 4px; white-space: nowrap; font-size: 14px; color: var(--muted); }
-.dp-swatch { width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: conic-gradient(var(--b) 0 33%, var(--c) 0 66%, var(--a) 0); cursor: pointer; transition: transform .2s; }
+.dp-swatch { width: 35px; height: 35px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: conic-gradient(var(--b) 0 33%, var(--c) 0 66%, var(--a) 0); cursor: pointer; transition: transform .2s; }
 .dp-swatch:hover { transform: scale(1.06); }
-.dp-swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ink); }
+.dp-swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--ink); }
 .dp-note { margin-top: 28px; max-width: 720px; color: var(--muted); font-size: 16px; }
 .dp-access { margin-top: 20px; max-width: 720px; padding-left: 16px; border-left: 3px solid var(--forest); color: var(--ink); font-size: 18px; }
 .dp-access b { color: var(--forest); }

@@ -121,6 +121,12 @@ body { background-color: var(--paper); background-image: linear-gradient(rgba(15
 @media (max-width: 64rem) { .picks { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 40rem) { .picks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stage { grid-template-columns: minmax(0, 1fr); } .pick { aspect-ratio: auto; min-height: 120px; } }
 </style>
+<style id="color-sets">
+/* Color sets for the swatches on gridpulsemedia.com. Each color keeps the original's brightness, so every contrast pair stays as it was. */
+:root[data-theme="red"] { --green: #633a33; --green-2: #885046; --lime: #ffcde5; }
+:root[data-theme="blue"] { --green: #2e4665; --green-2: #3f618b; --lime: #86e9fd; }
+:root[data-theme="violet"] { --green: #4b3f62; --green-2: #685687; --lime: #c5dcfe; }
+</style>
 </head>
 <body>
 <p class="sample-tag">Sample design. Business and prices made up.</p>
