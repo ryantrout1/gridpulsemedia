@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
+<style id="color-sets">
+/* Colors as variables, and three color sets for the swatches on gridpulsemedia.com. Every color keeps its brightness, so contrast stays as designed. */
+:root { --gp1: #1b1a17; --gp2: #fbf9f4; --gp3: #ffffff; }
+:root[data-theme="green"] { --paper: #e2f2df; --paper-2: #d8e8d5; --ink: #0b1e07; --ink-2: #374d33; --muted: #576754; --red: #297d0d; --blue: #98022c; --gp1: #0b1e07; }
+:root[data-theme="teal"] { --paper: #d6f3f2; --paper-2: #cce9e8; --ink: #001e1e; --ink-2: #204e4e; --muted: #4a6867; --red: #0d7979; --blue: #694201; --gp1: #001e1e; }
+:root[data-theme="violet"] { --paper: #f1eafe; --paper-2: #e7e0f6; --ink: #1f152f; --ink-2: #4c4260; --muted: #665f75; --red: #894ad8; --blue: #075447; --gp1: #1f152f; }
+</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -9,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root { --paper: #f1ede4; --paper-2: #e8e3d7; --ink: #1b1a17; --ink-2: #4a473f; --muted: #8a857a; --red: #d2261c; --blue: #1f3fae; --grid: rgba(27,26,23,.07); --serif: "Libre Caslon Text", Georgia, serif; --mono: "IBM Plex Mono", ui-monospace, monospace; --ease: cubic-bezier(.16,1,.3,1); }
+:root { --paper: #f1ede4; --paper-2: #e8e3d7; --ink: #1b1a17; --ink-2: #4a473f; --muted: #8a857a; --red: #d2261c; --blue: #1f3fae; --grid: color-mix(in srgb, var(--gp1) 7%, transparent); --serif: "Libre Caslon Text", Georgia, serif; --mono: "IBM Plex Mono", ui-monospace, monospace; --ease: cubic-bezier(.16,1,.3,1); }
 *, *::before, *::after { box-sizing: border-box; border-radius: 0; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; color: var(--ink-2); font: 400 .9375rem/1.55 var(--mono); overflow-x: clip; }
@@ -75,7 +82,7 @@ p { margin: 0; }
 .group + .group { margin-top: 28px; }
 
 /* the slip */
-.slip { position: relative; background: #fbf9f4; border: 1px solid var(--ink); padding: 22px 20px 20px; }
+.slip { position: relative; background: var(--gp2); border: 1px solid var(--ink); padding: 22px 20px 20px; }
 .slip::before { content: ""; position: absolute; left: -1px; right: -1px; top: -6px; border-top: 2px dashed var(--ink); }
 .slip h2 { font-size: 1.5rem; }
 .slip .rx { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
@@ -96,7 +103,7 @@ p { margin: 0; }
 .time:last-child { border-right: 0; }
 .time:hover { background: var(--paper-2); }
 .time[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-.go { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 16px; min-height: 54px; padding: 0 18px; background: var(--red); color: #fff; font: 600 .9375rem var(--mono); letter-spacing: .04em; text-decoration: none; }
+.go { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 16px; min-height: 54px; padding: 0 18px; background: var(--red); color: var(--gp3); font: 600 .9375rem var(--mono); letter-spacing: .04em; text-decoration: none; }
 .go:hover { background: var(--ink); }
 .stamp { position: absolute; right: 14px; top: 64px; padding: 6px 10px; border: 2px solid var(--blue); color: var(--blue); font: 600 .6875rem/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; transform: rotate(-8deg); opacity: .85; }
 .stamp.thunk { animation: thunk .45s var(--ease); }
@@ -105,7 +112,7 @@ p { margin: 0; }
 .team { padding-block: 64px 80px; }
 .team h2 { font-size: clamp(2.2rem, 1rem + 3vw, 3.6rem); max-width: 18ch; }
 .roll { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 32px; border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }
-.roll li { list-style: none; padding: 18px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); background: rgba(251,249,244,.6); }
+.roll li { list-style: none; padding: 18px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); background: color-mix(in srgb, var(--gp2) 60%, transparent); }
 .roll b { display: block; margin-top: 10px; font: 400 1.5rem/1.1 var(--serif); color: var(--ink); }
 .roll p { margin-top: 6px; }
 .roll ul { margin: 12px 0 0; padding: 0; list-style: none; }
@@ -120,12 +127,6 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .fig .outline { stroke-dashoffset: 0; } }
 /* Accessibility pass (Dec 10 2026): WCAG 2.2 AA fixes */
 :root { --muted: #66625a; }
-</style>
-<style id="color-sets">
-/* Color sets for the swatches on gridpulsemedia.com. Each color keeps the original's brightness, so every contrast pair stays as it was. */
-:root[data-theme="green"] { --red: #297d0d; --blue: #98022c; }
-:root[data-theme="teal"] { --red: #0d7979; --blue: #694201; }
-:root[data-theme="violet"] { --red: #894ad8; --blue: #075447; }
 </style>
 </head>
 <body>

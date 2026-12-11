@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
+<style id="color-sets">
+/* Colors as variables, and three color sets for the swatches on gridpulsemedia.com. Every color keeps its brightness, so contrast stays as designed. */
+:root { --gp1: #ffffff; --gp2: #2fa36b; --gp3: #c4553a; --gp4: #000000; --gp5: #15201b; --gp6: #f6f1e4; --gp7: #e3ece6; --gp8: #0f1722; }
+:root[data-theme="red"] { --paper: #e9cfca; --card: #feebe7; --ink: #2b0d09; --ink-2: #351612; --muted: #492e2a; --rule: #bc9995; --green: #542821; --green-2: #74372f; --lime: #fcd1c9; --tag: #fee4df; --gp2: #9383de; --gp3: #118767; --gp5: #331510; --gp6: #feeeeb; --gp7: #ffe4df; --gp8: #2b0d09; }
+:root[data-theme="green"] { --paper: #cad9c6; --card: #e4f4e1; --ink: #081b04; --ink-2: #10240c; --muted: #2a3924; --rule: #95a68c; --green: #1f3b18; --green-2: #2d5221; --lime: #c8e2c3; --tag: #d9f0d4; --gp2: #d77552; --gp3: #676ed0; --gp5: #0f220a; --gp6: #e6f6e3; --gp7: #dfeedb; --gp8: #081b04; }
+:root[data-theme="violet"] { --paper: #d8d1e7; --card: #f2edfe; --ink: #1b122b; --ink-2: #241a35; --muted: #383149; --rule: #a39dba; --green: #3c2d54; --green-2: #524074; --lime: #e1d5f9; --tag: #ede6fe; --gp2: #06a0a7; --gp3: #9e6f11; --gp5: #231933; --gp6: #f4efff; --gp7: #ede7fc; --gp8: #1b122b; }
+</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -20,20 +27,20 @@ img { display: block; max-width: 100%; }
 .wrap { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 48px); }
 .num { font-variant-numeric: tabular-nums; }
 .cs { display: none; }
-.sample-tag { position: relative; z-index: 60; display: block; margin: 0; padding: 7px 16px; text-align: center; font: 600 12px/1.3 system-ui, sans-serif; background: var(--green); color: #fff; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 22px; border: 2px solid var(--green); border-radius: 0; background: var(--green); color: #fff; font: 700 1rem/1 var(--body); text-decoration: none; cursor: pointer; transition: transform .2s var(--ease), background .2s; }
+.sample-tag { position: relative; z-index: 60; display: block; margin: 0; padding: 7px 16px; text-align: center; font: 600 12px/1.3 system-ui, sans-serif; background: var(--green); color: var(--gp1); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 22px; border: 2px solid var(--green); border-radius: 0; background: var(--green); color: var(--gp1); font: 700 1rem/1 var(--body); text-decoration: none; cursor: pointer; transition: transform .2s var(--ease), background .2s; }
 .btn:hover { background: var(--green-2); transform: translateY(-2px); }
 .btn--quiet { background: transparent; color: var(--green); }
-.btn--quiet:hover { background: var(--green); color: #fff; }
+.btn--quiet:hover { background: var(--green); color: var(--gp1); }
 
 .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 84px; border-bottom: 1px solid var(--rule); }
 .mark { display: inline-flex; align-items: baseline; gap: 8px; text-decoration: none; color: var(--ink); font: 800 1.25rem/1 var(--display); letter-spacing: -0.02em; }
 .mark span { font: 700 .75rem/1 var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--green-2); }
 .bar__right { display: flex; align-items: center; gap: 18px; }
 .open { display: inline-flex; align-items: center; gap: 8px; font-size: .9375rem; color: var(--muted); }
-.open i { width: 9px; height: 9px; border-radius: 50%; background: #2fa36b; box-shadow: 0 0 0 0 rgba(47,163,107,.6); animation: live 2s infinite; }
-.open.is-closed i { background: #c4553a; animation: none; }
-@keyframes live { 70% { box-shadow: 0 0 0 9px rgba(47,163,107,0); } }
+.open i { width: 9px; height: 9px; border-radius: 50%; background: var(--gp2); box-shadow: 0 0 0 0 color-mix(in srgb, var(--gp2) 60%, transparent); animation: live 2s infinite; }
+.open.is-closed i { background: var(--gp3); animation: none; }
+@keyframes live { 70% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--gp2) 0%, transparent); } }
 
 .counter { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 56px; padding-block: 64px 96px; align-items: start; }
 .counter h1 { font-size: clamp(2.6rem, 1rem + 4vw, 4.8rem); animation: in .9s var(--ease) both; }
@@ -45,7 +52,7 @@ img { display: block; max-width: 100%; }
 .pick > * { position: relative; z-index: 1; }
 .pick em { font-style: normal; font-weight: 600; font-size: .875rem; color: var(--muted); transition: color .2s; }
 .pick:hover { border-color: var(--ink); }
-.pick[aria-pressed="true"] { border-color: var(--ink); color: #fff; }
+.pick[aria-pressed="true"] { border-color: var(--ink); color: var(--gp1); }
 .pick[aria-pressed="true"]::before { transform: none; }
 .pick[aria-pressed="true"] em { color: var(--lime); }
 
@@ -54,7 +61,7 @@ img { display: block; max-width: 100%; }
 .photo img { width: 100%; height: 100%; object-fit: cover; transition: opacity .5s, transform 1.2s var(--ease); }
 .photo.is-swap img { opacity: 0; transform: scale(1.06); }
 .tag { position: relative; padding: 28px 28px 24px; border-radius: 0; background: var(--tag); transform-origin: 50% 0; transition: transform .5s var(--ease); }
-.tag::before { content: ""; position: absolute; top: 18px; right: 22px; width: 16px; height: 16px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 2px 3px rgba(0,0,0,.2); }
+.tag::before { content: ""; position: absolute; top: 18px; right: 22px; width: 16px; height: 16px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 2px 3px color-mix(in srgb, var(--gp4) 20%, transparent); }
 .tag.is-flip { animation: flip .6s var(--ease); }
 @keyframes flip { 0% { transform: rotateX(0); } 40% { transform: perspective(900px) rotateX(-14deg); } 100% { transform: none; } }
 .tag h2 { font-size: 1.375rem; }
@@ -62,7 +69,7 @@ img { display: block; max-width: 100%; }
 .price small { font: 600 .9375rem var(--body); color: var(--muted); letter-spacing: 0; }
 .price.is-word { font-size: 1.75rem; }
 .tag ul { margin: 18px 0 0; padding-left: 18px; display: grid; gap: 4px; }
-.next { margin-top: 18px; padding-top: 16px; border-top: 2px dotted rgba(21,32,27,.3); font-weight: 600; color: var(--ink); }
+.next { margin-top: 18px; padding-top: 16px; border-top: 2px dotted color-mix(in srgb, var(--gp5) 30%, transparent); font-weight: 600; color: var(--ink); }
 .tag .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 
 .sect { padding-block: clamp(80px, 9vw, 120px); }
@@ -73,17 +80,17 @@ img { display: block; max-width: 100%; }
 .prices thead th { border-top: 0; font-size: .8125rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .prices td.num, .prices th.num { text-align: right; font-weight: 700; color: var(--ink); }
 .prices tbody tr { transition: background .2s; }
-.prices tbody tr:hover { background: #f6f1e4; }
+.prices tbody tr:hover { background: var(--gp6); }
 
-.handoff { background: var(--green); color: #e3ece6; }
-.handoff h2 { color: #fff; }
+.handoff { background: var(--green); color: var(--gp7); }
+.handoff h2 { color: var(--gp1); }
 .handoff__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 56px; align-items: center; margin-top: 40px; }
 .handoff .photo { aspect-ratio: 4 / 3; }
 .ways { display: grid; gap: 16px; }
-.way { display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: start; padding: 22px; border-radius: 0; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); transition: background .3s, transform .4s var(--ease); }
-.way:hover { background: rgba(255,255,255,.1); transform: translateX(6px); }
+.way { display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: start; padding: 22px; border-radius: 0; background: color-mix(in srgb, var(--gp1) 6%, transparent); border: 1px solid color-mix(in srgb, var(--gp1) 12%, transparent); transition: background .3s, transform .4s var(--ease); }
+.way:hover { background: color-mix(in srgb, var(--gp1) 10%, transparent); transform: translateX(6px); }
 .way i { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 0; background: var(--lime); color: var(--ink); font: 800 1.25rem var(--display); font-style: normal; }
-.way b { display: block; color: #fff; font-size: 1.1875rem; }
+.way b { display: block; color: var(--gp1); font-size: 1.1875rem; }
 
 .request__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
 .request__grid > div > p { margin-top: 14px; font-size: 1.125rem; }
@@ -108,7 +115,7 @@ img { display: block; max-width: 100%; }
 .mark span { color: var(--ink); }
 /* Design stories pass (Dec 10 2026): a shop pegboard. The five problems hang as big tiles across the board; the price tag and photo sit below. */
 :root { --paper: #c8d6e6; --tag: #f4e9c8; --rule: #8ea3bb; --muted: #26364a; --ink-2: #16202c; --ink: #0f1722; --green: #1d3557; --green-2: #274a78; --card: #e9f0f7; }
-body { background-color: var(--paper); background-image: linear-gradient(rgba(15,23,34,.07) 2px, transparent 2px), linear-gradient(90deg, rgba(15,23,34,.07) 2px, transparent 2px); background-size: 28px 28px; }
+body { background-color: var(--paper); background-image: linear-gradient(color-mix(in srgb, var(--gp8) 7%, transparent) 2px, transparent 2px), linear-gradient(90deg, color-mix(in srgb, var(--gp8) 7%, transparent) 2px, transparent 2px); background-size: 28px 28px; }
 .counter { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 .picks { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
 .pick { padding-right: 40px; flex-direction: column; align-items: flex-start; justify-content: space-between; aspect-ratio: 1 / 1; min-height: 0; padding: 20px; border-width: 3px; border-color: var(--ink); background: var(--card); font-size: clamp(1.05rem, .8rem + .8vw, 1.45rem); text-align: left; box-shadow: 6px 6px 0 var(--ink); }
@@ -120,12 +127,6 @@ body { background-color: var(--paper); background-image: linear-gradient(rgba(15
 .tag { border: 3px solid var(--ink); }
 @media (max-width: 64rem) { .picks { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 40rem) { .picks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stage { grid-template-columns: minmax(0, 1fr); } .pick { aspect-ratio: auto; min-height: 120px; } }
-</style>
-<style id="color-sets">
-/* Color sets for the swatches on gridpulsemedia.com. Each color keeps the original's brightness, so every contrast pair stays as it was. */
-:root[data-theme="red"] { --green: #633a33; --green-2: #885046; --lime: #ffcde5; }
-:root[data-theme="blue"] { --green: #2e4665; --green-2: #3f618b; --lime: #86e9fd; }
-:root[data-theme="violet"] { --green: #4b3f62; --green-2: #685687; --lime: #c5dcfe; }
 </style>
 </head>
 <body>

@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
+<style id="color-sets">
+/* Colors as variables, and three color sets for the swatches on gridpulsemedia.com. Every color keeps its brightness, so contrast stays as designed. */
+:root { --gp1: #ffffff; --gp2: #d9d4c8; --gp3: #e2ded4; --gp4: #c9ccd2; --gp5: #2b2e33; --gp6: #dfe5ff; --gp7: #e6ff7a; }
+:root[data-theme="red"] { --paper: #fdd6cf; --ink: #250906; --ink-2: #56342e; --muted: #324c3e; --rule: #8cceb5; --cobalt: #c61a0b; --cobalt-2: #a10b05; --lime: #feded9; --gp2: #e9cfca; --gp3: #f3d9d4; --gp4: #e0c6c2; --gp5: #452520; --gp6: #fedfd9; --gp7: #fef0ee; }
+:root[data-theme="teal"] { --paper: #b7e8e7; --ink: #011515; --ink-2: #144343; --muted: #534053; --rule: #e3b2d8; --cobalt: #0d7070; --cobalt-2: #025959; --lime: #beefee; --gp2: #bedad9; --gp3: #c7e4e3; --gp4: #b5d1d1; --gp5: #003434; --gp6: #caedec; --gp7: #cbfdfc; }
+:root[data-theme="violet"] { --paper: #e4d9fd; --ink: #170d26; --ink-2: #423855; --muted: #54432f; --rule: #dcbc89; --cobalt: #8b24ec; --cobalt-2: #7107c9; --lime: #eae1fe; --gp2: #d8d1e7; --gp3: #e2dbf1; --gp4: #cfc9de; --gp5: #332944; --gp6: #eae2fc; --gp7: #f5f1fe; }
+</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -19,11 +26,11 @@ h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 800; color: va
 p { margin: 0; }
 img { display: block; max-width: 100%; }
 .wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 56px); }
-.sample-tag { position: relative; z-index: 60; display: block; margin: 0; padding: 7px 16px; text-align: center; font: 600 12px/1.3 system-ui, sans-serif; background: var(--ink); color: #fff; }
-.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 0; background: var(--cobalt); color: #fff; font: 600 1rem/1 var(--body); text-decoration: none; transition: background .2s, transform .25s var(--ease); }
+.sample-tag { position: relative; z-index: 60; display: block; margin: 0; padding: 7px 16px; text-align: center; font: 600 12px/1.3 system-ui, sans-serif; background: var(--ink); color: var(--gp1); }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 0; background: var(--cobalt); color: var(--gp1); font: 600 1rem/1 var(--body); text-decoration: none; transition: background .2s, transform .25s var(--ease); }
 .btn:hover { background: var(--cobalt-2); transform: translateY(-2px); }
 .btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
-.btn--ghost:hover { background: var(--ink); color: #fff; }
+.btn--ghost:hover { background: var(--ink); color: var(--gp1); }
 .cs { display: none; }
 
 .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 80px; }
@@ -50,30 +57,30 @@ img { display: block; max-width: 100%; }
 .lead { margin-top: 26px; max-width: 46ch; font-size: 1.125rem; animation: in .8s .6s var(--ease) both; }
 
 .stage { position: sticky; top: 24px; animation: in 1s .2s var(--ease) both; }
-.photo { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: 0; overflow: hidden; background: #d9d4c8; }
+.photo { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: 0; overflow: hidden; background: var(--gp2); }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity .8s var(--ease), transform 1.6s var(--ease); }
 .photo img.on { opacity: 1; transform: scale(1); }
 .plan { position: absolute; left: 16px; right: 16px; bottom: 16px; padding: 18px 20px; border-radius: 0; background: var(--card); border-top: 4px solid var(--cobalt); }
 .plan__top { display: flex; justify-content: space-between; gap: 12px; font-size: .8125rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
 .plan b { display: block; margin-top: 6px; font: 800 1.5rem/1.1 var(--display); color: var(--ink); letter-spacing: -0.02em; }
 .weeks { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-top: 14px; }
-.weeks i { height: 8px; border-radius: 4px; background: #e2ded4; transform-origin: left; }
+.weeks i { height: 8px; border-radius: 4px; background: var(--gp3); transform-origin: left; }
 .weeks i.on { background: var(--cobalt); animation: fill .5s var(--ease) both; animation-delay: calc(var(--i) * 70ms); }
 @keyframes fill { from { transform: scaleX(0); } }
 .plan p { margin-top: 10px; font-size: .9375rem; color: var(--ink-2); }
 
 .sect { padding-block: clamp(80px, 9vw, 120px); }
 .sect h2 { font-size: clamp(2.4rem, 1rem + 3.6vw, 4.4rem); }
-.how { background: var(--ink); color: #c9ccd2; }
-.how h2 { color: #fff; }
+.how { background: var(--ink); color: var(--gp4); }
+.how h2 { color: var(--gp1); }
 .how h2 em { font-style: normal; color: var(--lime); }
 .steps { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; position: relative; }
-.steps::before { content: ""; position: absolute; left: 0; right: 0; top: 23px; height: 2px; background: #2b2e33; }
+.steps::before { content: ""; position: absolute; left: 0; right: 0; top: 23px; height: 2px; background: var(--gp5); }
 .steps::after { content: ""; position: absolute; left: 0; top: 23px; height: 2px; width: 100%; background: var(--lime); transform: scaleX(0); transform-origin: left; transition: transform 1.6s var(--ease); }
 .steps.in::after { transform: none; }
 .steps li { position: relative; display: grid; gap: 10px; align-content: start; }
 .steps .n { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--ink); border: 2px solid var(--lime); color: var(--lime); font: 800 1.125rem var(--display); }
-.steps b { margin-top: 10px; color: #fff; font: 800 1.75rem/1.05 var(--display); letter-spacing: -0.02em; }
+.steps b { margin-top: 10px; color: var(--gp1); font: 800 1.75rem/1.05 var(--display); letter-spacing: -0.02em; }
 
 .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 48px; }
 .fact { padding: 26px; border-radius: 0; background: var(--card); border: 1px solid var(--rule); transition: transform .4s var(--ease), box-shadow .4s; }
@@ -82,12 +89,12 @@ img { display: block; max-width: 100%; }
 .fact b span { color: var(--cobalt); }
 .fact p { margin-top: 10px; color: var(--muted); font-size: .9375rem; }
 
-.cta { position: relative; overflow: hidden; margin: 0; border-radius: 0; background: var(--cobalt); color: #dfe5ff; }
+.cta { position: relative; overflow: hidden; margin: 0; border-radius: 0; background: var(--cobalt); color: var(--gp6); }
 .cta .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: end; padding-block: 72px; }
-.cta h2 { color: #fff; font-size: clamp(2.6rem, 1rem + 4vw, 5rem); }
+.cta h2 { color: var(--gp1); font-size: clamp(2.6rem, 1rem + 4vw, 5rem); }
 .cta p { margin-top: 16px; max-width: 40ch; font-size: 1.125rem; }
 .cta .btn { background: var(--lime); color: var(--ink); }
-.cta .btn:hover { background: #e6ff7a; }
+.cta .btn:hover { background: var(--gp7); }
 .cta .ring { display: none; }
 .foot { padding-block: 32px; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9375rem; }
 .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
@@ -108,12 +115,6 @@ img { display: block; max-width: 100%; }
   .goal { flex-direction: row-reverse; }
   .hero .lead { margin-left: auto; }
 }
-</style>
-<style id="color-sets">
-/* Color sets for the swatches on gridpulsemedia.com. Each color keeps the original's brightness, so every contrast pair stays as it was. */
-:root[data-theme="red"] { --cobalt: #c61a0b; --cobalt-2: #a10b05; --lime: #cee9ff; }
-:root[data-theme="teal"] { --cobalt: #0d7070; --cobalt-2: #025959; --lime: #fedfd1; }
-:root[data-theme="violet"] { --cobalt: #8b24ec; --cobalt-2: #7107c9; --lime: #7fffa7; }
 </style>
 </head>
 <body>

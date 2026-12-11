@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
+<style id="color-sets">
+/* Colors as variables, and three color sets for the swatches on gridpulsemedia.com. Every color keeps its brightness, so contrast stays as designed. */
+:root { --gp1: #0f1e3b; --gp2: #161311; --gp3: #062919; --gp4: #20252a; --gp5: #1b2a24; --gp6: #14281e; --gp7: #000000; --gp8: #faf8f3; --gp9: #ffffff; --gp10: #1e6b47; --gp11: #e3f0e8; --gp12: #1b4d36; }
+:root[data-theme="teal"] { --color-paper: #b4e5e4; --color-paper-2: #a7d7d7; --color-ink: #042929; --color-ink-2: #154444; --color-muted: #004848; --color-rule: #2fc8c7; --color-line: #cae7e6; --color-accent: #206809; --color-accent-2: #185503; --color-mark: #c1e7e6; --color-night: #042929; --color-on-night: #defbfa; --color-on-night-2: #b0d1d0; --color-focus: #275907; --swatch-1b: #3a588a; --swatch-1c: #37131e; --swatch-2b: #1db098; --swatch-2c: #011717; --swatch-3b: #1b8f7e; --swatch-3c: #14233c; --swatch-4b: #206809; --swatch-4c: #042929; --gp1: #37131e; --gp2: #011717; --gp3: #14233c; --gp4: #042929; --gp5: #012c2c; --gp6: #1b2434; --gp10: #3c5f94; --gp11: #d6f3f2; --gp12: #2f4468; }
+:root[data-theme="blue"] { --color-paper: #c6defd; --color-paper-2: #b9d1ef; --color-ink: #13253c; --color-ink-2: #2b3e57; --color-muted: #284160; --color-rule: #81b8fc; --color-line: #d4e3f6; --color-accent: #086468; --color-accent-2: #025255; --color-mark: #cfe2fb; --color-night: #13253c; --color-on-night: #eff6ff; --color-on-night-2: #bccce2; --color-focus: #085759; --swatch-1b: #71497a; --swatch-1c: #311901; --swatch-2b: #47a5dd; --swatch-2c: #041429; --swatch-3b: #4086b4; --swatch-3c: #2f1c34; --swatch-4b: #086468; --swatch-4c: #13253c; --gp1: #311901; --gp2: #041429; --gp3: #2f1c34; --gp4: #13253c; --gp5: #15283f; --gp6: #2c202f; --gp10: #784f84; --gp11: #e2eefd; --gp12: #573a5c; }
+:root[data-theme="pink"] { --color-paper: #f9d1e2; --color-paper-2: #ebc4d5; --color-ink: #381b29; --color-ink-2: #533443; --color-muted: #5a3447; --color-rule: #f399c5; --color-line: #f3dbe5; --color-accent: #6549a3; --color-accent-2: #53398b; --color-mark: #f8d7e5; --color-night: #381b29; --color-on-night: #fff2f7; --color-on-night-2: #dfc3cf; --color-focus: #563c9b; --swatch-1b: #804b24; --swatch-1c: #012513; --swatch-2b: #ce84c2; --swatch-2c: #250a18; --swatch-3b: #a86b9a; --swatch-3c: #371d0a; --swatch-4b: #6549a3; --swatch-4c: #381b29; --gp1: #012513; --gp2: #250a18; --gp3: #371d0a; --gp4: #381b29; --gp5: #3b1e2c; --gp6: #312015; --gp10: #8a5027; --gp11: #fde7f1; --gp12: #613b20; }
+</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -10,35 +17,35 @@
 <link href="https://fonts.googleapis.com/css2?family=Besley:wght@400;600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-.wm-text { font-family: "Besley", serif; font-weight: 600; font-size: 25px; color: var(--color-ink, #1b2a24); letter-spacing: 0.02em; }
+.wm-text { font-family: "Besley", serif; font-weight: 600; font-size: 25px; color: var(--color-ink, var(--gp5)); letter-spacing: 0.02em; }
 /* 2027 motion layer: the statement floats in 3D and tilts toward the cursor, each line fills in like it is being written, the net figure counts up */
 @keyframes s-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 .hero h1, .hero .lead, .hero .actions, .hero .free { animation: s-up 0.9s cubic-bezier(.16,1,.3,1) both; }
 .hero .lead { animation-delay: .1s; } .hero .actions { animation-delay: .2s; } .hero .free { animation-delay: .3s; }
 .stage { perspective: 1400px; }
-.statement { transform: rotateY(-10deg) rotateX(6deg); transform-style: preserve-3d; transition: transform .5s cubic-bezier(.16,1,.3,1); box-shadow: 30px 50px 90px -40px rgba(20,40,30,.45), 0 1px 0 rgba(0,0,0,.04); animation: s-float 7s ease-in-out infinite; }
+.statement { transform: rotateY(-10deg) rotateX(6deg); transform-style: preserve-3d; transition: transform .5s cubic-bezier(.16,1,.3,1); box-shadow: 30px 50px 90px -40px color-mix(in srgb, var(--gp6) 45%, transparent), 0 1px 0 color-mix(in srgb, var(--gp7) 4%, transparent); animation: s-float 7s ease-in-out infinite; }
 @keyframes s-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 .statement dl > div { opacity: 0; transform: translateX(-14px); transition: opacity .5s, transform .6s cubic-bezier(.16,1,.3,1); transition-delay: calc(var(--i) * 180ms + 500ms); }
 .statement.is-on dl > div { opacity: 1; transform: none; }
 .statement .net dd { font-variant-numeric: tabular-nums; }
 .plan { transition: transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s; }
-.plan:hover { transform: translateY(-6px); box-shadow: 0 24px 50px -24px rgba(20,40,30,.35); }
+.plan:hover { transform: translateY(-6px); box-shadow: 0 24px 50px -24px color-mix(in srgb, var(--gp6) 35%, transparent); }
 .rise { opacity: 0; transform: translateY(30px); transition: opacity .7s, transform .8s cubic-bezier(.16,1,.3,1); }
 .rise.is-in { opacity: 1; transform: none; }
 .hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 .stage { position: relative; padding: 96px 0 40px 120px; }
 .stage-photo { position: absolute; inset: 0 0 0 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; filter: saturate(0.9); animation: s-kb 12s ease-out both; }
 @keyframes s-kb { from { transform: scale(1.1); } to { transform: scale(1); } }
-.stage::after { content: ""; position: absolute; inset: 0; border-radius: 0; background: linear-gradient(90deg, rgba(250,248,243,.0) 0%, rgba(20,40,30,.18) 100%); pointer-events: none; }
+.stage::after { content: ""; position: absolute; inset: 0; border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--gp8) 0%, transparent) 0%, color-mix(in srgb, var(--gp6) 18%, transparent) 100%); pointer-events: none; }
 .stage .statement { position: relative; z-index: 1; max-width: 460px; margin-left: auto; margin-right: 28px; }
-.ping { position: absolute; z-index: 2; left: 18px; top: 22px; display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,.92); border-radius: 0; padding: 12px 16px; box-shadow: 0 20px 40px -18px rgba(0,0,0,.4); font: 14px/1.3 "Public Sans", sans-serif; color: #1b2a24; animation: s-ping .8s cubic-bezier(.16,1,.3,1) 2.6s both; }
+.ping { position: absolute; z-index: 2; left: 18px; top: 22px; display: flex; align-items: center; gap: 12px; background: color-mix(in srgb, var(--gp9) 92%, transparent); border-radius: 0; padding: 12px 16px; box-shadow: 0 20px 40px -18px color-mix(in srgb, var(--gp7) 40%, transparent); font: 14px/1.3 "Public Sans", sans-serif; color: var(--gp5); animation: s-ping .8s cubic-bezier(.16,1,.3,1) 2.6s both; }
 .ping span:not(.ping-dot) { display: flex; flex-direction: column; }
-.ping strong { font-size: 18px; color: #1e6b47; margin-left: 8px; }
-.ping-dot { width: 34px; height: 34px; border-radius: 50%; background: #1e6b47; box-shadow: inset 0 0 0 9px #e3f0e8; }
+.ping strong { font-size: 18px; color: var(--gp10); margin-left: 8px; }
+.ping-dot { width: 34px; height: 34px; border-radius: 50%; background: var(--gp10); box-shadow: inset 0 0 0 9px var(--gp11); }
 @keyframes s-ping { from { opacity: 0; transform: translateY(20px) scale(.96); } to { opacity: 1; transform: none; } }
 @media (max-width: 60rem) { .hero { grid-template-columns: minmax(0, 1fr); } .stage { padding: 90px 12px 24px; } .stage .statement { margin: 0 auto; } }
 @media (prefers-reduced-motion: reduce) { .stage-photo, .ping { animation: none; } }
-.sample-tag { position: relative; z-index: 60; display: block; margin: 0; padding: 7px 16px; border-radius: 0; text-align: center; font: 600 12px/1.3 system-ui, sans-serif; letter-spacing: .02em; } .sample-tag { background: #1b4d36; color: #fff; }
+.sample-tag { position: relative; z-index: 60; display: block; margin: 0; padding: 7px 16px; border-radius: 0; text-align: center; font: 600 12px/1.3 system-ui, sans-serif; letter-spacing: .02em; } .sample-tag { background: var(--gp12); color: var(--gp9); }
 @media (prefers-reduced-motion: reduce) { .hero h1, .hero .lead, .hero .actions, .hero .free, .statement { animation: none; } .statement dl > div, .rise { opacity: 1; transform: none; transition: none; } }
 /* Color pass (Dec 9 2026): this direction gets its own ground, not black or white */
 :root { --color-paper: #F2DB84; --color-paper-2: #E9CD66; --color-card: #FFF9E2; --color-rule: #CDB352; --color-muted: #4A3F14; }
@@ -56,12 +63,6 @@
 .stage-photo { position: static; height: 100%; min-height: 340px; filter: grayscale(.25) sepia(.15); animation: none; }
 .stage .statement { margin: 0; max-width: none; transform: none; animation: none; box-shadow: none; border: 0; border-left: 1px solid var(--color-ink); padding: 0 0 0 32px; background: transparent; }
 @media (max-width: 60rem) { .mast { grid-template-columns: minmax(0, 1fr); text-align: center; } .mast span:last-child { text-align: center; } .stage { grid-template-columns: minmax(0, 1fr); padding: 24px 0 0; } .stage .statement { border-left: 0; padding: 0; } }
-</style>
-<style id="color-sets">
-/* Color sets for the swatches on gridpulsemedia.com. Each color keeps the original's brightness, so every contrast pair stays as it was. */
-:root[data-theme="teal"] { --color-paper: #abe7e6; --color-paper-2: #95dbd9; --color-card: #ecfcfc; --color-rule: #7fc0bf; --color-muted: #284444; }
-:root[data-theme="blue"] { --color-paper: #c5defe; --color-paper-2: #b0d1fc; --color-card: #f5f9ff; --color-rule: #98b7de; --color-muted: #334152; }
-:root[data-theme="pink"] { --color-paper: #ffcfe4; --color-paper-2: #f6bfd8; --color-card: #fff7fa; --color-rule: #d9a6be; --color-muted: #4f3a43; }
 </style>
 </head>
 <body>

@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
+<style id="color-sets">
+/* Colors as variables, and three color sets for the swatches on gridpulsemedia.com. Every color keeps its brightness, so contrast stays as designed. */
+:root { --gp1: #efe9dc; --gp2: #ffffff; --gp3: #0c0c0b; --gp4: #d8d2c5; --gp5: #cfc9bc; --gp6: #c01d14; }
+:root[data-theme="teal"] { --ink: #010e0e; --ink-2: #021d1d; --bone: #d2efef; --muted: #84a4a3; --red: #018282; --red-2: #119797; --gp1: #d2efef; --gp3: #010e0e; --gp4: #bcd8d7; --gp5: #afd0cf; --gp6: #026d6e; }
+:root[data-theme="blue"] { --ink: #000c21; --ink-2: #07192f; --bone: #dcebfe; --muted: #8f9fb3; --red: #0873dc; --red-2: #1287fd; --gp1: #dcebfe; --gp3: #000c21; --gp4: #c6d4e6; --gp5: #bbcbe0; --gp6: #0961bb; }
+:root[data-theme="violet"] { --ink: #11071f; --ink-2: #1e142e; --bone: #ede6fc; --muted: #a19ab2; --red: #934de9; --red-2: #a468f9; --gp1: #ede6fc; --gp3: #11071f; --gp4: #d6cfe5; --gp5: #cec6df; --gp6: #7d41c6; }
+</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -9,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
 <style>
-:root { --ink: #0c0c0b; --ink-2: #191917; --bone: #efe9dc; --muted: #a39d90; --red: #e2231a; --red-2: #ff3b2f; --line: rgba(239,233,220,.16); --display: "Oswald", Impact, sans-serif; --cond: "Barlow Condensed", sans-serif; --body: "Barlow", system-ui, sans-serif; --ease: cubic-bezier(.16,1,.3,1); }
+:root { --ink: #0c0c0b; --ink-2: #191917; --bone: #efe9dc; --muted: #a39d90; --red: #e2231a; --red-2: #ff3b2f; --line: color-mix(in srgb, var(--gp1) 16%, transparent); --display: "Oswald", Impact, sans-serif; --cond: "Barlow Condensed", sans-serif; --body: "Barlow", system-ui, sans-serif; --ease: cubic-bezier(.16,1,.3,1); }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--ink); color: var(--bone); font: 400 1.125rem/1.55 var(--body); overflow-x: clip; }
@@ -19,8 +26,8 @@ h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 700; text-tran
 p { margin: 0; }
 img { display: block; max-width: 100%; }
 .wrap { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 56px); }
-.sample-tag { position: relative; z-index: 60; display: block; margin: 0; padding: 7px 16px; text-align: center; font: 600 12px/1.3 system-ui, sans-serif; background: var(--red); color: #fff; }
-.btn { display: inline-flex; align-items: center; min-height: 54px; padding: 0 24px; background: var(--red); color: #fff; font: 700 1.125rem/1 var(--cond); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%); transition: background .2s, transform .2s var(--ease); }
+.sample-tag { position: relative; z-index: 60; display: block; margin: 0; padding: 7px 16px; text-align: center; font: 600 12px/1.3 system-ui, sans-serif; background: var(--red); color: var(--gp2); }
+.btn { display: inline-flex; align-items: center; min-height: 54px; padding: 0 24px; background: var(--red); color: var(--gp2); font: 700 1.125rem/1 var(--cond); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%); transition: background .2s, transform .2s var(--ease); }
 .btn:hover { background: var(--red-2); transform: translateX(3px); }
 .link { color: var(--bone); font-weight: 600; text-underline-offset: .25em; }
 
@@ -33,7 +40,7 @@ img { display: block; max-width: 100%; }
 .poster { position: relative; isolation: isolate; min-height: min(100svh, 920px); display: flex; align-items: flex-end; padding: 180px 0 80px; overflow: hidden; }
 .poster__bg { position: absolute; inset: -6%; z-index: -2; background: url("https://images.unsplash.com/photo-1765542358420-848a3ec1e4ea?auto=format&fit=crop&w=2200&q=70") center 45% / cover; animation: push 22s ease-in-out infinite alternate; }
 @keyframes push { from { transform: scale(1.03) translate(0, 0); } to { transform: scale(1.14) translate(-2.5%, 1%); } }
-.poster::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(12,12,11,.92) 0%, rgba(12,12,11,.55) 50%, rgba(12,12,11,.15) 100%), linear-gradient(0deg, rgba(12,12,11,.9) 0%, transparent 45%); }
+.poster::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, color-mix(in srgb, var(--gp3) 92%, transparent) 0%, color-mix(in srgb, var(--gp3) 55%, transparent) 50%, color-mix(in srgb, var(--gp3) 15%, transparent) 100%), linear-gradient(0deg, color-mix(in srgb, var(--gp3) 90%, transparent) 0%, transparent 45%); }
 .dust { display: none; }
 @keyframes dust { to { transform: translateX(-6%) scale(1.15); opacity: .6; } }
 .poster h1 { font-size: clamp(4rem, 1rem + 8vw, 9.5rem); max-width: 8ch; }
@@ -64,12 +71,12 @@ img { display: block; max-width: 100%; }
 .shot::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 2px var(--line); }
 .plate { display: inline-flex; align-items: center; gap: 16px; margin-top: 28px; padding: 14px 22px 14px 14px; background: var(--bone); color: var(--ink); transform: skewX(-8deg); }
 .plate > * { transform: skewX(8deg); }
-.plate b { display: grid; place-items: center; width: 68px; height: 56px; background: var(--red); color: #fff; font: 700 2.4rem/1 var(--display); }
+.plate b { display: grid; place-items: center; width: 68px; height: 56px; background: var(--red); color: var(--gp2); font: 700 2.4rem/1 var(--display); }
 .plate span { font: 700 1.125rem/1.1 var(--cond); text-transform: uppercase; letter-spacing: .06em; }
 .results { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 2px; }
 .results li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
 .results b { font: 700 1.25rem/1.2 var(--cond); text-transform: uppercase; color: var(--red); letter-spacing: .04em; }
-.results span { color: #d8d2c5; }
+.results span { color: var(--gp4); }
 
 .board { background: var(--ink-2); }
 .board .sub { margin-top: 16px; max-width: 46ch; color: var(--muted); font-size: 1.1875rem; }
@@ -80,7 +87,7 @@ img { display: block; max-width: 100%; }
 .board li:hover { transform: translateY(-8px); }
 .board li:hover::after { transform: none; }
 .board b { font: 700 1.6rem/1 var(--display); text-transform: uppercase; }
-.board span { color: #cfc9bc; font-size: 1rem; }
+.board span { color: var(--gp5); font-size: 1rem; }
 
 .season { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: center; }
 .season blockquote { margin: 0; }
@@ -92,7 +99,7 @@ img { display: block; max-width: 100%; }
 .count b { font: 700 2.6rem/1 var(--display); }
 .count span { font: 700 .75rem/1 var(--cond); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
 
-.call { background: var(--red); color: #fff; }
+.call { background: var(--red); color: var(--gp2); }
 .call .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: end; }
 .call p { margin-top: 18px; font-size: 1.25rem; max-width: 36ch; }
 .call .btn { margin-top: 26px; background: var(--ink); }
@@ -106,15 +113,9 @@ img { display: block; max-width: 100%; }
 @media (max-width: 40rem) { .board ol { grid-template-columns: minmax(0, 1fr); } .board li { min-height: 0; } .board li:last-child { grid-column: auto; } .results li { grid-template-columns: minmax(0, 1fr); gap: 4px; } .count div { min-width: 0; flex: 1; } .bar .btn { min-height: 44px; padding: 0 16px; font-size: 1rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rise { opacity: 1; transform: none; } .shot img { transform: none; } }
 /* Accessibility pass (Dec 10 2026): WCAG 2.2 AA fixes */
-.mark span { color: #c01d14; }
+.mark span { color: var(--gp6); }
 .poster h1 .ln:last-child > span { color: var(--red-2); }
-.poster::before { background: linear-gradient(90deg, rgba(12,12,11,.92) 0%, rgba(12,12,11,.75) 50%, rgba(12,12,11,.15) 100%), linear-gradient(0deg, rgba(12,12,11,.9) 0%, transparent 45%); }
-</style>
-<style id="color-sets">
-/* Color sets for the swatches on gridpulsemedia.com. Each color keeps the original's brightness, so every contrast pair stays as it was. */
-:root[data-theme="teal"] { --red: #018282; --red-2: #119797; }
-:root[data-theme="blue"] { --red: #0873dc; --red-2: #1287fd; }
-:root[data-theme="violet"] { --red: #934de9; --red-2: #a468f9; }
+.poster::before { background: linear-gradient(90deg, color-mix(in srgb, var(--gp3) 92%, transparent) 0%, color-mix(in srgb, var(--gp3) 75%, transparent) 50%, color-mix(in srgb, var(--gp3) 15%, transparent) 100%), linear-gradient(0deg, color-mix(in srgb, var(--gp3) 90%, transparent) 0%, transparent 45%); }
 </style>
 </head>
 <body>

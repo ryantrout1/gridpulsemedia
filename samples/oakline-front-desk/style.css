@@ -6,12 +6,12 @@
   --container: 1360px; --gutter: 64px; --gap: 32px; --section-gap: 136px;
   --radius: 6px;
 
-  --color-paper: oklch(96% 0.004 250); --color-paper-2: oklch(92% 0.006 250); --color-card: oklch(99.3% 0.002 250);
-  --color-ink: oklch(23% 0.012 250); --color-ink-2: oklch(34% 0.012 250); --color-muted: oklch(45% 0.012 250);
-  --color-rule: oklch(85% 0.006 250);
-  --color-accent: oklch(51% 0.15 42); --color-accent-2: oklch(45% 0.14 42); --color-accent-ink: oklch(99% 0.003 60); --color-link: oklch(48% 0.15 42);
-  --color-desk: oklch(23% 0.012 250); --color-on-desk: oklch(97% 0.004 250); --color-on-desk-2: oklch(82% 0.008 250); --color-desk-rule: oklch(38% 0.012 250);
-  --color-focus: oklch(46% 0.17 262); --color-focus-desk: oklch(86% 0.12 80);
+  --color-paper: #D9E3CF; --color-paper-2: #C8D6BA; --color-card: #F3F7EE;
+  --color-ink: oklch(23% 0.015 230); --color-ink-2: oklch(34% 0.015 230); --color-muted: #3F4C3A;
+  --color-rule: #AFC0A0;
+  --color-accent: oklch(47% 0.09 200); --color-accent-2: oklch(41% 0.085 200); --color-accent-ink: oklch(99% 0.003 60); --color-link: oklch(44% 0.09 200);
+  --color-desk: oklch(23% 0.015 230); --color-on-desk: oklch(97% 0.005 210); --color-on-desk-2: oklch(83% 0.01 210); --color-desk-rule: oklch(38% 0.015 230);
+  --color-focus: oklch(42% 0.12 240); --color-focus-desk: oklch(86% 0.12 80);
   --font-display: "Barlow Semi Condensed", ui-sans-serif, sans-serif; --font-body: "Figtree", ui-sans-serif, sans-serif;
   --swatch-1a: oklch(96% 0.004 250); --swatch-1b: oklch(51% 0.15 42); --swatch-1c: oklch(23% 0.012 250);
   --swatch-2a: oklch(96.5% 0.006 85); --swatch-2b: oklch(72% 0.13 78); --swatch-2c: oklch(17% 0.005 60);
@@ -19,9 +19,6 @@
   --swatch-4a: oklch(96.5% 0.01 80); --swatch-4b: oklch(49% 0.13 252); --swatch-4c: oklch(25% 0.03 250);
 }
 /* Colour sets, picked in the bar at the top (switch/colors.js) */
-:root[data-theme="gold"] { --color-paper: oklch(96.5% 0.006 85); --color-paper-2: oklch(92.5% 0.01 85); --color-card: oklch(99.4% 0.003 85); --color-ink: oklch(17% 0.005 60); --color-ink-2: oklch(30% 0.006 60); --color-muted: oklch(43% 0.008 60); --color-rule: oklch(85% 0.01 80); --color-accent: oklch(72% 0.13 78); --color-accent-2: oklch(67% 0.13 76); --color-accent-ink: oklch(17% 0.005 60); --color-link: oklch(45% 0.1 68); --color-desk: oklch(17% 0.005 60); --color-on-desk: oklch(96.5% 0.006 85); --color-on-desk-2: oklch(84% 0.05 82); --color-desk-rule: oklch(34% 0.008 60); --color-focus: oklch(42% 0.1 60); }
-:root[data-theme="teal"] { --color-paper: oklch(96% 0.006 210); --color-paper-2: oklch(92% 0.008 210); --color-card: oklch(99.3% 0.003 210); --color-ink: oklch(23% 0.015 230); --color-ink-2: oklch(34% 0.015 230); --color-muted: oklch(45% 0.015 230); --color-rule: oklch(85% 0.008 220); --color-accent: oklch(47% 0.09 200); --color-accent-2: oklch(41% 0.085 200); --color-link: oklch(44% 0.09 200); --color-desk: oklch(23% 0.015 230); --color-on-desk: oklch(97% 0.005 210); --color-on-desk-2: oklch(83% 0.01 210); --color-desk-rule: oklch(38% 0.015 230); --color-focus: oklch(42% 0.12 240); }
-:root[data-theme="sky"] { --color-paper: oklch(96.5% 0.01 80); --color-paper-2: oklch(92.5% 0.014 80); --color-card: oklch(99.4% 0.004 80); --color-ink: oklch(25% 0.03 250); --color-ink-2: oklch(35% 0.03 250); --color-muted: oklch(45% 0.025 250); --color-rule: oklch(85% 0.012 80); --color-accent: oklch(49% 0.13 252); --color-accent-2: oklch(43% 0.12 252); --color-link: oklch(46% 0.13 252); --color-desk: oklch(25% 0.03 250); --color-on-desk: oklch(97% 0.008 80); --color-on-desk-2: oklch(84% 0.015 80); --color-desk-rule: oklch(39% 0.03 250); --color-focus: oklch(45% 0.16 262); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; }
