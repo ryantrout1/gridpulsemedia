@@ -504,3 +504,15 @@ test('How it works steps stack as you scroll: each pins a little lower than the 
   assert.match(css, rule);
   for (const n of [2, 3, 4, 5]) assert.match(css, new RegExp(`#how \\.how-step:nth-child\\(${n}\\) \\{ --stack: ${n - 1}; \\}`));
 });
+
+// Ryan, Dec 11 2026: the channel row plays one renter's path once (AI answers, Google, Instagram, website), labeled a sample.
+test('the channel row shows one renter\'s path to a tour, labeled a sample, each step tied to its tile', () => {
+  const sec = section('<section class="channels"');
+  assert.match(sec, /<p class="path-label">Sample: one renter's path to a tour<\/p>/);
+  const steps = [...sec.matchAll(/<li data-tile="(\d)"><b>([^<]*)<\/b><span>([^<]*)<\/span><\/li>/g)];
+  assert.deepEqual(steps.map((m) => m[2]), ['AI answers', 'Google', 'Instagram', 'Your website']);
+  const tiles = [...sec.matchAll(/<div class="channel">\s*<svg[\s\S]*?<\/svg>\s*<b>([^<]*)<\/b>/g)].map((m) => m[1]);
+  for (const m of steps) assert.equal(tiles[+m[1]], m[2], m[2] + ' step lights its own tile');
+  assert.match(sec, /4\.8 stars from 138 reviews/, 'same Google numbers as the hero');
+  assert.match(home, /prefers-reduced-motion: reduce\)'\)\.matches\) return;/, 'reduced motion shows the steps without playing');
+});

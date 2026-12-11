@@ -1515,3 +1515,20 @@ h1, h2 { font-weight: 700; letter-spacing: -0.035em; }
 .plan-card { gap: 10px; padding-top: 18px; padding-bottom: 18px; }
 .plan-card .pic-rows li { padding: 6px 0; font-size: 15px; }
 .plan-told { margin-top: 2px; font-size: 15px; }
+
+/* Where we keep you showing up: one renter's path, played once as the row comes into view (Ryan, Dec 11 2026). */
+.path { margin-top: 28px; }
+.path-label { font-size: 13px; font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+.path-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; counter-reset: path; }
+.path-steps li { counter-increment: path; position: relative; padding: 14px 16px 14px 48px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; gap: 2px; font-size: 15px; line-height: 1.4; transition: opacity 0.4s ease, border-color 0.4s ease; }
+.path-steps li::before { content: counter(path); position: absolute; left: 14px; top: 14px; width: 24px; height: 24px; border-radius: 50%; background: var(--tint); color: var(--ink); font-weight: 700; font-size: 13px; display: grid; place-items: center; transition: background 0.4s ease, color 0.4s ease; }
+.path-steps b { font-size: 15px; }
+.path-steps span { color: var(--muted); }
+.path-ready .path-steps li { opacity: 0.35; }
+.path-ready .path-steps li.is-now, .path-ready .path-steps li.is-done { opacity: 1; }
+.path-steps li.is-now { border-color: var(--good); }
+.path-steps li.is-now::before, .path-steps li.is-done::before { background: var(--good); color: var(--on-dark); }
+.channel { transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.4s ease, border-color 0.4s ease; }
+.channel-grid.is-playing .channel { opacity: 0.4; }
+.channel-grid.is-playing .channel.is-lit { opacity: 1; border-color: var(--good); transform: translateY(-4px); box-shadow: 0 22px 44px rgba(15, 29, 23, 0.12); }
+@media (max-width: 820px) { .path-steps { grid-template-columns: minmax(0, 1fr); } }

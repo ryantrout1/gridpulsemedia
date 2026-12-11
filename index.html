@@ -312,6 +312,15 @@
         <span class="does">Checked for your name and the right details</span>
       </div>
     </div>
+    <div class="path" data-path>
+      <p class="path-label">Sample: one renter's path to a tour</p>
+      <ol class="path-steps">
+        <li data-tile="6"><b>AI answers</b><span>They ask an AI for well-run apartments near downtown. Oakline Residential comes up.</span></li>
+        <li data-tile="1"><b>Google</b><span>They check Google: 4.8 stars from 138 reviews, every one answered.</span></li>
+        <li data-tile="2"><b>Instagram</b><span>They look at Instagram: new posts this week, the place looks lived in.</span></li>
+        <li data-tile="0"><b>Your website</b><span>They open the website and book a tour.</span></li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -1023,6 +1032,34 @@ Start with a short summary: the typical monthly price for the full bundle from o
     boost *= 0.92;
     requestAnimationFrame(tick);
   })();
+})();
+</script>
+<script>
+// Where we keep you showing up: play one renter's path once, lighting each tile in turn (Ryan, Dec 11 2026).
+(function () {
+  var box = document.querySelector('[data-path]');
+  if (!box || !('IntersectionObserver' in window)) return;
+  var sec = box.closest('.channels'), grid = sec.querySelector('.channel-grid');
+  var tiles = grid.querySelectorAll('.channel'), steps = box.querySelectorAll('li');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  sec.classList.add('path-ready');
+  var io = new IntersectionObserver(function (en) {
+    if (!en[0].isIntersecting) return;
+    io.disconnect();
+    grid.classList.add('is-playing');
+    var n = 0;
+    (function next() {
+      Array.prototype.forEach.call(tiles, function (t) { t.classList.remove('is-lit'); });
+      if (n > 0) { steps[n - 1].classList.remove('is-now'); steps[n - 1].classList.add('is-done'); }
+      if (n === steps.length) { grid.classList.remove('is-playing'); return; }
+      steps[n].classList.add('is-now');
+      var t = tiles[+steps[n].getAttribute('data-tile')];
+      if (t) t.classList.add('is-lit');
+      n++;
+      setTimeout(next, 1300);
+    })();
+  }, { threshold: 0.6 });
+  io.observe(sec.querySelector('.wrap'));
 })();
 </script>
 <script src="/js/scrollcraft.js" onerror="document.documentElement.classList.add('sc-off')"></script>
