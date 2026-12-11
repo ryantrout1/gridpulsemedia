@@ -51,7 +51,7 @@ test('the home page does not say the 90-day plan is built on the setup call, and
   assert.ok(step, 'the plan step is there');
   assert.doesNotMatch(step[2], /then map out the next 90 days/);
   assert.match(step[2], /Once you start, we write the plan around your goals: what you told us you want, the numbers we're aiming for, and the big moves for the quarter\. Every post then goes on your calendar/);
-  assert.match(home, /<p class="your-part"><b>Your part:<\/b> read the plan and ask for changes\./);
+  assert.match(home, /<p class="your-part"><b>Your part:<\/b> read the plan there and ask for changes\./);
   assert.doesNotMatch(step[2], /everywhere/i);
   for (const re of ON_THE_CALL) assert.doesNotMatch(home, re);
 });
