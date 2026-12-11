@@ -1490,3 +1490,15 @@ h1, h2 { font-weight: 700; letter-spacing: -0.035em; }
 .hb-phone .ig-cap { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: #111; }
 .ig-cap em { font-style: normal; color: #00376B; }
 .hb-phone .ig-ago { font-size: 8px; color: #737373; text-transform: uppercase; letter-spacing: 0.02em; }
+
+/* How it works: sticky stacking cards (Ryan, Dec 11 2026). Each step pins a little lower than the one before,
+   and the next slides up over it, leaving a strip of each earlier card showing. Wide, tall screens only: on a
+   phone the steps fold and a pinned card would hide its own bottom. */
+@media (min-width: 821px) and (min-height: 760px) {
+  #how .how-steps { gap: 40px; }
+  #how .how-step { position: sticky; top: calc(24px + var(--stack, 0) * 28px); box-shadow: 0 -1px 0 var(--line), 0 -18px 40px -28px rgba(15, 29, 23, 0.35); }
+  #how .how-step:nth-child(2) { --stack: 1; }
+  #how .how-step:nth-child(3) { --stack: 2; }
+  #how .how-step:nth-child(4) { --stack: 3; }
+  #how .how-step:nth-child(5) { --stack: 4; }
+}

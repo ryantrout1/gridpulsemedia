@@ -494,3 +494,9 @@ test('each hero post has a profile, a photo with its designed band, the action i
     assert.doesNotMatch(p, /Sample post/);
   }
 });
+
+test('How it works steps stack as you scroll: each pins a little lower than the one before, on wide screens only', () => {
+  const rule = /@media \(min-width: 821px\) and \(min-height: 760px\) \{[\s\S]*?#how \.how-step \{ position: sticky; top: calc\(24px \+ var\(--stack, 0\) \* 28px\);/;
+  assert.match(css, rule);
+  for (const n of [2, 3, 4, 5]) assert.match(css, new RegExp(`#how \\.how-step:nth-child\\(${n}\\) \\{ --stack: ${n - 1}; \\}`));
+});
