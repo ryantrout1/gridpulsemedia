@@ -68,7 +68,7 @@ test('the plan leads the included list and the pricing section says it is built 
   const home = readFileSync('index.html', 'utf8');
   const cards = [...home.matchAll(/<article class="inc-card">\s*<h3>([^<]*)<\/h3>/g)].map((m) => m[1]);
   assert.equal(cards[0], 'A marketing plan built around your goals');
-  assert.match(home, /A marketing plan built around your goals for your online presence, checked every week and refreshed every quarter\./);
+  assert.match(home, /A marketing plan built around your goals, checked every week and refreshed every quarter</);
   assert.match(home, /<th scope="row">Social posts, graphics and short videos, written to your plan<\/th>/);
   assert.match(home, /<th scope="row">Blog articles, 2 a month, tied to your plan<\/th>/);
   assert.match(home, /<span>Website, posts, Google profile and reviews, done for you, from one plan built around your goals\./);
@@ -160,10 +160,11 @@ test('every page states the one price: $999 a month plus a one-time $999 setup f
 test('the pricing card shows both guarantees, each with its limit and a link to the terms', () => {
   const home = readFileSync('index.html', 'utf8');
   const card = /<div class="price-card">([\s\S]*?)<\/div>\s*<div class="ai-card">/.exec(home)?.[1] ?? '';
-  const items = [...card.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1]);
+  const g = /<ul class="guarantees"[^>]*>([\s\S]*?)<\/ul>/.exec(card)?.[1] ?? '';
+  const items = [...g.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1]);
   assert.equal(items.length, 2);
   assert.match(items[0], /<b>See it before you pay\.<\/b>/);
-  assert.match(items[0], /Nothing is charged, not the setup fee and not the first month, until you approve your website and your first 90-day plan\./);
+  assert.match(items[0], /Nothing is charged until you approve your website and your first 90-day plan/);
   assert.match(items[0], /walk away owing nothing/);
   assert.match(items[1], /<b>Fixed by day 30, or next month free\.<\/b>/);
   assert.match(items[1], /in our control/);

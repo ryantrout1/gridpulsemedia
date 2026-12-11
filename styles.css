@@ -988,6 +988,14 @@ html:not(.js) .flip-btn { display: none; }
 }
 
 /* Two guarantees on the pricing card (claude/gpm-compete-citevantage-plan.md, Phase 6). */
+.price-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.price-list li { position: relative; padding-left: 28px; font-size: 17px; line-height: 1.45; color: var(--ink); }
+.price-list li::before { content: ""; position: absolute; left: 4px; top: 5px; width: 6px; height: 11px; border: solid var(--good); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.price-card .price-terms { font-size: 16px; color: var(--muted); }
+.ai-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 14px; }
+.ai-split > div { padding: 16px 18px; border-radius: 14px; background: rgba(255,255,255,.08); }
+.ai-split h3 { margin: 0 0 8px; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+.ai-split ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 17px; line-height: 1.4; }
 .guarantees { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .guarantees li { position: relative; font-size: 16px; line-height: 1.5; color: var(--muted); padding-left: 30px; }
 .guarantees li::before { content: ""; position: absolute; left: 0; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--good); }
