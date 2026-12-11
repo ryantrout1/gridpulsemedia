@@ -71,7 +71,7 @@ test('the plan leads the included list and the pricing section says it is built 
   assert.match(home, /A marketing plan built around your goals for your online presence, checked every week and refreshed every quarter\./);
   assert.match(home, /<th scope="row">Social posts, graphics and short videos, written to your plan<\/th>/);
   assert.match(home, /<th scope="row">Blog articles, 2 a month, tied to your plan<\/th>/);
-  assert.match(home, /<p>Everything above, done for you, from one plan built around your goals\./);
+  assert.match(home, /<span>Everything below, done for you, from one plan built around your goals\./);
   assert.match(home, /<td data-label="With us">\$999 a month, one plan<\/td>/);
   assert.doesNotMatch(home, /[–—]/);
 });

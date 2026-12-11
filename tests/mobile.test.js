@@ -19,8 +19,8 @@ test('the cost table stacks on phones instead of scrolling sideways, and every c
   const cells = [...home.matchAll(/<tr[^>]*><th scope="row">[^<]*<\/th>(<td[^>]*>)[\s\S]*?<\/td>(<td[^>]*>)/g)];
   assert.equal(cells.length, 8);
   for (const [, a, b] of cells) {
-    assert.equal(a, '<td class="who" data-label="Who sells it">');
-    assert.equal(b, '<td data-label="With us">');
+    assert.equal(a, '<td class="who" data-label="Lowest price">');
+    assert.match(b, /^<td( class="us")? data-label="With us">$/);
   }
 });
 

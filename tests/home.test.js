@@ -258,11 +258,11 @@ test('See where you stand lines its text up with the top of the sample card', ()
 // What this costs elsewhere (Ryan, Nov 30 2026; Miloe plan claude/gpm-pricing-vendors-plan.md): real companies and the
 // prices they publish, each read on the company's own page or its own Clutch listing on Nov 30 2026.
 const ONE_TIME = [
-  ['Website, built', 'In your $999 setup', [
+  ['Website, built', 'In the $999 setup', [
     ["Jamie's Design", 'https://jamiesdesign.squarespace.com/website-design-and-hosting-services', '$2,500 to design, build and set up'],
     ['Oneupweb', 'https://www.oneupweb.com/pricing/', '$35,000 to $40,000 for a smaller site'],
   ]],
-  ['Setup and contract', '$999 once, then 3 months and month to month', [
+  ['Setup and contract', '3 months, then monthly', [
     ['BrightLocal', 'https://www.brightlocal.com/learn/local-seo/management/local-seo-services/', '$0 setup, 12-month campaign'],
     ['Cube Creative', 'https://cubecreative.design/pricing', '$0 setup, 1-year agreement that renews'],
     ['Oneupweb', 'https://www.oneupweb.com/pricing/', '$500 or $1,000 setup for ads, 12-month SEO agreements'],
@@ -298,12 +298,12 @@ const dollars = (s) => Number(s.replace(/,/g, ''));
 test('the cost table runs one time, then every month, then the cheapest of each added up, each row with real companies', () => {
   const box = home.slice(at('<div class="compare m-fold">'), at('<div class="diy-check"'));
   assert.match(box, /<h3>What this costs elsewhere<\/h3>\s*<p class="compare-lede">Real companies and the prices they publish\. Click a name to check it yourself\.<\/p>/);
-  assert.match(box, /<h4 class="compare-part">1\. Buy it piece by piece<\/h4>/);
-  assert.match(box, /<thead><tr><th scope="col">What you need<\/th><th scope="col">Who sells it, and for how much<\/th><th scope="col">With us<\/th><\/tr><\/thead>/);
+  assert.match(box, /<details class="cost-more">\s*<summary>See the breakdown<\/summary>\s*<div class="table-wrap">/);
+  assert.match(box, /<thead><tr><th scope="col">What you need<\/th><th scope="col">Lowest published price<\/th><th scope="col">With us<\/th><\/tr><\/thead>/);
   const body = /<tbody>([\s\S]*?)<\/tbody>/.exec(box)[1];
   const groups = [...body.matchAll(/<tr class="group"><th scope="rowgroup" colspan="3">([^<]*)<\/th><\/tr>/g)].map((m) => m[1]);
   assert.deepEqual(groups, ['One time', 'Every month']);
-  const rows = [...body.matchAll(/<tr( class="total")?><th scope="row">([^<]*)<\/th><td class="who" data-label="Who sells it">([\s\S]*?)<\/td><td data-label="With us">([^<]*)<\/td><\/tr>/g)];
+  const rows = [...body.matchAll(/<tr( class="total")?><th scope="row">([^<]*)<\/th><td class="who" data-label="Lowest price">([\s\S]*?)<\/td><td(?: class="us")? data-label="With us">([\s\S]*?)<\/td><\/tr>/g)];
   assert.equal(rows.length, 8);
   assert.ok(body.indexOf('Every month') > body.indexOf(ONE_TIME.at(-1)[0]) && body.indexOf('Every month') < body.indexOf(EVERY_MONTH[0][0]));
   const want = [...ONE_TIME, ...EVERY_MONTH];
@@ -312,9 +312,10 @@ test('the cost table runs one time, then every month, then the cheapest of each 
     const [, total, name, who, us] = rows[i];
     assert.equal(total, undefined, need);
     assert.equal(name, need);
-    assert.equal(us, withUs, need);
+    assert.equal(us.replace(/<span class="tick" aria-hidden="true">&#10003;<\/span><span class="sr">([^<]*)<\/span>/, '$1'), withUs, need);
     const items = [...who.matchAll(/<li( data-low="(\d+)")?><a href="([^"]+)" target="_blank" rel="noopener">([^<]+)<\/a> ([^<]+)<\/li>/g)];
-    assert.match(who, /^<ul class="vendors">[\s\S]*<\/ul>$/, need);
+    assert.match(who, /^<ul class="vendors"><li[^>]*>[\s\S]*?<\/li><\/ul>(<details class="v-more"><summary>\d+ more<\/summary><ul class="vendors">[\s\S]*<\/ul><\/details>)?$/, need);
+    if (items.length > 1) assert.match(who, new RegExp(`<summary>${items.length - 1} more</summary>`), need);
     assert.deepEqual(items.map((m) => [m[4], m[3], m[5]]), vendors, need);
     const monthly = i >= ONE_TIME.length;
     for (const m of items) {
@@ -330,19 +331,22 @@ test('the cost table runs one time, then every month, then the cheapest of each 
   assert.equal(name, 'Cheapest of each, added up');
   assert.equal(who, `At least $${(Math.floor(sum / 50) * 50).toLocaleString('en-US')} a month from five companies, plus building the website`);
   assert.equal(us, '$999 a month, one plan');
+  const lowSum = `$${(Math.floor(sum / 50) * 50).toLocaleString('en-US')}+ a month`;
+  assert.ok(box.includes(`<span class="cost-k">Piece by piece</span><b>${lowSum}</b>`), 'the summary card shows the same total as the table');
+  assert.ok(box.indexOf('class="cost-sum"') < box.indexOf('class="cost-more"'), 'the summary comes before the breakdown');
 });
 
 test('then one company that bundles it, then Grid Pulse Media, then where the prices come from', () => {
   const box = home.slice(at('<div class="compare m-fold">'), at('<div class="diy-check"'));
-  assert.ok(box.indexOf('2. Or one company that bundles it') > box.indexOf('</table>'));
+  assert.ok(box.indexOf('Or one company that bundles it') > box.indexOf('</table>'));
   const bundles = [...box.matchAll(/<article class="bundle"><h5><a href="([^"]+)" target="_blank" rel="noopener">([^<]+)<\/a><\/h5><p>([^<]+)<\/p><\/article>/g)].map((m) => [m[2], m[1], m[3]]);
   assert.deepEqual(bundles, [
     ['Cube Creative', 'https://cubecreative.design/pricing', 'From $1,500 a month. Website included. 1-year agreement that renews.'],
     ['The Media Captain', 'https://www.themediacaptain.com/services/marketing', '$1,000 to $5,000+ a month. Website not included. No long-term contract.'],
     ['Thryv', 'https://www.thryv.com/?p=94393', 'Software from $244 a month plus an onboarding fee. 6 months to start.'],
   ]);
-  assert.match(box, /<h4 class="compare-part">2\. Or one company that bundles it<\/h4>\s*<div class="bundles">/);
-  assert.match(box, /<h4 class="compare-part">3\. Or here<\/h4>\s*<div class="bundle bundle-us"><div class="bundle-head"><span>Grid Pulse Media<\/span><span>\$999 a month, \$999 setup<\/span><\/div><p>Everything above, done for you, from one plan built around your goals\. Website included and yours to keep\. Three months, then month to month\.<\/p><\/div>/);
+  assert.match(box, /<h4 class="compare-part">Or one company that bundles it<\/h4>\s*<div class="bundles">/);
+  assert.match(box, /<div class="cost-side cost-us"><span class="cost-k">Grid Pulse Media<\/span><b>\$999 a month<\/b><span>Everything below, done for you, from one plan built around your goals\. Website in the \$999 setup and yours to keep\. Three months, then month to month\.<\/span><\/div>/);
   assert.match(box, /<p class="compare-note">Prices from each company's own page or listing, checked November 2026\. Yours will vary\.<\/p>/);
   assert.doesNotMatch(home, /pricing guides|Sources: <a/);
   assert.match(css, /\.bundles \{ display: grid; grid-template-columns: repeat\(auto-fit, minmax\(min\(100%, 220px\), 1fr\)\);/);
