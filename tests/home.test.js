@@ -339,14 +339,14 @@ test('the cost table runs one time, then every month, then the cheapest of each 
 test('then one company that bundles it, then Grid Pulse Media, then where the prices come from', () => {
   const box = home.slice(at('<div class="compare m-fold">'), at('<div class="diy-check"'));
   assert.ok(box.indexOf('Or one company that bundles it') > box.indexOf('</table>'));
-  const bundles = [...box.matchAll(/<article class="bundle"><h5><a href="([^"]+)" target="_blank" rel="noopener">([^<]+)<\/a><\/h5><p>([^<]+)<\/p><\/article>/g)].map((m) => [m[2], m[1], m[3]]);
+  const bundles = [...box.matchAll(/<article class="bundle"><h5><a href="([^"]+)" target="_blank" rel="noopener">([^<]+)<\/a><\/h5><p>(.+?)<\/p><\/article>/g)].map((m) => [m[2], m[1], m[3]]);
   assert.deepEqual(bundles, [
     ['Cube Creative', 'https://cubecreative.design/pricing', 'From $1,500 a month. Website included. 1-year agreement that renews.'],
-    ['The Media Captain', 'https://www.themediacaptain.com/services/marketing', '$1,000 to $5,000+ a month. Website not included. No long-term contract.'],
-    ['Thryv', 'https://www.thryv.com/?p=94393', 'Software from $244 a month plus an onboarding fee. 6 months to start.'],
+    ['The Media Captain', 'https://www.themediacaptain.com/services/marketing', '<b>No website included.</b> $1,000 to $5,000+ a month. No long-term contract.'],
+    ['Thryv', 'https://www.thryv.com/?p=94393', '<b>Software you run yourself.</b> From $244 a month plus an onboarding fee. 6 months to start.'],
   ]);
   assert.match(box, /<h4 class="compare-part">Or one company that bundles it<\/h4>\s*<div class="bundles">/);
-  assert.match(box, /<div class="cost-side cost-us"><span class="cost-k">Grid Pulse Media<\/span><b>\$999 a month<\/b><span>Everything below, done for you, from one plan built around your goals\. Website in the \$999 setup and yours to keep\. Three months, then month to month\.<\/span><\/div>/);
+  assert.match(box, /<div class="cost-side cost-us"><span class="cost-k">Grid Pulse Media<\/span><b>\$999 a month<\/b><span class="cost-plus">plus \$999 setup, website included<\/span><span>Website, posts, Google profile and reviews, done for you, from one plan built around your goals\. The website is yours to keep\. Three months, then month to month\.<\/span><\/div>/);
   assert.match(box, /<p class="compare-note">Prices from each company's own page or listing, checked November 2026\. Yours will vary\.<\/p>/);
   assert.doesNotMatch(home, /pricing guides|Sources: <a/);
   assert.match(css, /\.bundles \{ display: grid; grid-template-columns: repeat\(auto-fit, minmax\(min\(100%, 220px\), 1fr\)\);/);

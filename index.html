@@ -727,8 +727,8 @@
       <h3>What this costs elsewhere</h3>
       <p class="compare-lede">Real companies and the prices they publish. Click a name to check it yourself.</p>
       <div class="cost-sum">
-        <div class="cost-side"><span class="cost-k">Piece by piece</span><b>$1,750+ a month</b><span>The cheapest of each from five companies, plus building the website.</span></div>
-        <div class="cost-side cost-us"><span class="cost-k">Grid Pulse Media</span><b>$999 a month</b><span>Everything below, done for you, from one plan built around your goals. Website in the $999 setup and yours to keep. Three months, then month to month.</span></div>
+        <div class="cost-side"><span class="cost-k">Piece by piece</span><b>$1,750+ a month</b><span class="cost-plus">plus building the website</span><span>The cheapest of each, from five companies.</span></div>
+        <div class="cost-side cost-us"><span class="cost-k">Grid Pulse Media</span><b>$999 a month</b><span class="cost-plus">plus $999 setup, website included</span><span>Website, posts, Google profile and reviews, done for you, from one plan built around your goals. The website is yours to keep. Three months, then month to month.</span></div>
       </div>
       <details class="cost-more">
         <summary>See the breakdown</summary>
@@ -754,8 +754,8 @@
       <h4 class="compare-part">Or one company that bundles it</h4>
       <div class="bundles">
         <article class="bundle"><h5><a href="https://cubecreative.design/pricing" target="_blank" rel="noopener">Cube Creative</a></h5><p>From $1,500 a month. Website included. 1-year agreement that renews.</p></article>
-        <article class="bundle"><h5><a href="https://www.themediacaptain.com/services/marketing" target="_blank" rel="noopener">The Media Captain</a></h5><p>$1,000 to $5,000+ a month. Website not included. No long-term contract.</p></article>
-        <article class="bundle"><h5><a href="https://www.thryv.com/?p=94393" target="_blank" rel="noopener">Thryv</a></h5><p>Software from $244 a month plus an onboarding fee. 6 months to start.</p></article>
+        <article class="bundle"><h5><a href="https://www.themediacaptain.com/services/marketing" target="_blank" rel="noopener">The Media Captain</a></h5><p><b>No website included.</b> $1,000 to $5,000+ a month. No long-term contract.</p></article>
+        <article class="bundle"><h5><a href="https://www.thryv.com/?p=94393" target="_blank" rel="noopener">Thryv</a></h5><p><b>Software you run yourself.</b> From $244 a month plus an onboarding fee. 6 months to start.</p></article>
       </div>
       <p class="compare-note">Prices from each company's own page or listing, checked November 2026. Yours will vary.</p>
       <div class="diy-check" role="region" aria-labelledby="diy-title">
@@ -771,6 +771,7 @@
 - A marketing plan for our whole online presence, checked weekly, refreshed quarterly, with a quarterly planning meeting
 
 Start with a short summary: the typical monthly price for the full bundle from one company, and the typical one-time website cost. Then name real US companies that publish their prices for each item, and show what agencies and freelancers in the US typically charge. Give ranges, cite sources, note what's usually included vs. extra, any setup fees and contract lengths, and say how prices change between smaller markets and major cities.</pre>
+        <button type="button" class="diy-toggle" aria-expanded="false" aria-controls="diy-prompt" hidden>Show the full prompt</button>
         <button type="button" class="btn btn-sm copy-btn" data-copy="diy-prompt" hidden>Copy the prompt</button>
         <p class="copy-done" role="status" aria-live="polite"></p>
       </div>
@@ -843,6 +844,11 @@ Start with a short summary: the typical monthly price for the full bundle from o
   var box = document.getElementById(btn.getAttribute('data-copy'));
   var done = btn.parentNode.querySelector('.copy-done');
   btn.hidden = false;
+  var more = document.querySelector('.diy-toggle');
+  if (more) {
+    box.classList.add('is-short'); more.hidden = false;
+    more.addEventListener('click', function () { var open = box.classList.toggle('is-short') === false; more.setAttribute('aria-expanded', open); more.textContent = open ? 'Show less' : 'Show the full prompt'; });
+  }
   function selectText() {
     var r = document.createRange(); r.selectNodeContents(box);
     var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
