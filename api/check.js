@@ -347,7 +347,59 @@ export function visitorOf(headers, secret) {
   return crypto.createHmac('sha256', secret).update('visitor:' + ip).digest('hex');
 }
 
-export function resultPage(data, answer) {
+// The results as a PDF (Miloe plan: claude/gpm-check-pdf-plan.md, Phase 2). The engine draws it and sends it with the
+// check as base64; the page offers it as a download and the same file goes to the visitor by email through Resend.
+const PDF_MAX = 3 * 1024 * 1024;
+export const EMAIL_FROM = 'Grid Pulse Media <check@gridpulsemedia.com>';
+export const EMAIL_REPLY_TO = 'ryan@gridpulsemedia.com';
+
+function pdfOf(answer) {
+  const pdf = answer && typeof answer.pdf === 'string' ? answer.pdf : '';
+  return pdf && pdf.length < PDF_MAX && /^[A-Za-z0-9+/]+={0,2}$/.test(pdf) ? pdf : '';
+}
+
+// The same file name the engine gives it: letters, digits and dashes ("CCP-Housing-free-check.pdf").
+export function pdfName(business) {
+  const base = String(business || '').normalize('NFKD').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+  return (base || 'Your') + '-free-check.pdf';
+}
+
+// One try. A failed send is logged and never blocks the results page.
+export async function emailResults(data, answer) {
+  const pdf = pdfOf(answer);
+  const key = process.env.RESEND_API_KEY;
+  if (!pdf || !key) return false;
+  try {
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: EMAIL_FROM,
+        to: [data.email],
+        reply_to: EMAIL_REPLY_TO,
+        subject: 'Your free online check: ' + data.business,
+        text: 'Hi ' + (data.name || 'there') + ',\n\nYour free online check for ' + data.business + ' is attached as a PDF. Each problem in it links to a free guide to fix it yourself.\n\n'
+          + 'Want us to do it for you? Start here: https://www.gridpulsemedia.com/start/\n\nGrid Pulse Media',
+        attachments: [{ filename: pdfName(data.business), content: pdf }],
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!r.ok) console.error('Results email not sent', r.status);
+    return r.ok;
+  } catch (e) {
+    console.error('Results email failed', e);
+    return false;
+  }
+}
+
+function pdfBlock(data, answer, emailed) {
+  const pdf = pdfOf(answer);
+  if (!pdf) return '';
+  return '<p class="cr-pdf"><a class="btn btn-line" download="' + esc(pdfName(data.business)) + '" href="data:application/pdf;base64,' + pdf + '">Download your results (PDF)</a></p>'
+    + (emailed ? '<p class="compare-note">We also emailed a copy to ' + esc(data.email) + '.</p>' : '');
+}
+
+export function resultPage(data, answer, emailed = false) {
   if (answer && answer.limited === true) return { status: 200, html: shell('Free online check', LIMITED, prefill(data)) };
   const check = answer && answer.check;
   if (!check || !Array.isArray(check.findings)) {
@@ -362,7 +414,7 @@ export function resultPage(data, answer) {
   const sub = typeof check.sub === 'string' && check.sub ? '<p class="lede">' + esc(check.sub) + '</p>' : '';
   const read = '<p class="compare-note">What we found for ' + esc(data.business) + ' in ' + esc(data.town) + ', from ' + esc(sources(check)) + '.</p>';
   const inner = '<div class="start-intro cr-head"><h1>' + esc(headline) + '</h1>' + sub + tiles(check, findings) + read
-    + '<p><a class="btn" href="/start/">Book a setup call</a></p></div>'
+    + '<p><a class="btn" href="/start/">Book a setup call</a></p>' + pdfBlock(data, answer, emailed) + '</div>'
     + '<div class="cr-fix">'
     + (fix.length
       ? '<h2>' + (fix.length === 1 ? '1 thing to fix' : fix.length + ' things to fix') + ', and what we do about each</h2><ul class="cr-cards">' + fix.map((f) => card(f, check)).join('') + '</ul>'
@@ -440,7 +492,11 @@ export default async function handler(req, res) {
         body: payload,
         signal: AbortSignal.timeout(ENGINE_WAIT_MS),
       });
-      if (r.ok) return send(res, resultPage(data, await r.json()));
+      if (r.ok) {
+        const answer = await r.json();
+        const emailed = answer && answer.check ? await emailResults(data, answer) : false;
+        return send(res, resultPage(data, answer, emailed));
+      }
       if (r.status === 422) return send(res, problem(400, 'Please check your answers and try again.', true));
       console.error('Engine check answered', r.status);
     } catch (e) {

@@ -488,3 +488,37 @@ test('the v5 cards name AI tools reading the site, business details for AI, Inst
   assert.match(body, /<h3>Instagram posts<\/h3><span class="cr-stat">1 in 30 days<\/span>/);
   assert.match(body, /<h3>Review score<\/h3><span class="cr-stat">19 of 100<\/span>/);
 });
+
+// The results as a PDF (Miloe plan: claude/gpm-check-pdf-plan.md, Phase 2, criteria 4 and 5).
+const PDF64 = Buffer.from('%PDF-1.3 test').toString('base64');
+
+test('with a PDF from the engine, the page offers it as a download and emails it to the visitor', async () => {
+  const calls = installFetch({ answer: { ...ANSWER, pdf: PDF64 } });
+  const res = await post(GOOD);
+  assert.match(res.body, new RegExp('<a class="btn btn-line" download="Glow-Studio-free-check.pdf" href="data:application/pdf;base64,' + PDF64.replace(/[+/=]/g, '\\$&') + '">Download your results \\(PDF\\)</a>'));
+  assert.match(res.body, /We also emailed a copy to pat@example\.com\./);
+  const mail = calls.filter((c) => c.url.includes('api.resend.com'));
+  assert.equal(mail.length, 1);
+  const sent = JSON.parse(mail[0].init.body);
+  assert.deepEqual(sent.to, ['pat@example.com']);
+  assert.equal(sent.from, 'Grid Pulse Media <check@gridpulsemedia.com>');
+  assert.equal(sent.reply_to, 'ryan@gridpulsemedia.com');
+  assert.equal(sent.subject, 'Your free online check: Glow Studio');
+  assert.deepEqual(sent.attachments, [{ filename: 'Glow-Studio-free-check.pdf', content: PDF64 }]);
+});
+
+test('a failed email still shows the results and the download, without saying it was emailed', async () => {
+  installFetch({ answer: { ...ANSWER, pdf: PDF64 }, resend: false });
+  const res = await post(GOOD);
+  assert.match(res.body, /Download your results \(PDF\)/);
+  assert.doesNotMatch(res.body, /We also emailed/);
+});
+
+test('with no PDF, or a malformed one, there is no download and no email', async () => {
+  for (const pdf of [undefined, null, 'not base64 <script>']) {
+    const calls = installFetch({ answer: { ...ANSWER, pdf } });
+    const res = await post(GOOD);
+    assert.doesNotMatch(res.body, /Download your results/);
+    assert.equal(calls.filter((c) => c.url.includes('api.resend.com')).length, 0);
+  }
+});
