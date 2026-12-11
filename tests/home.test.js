@@ -73,8 +73,8 @@ test('step 2 shows the plan the way the portal does: what you told us, the numbe
   assert.match(s, /Sample plan, January to March/);
   assert.deepEqual([...s.matchAll(/<span class="plan-h">([^<]*)<\/span>/g)].map((m) => m[1]), ['What you told us', "The numbers we're aiming for", 'The big moves', 'What we need from you']);
   assert.match(s, /<p class="plan-told">"Fill Tuesday and Wednesday chairs, and get more reviews\."<\/p>/);
-  const nums = [...s.matchAll(/<li><span>([^<]*)<\/span><b>(\d+)<i aria-hidden="true">&rarr;<\/i><span class="sr">to<\/span>(\d+)<\/b><\/li>/g)].map((m) => [m[1], m[2], m[3]]);
-  assert.deepEqual(nums, [['Google reviews', '38', '50'], ['Bookings a month', '96', '120'], ['New clients', '11', '18']]);
+  const nums = [...s.matchAll(/<li><span>([^<]*)<\/span><b>([\d,]+)<i aria-hidden="true">&rarr;<\/i><span class="sr">to<\/span>([\d,]+)<\/b><\/li>/g)].map((m) => [m[1], m[2], m[3]]);
+  assert.deepEqual(nums, [['Bookings a month', '96', '120'], ['New clients', '11', '18'], ['Google reviews', '38', '50'], ['Instagram followers', '1,280', '1,500']]);
   const rows = [...s.matchAll(/<li><span>([^<]*)<\/span><b>([^<]*)<\/b><\/li>/g)].map((m) => [m[1], m[2]]);
   assert.deepEqual(rows, [
     ['Color of the month', 'A new one each month'],
@@ -127,17 +127,18 @@ test('step 3 is a sample week: four on Instagram, four on Facebook, two on Googl
 
 // The labels are the engine's weekly note rows (apps/engine/src/lib/pulse/build.ts), so the sample cannot promise a
 // number the real note does not give.
-test('step 4 is a sample weekly note with what came in from Google, against the week before', () => {
+test('step 4 is a sample weekly note mixing social and Google numbers, against the week before', () => {
   const s = howSteps()[3];
   const rows = [...s.matchAll(/<li><span>([^<]*)<\/span><b>([^<]*)<\/b>(?:<em>([^<]*)<\/em>)?<\/li>/g)].map((m) => [m[1], m[2], m[3] ?? null]);
   assert.deepEqual(rows, [
+    ['Instagram views', '2,140', 'up from 1,690'],
+    ['Facebook likes, comments and shares', '86', 'up from 61'],
     ['Calls from your Google listing', '14', 'up from 9'],
-    ['Direction requests from your Google listing', '22', 'up from 18'],
     ['Bookings from your Google listing', '6', 'up from 4'],
-    ['Website clicks from your Google listing', '41', 'up from 33'],
+    ['Instagram followers', '1,312', 'up from 1,288'],
     ['Posts that went out', '10', null],
   ]);
-  assert.equal(4 + 4 + 2, Number(rows[4][1]), 'posts that went out is the sample week on Instagram, Facebook and Google');
+  assert.equal(4 + 4 + 2, Number(rows[5][1]), 'posts that went out is the sample week on Instagram, Facebook and Google');
 });
 
 test('step 5 shows the next quarter: what to keep, drop and try', () => {
