@@ -92,9 +92,9 @@ test('the plan band says it is one plan across the website, Google profile and s
 // The home page leads with the outcome as its headline, and the why line opens the lede (Ryan, Nov 29 2026). No dashes in it.
 test('home page headline is the outcome, the why line follows, and neither has dashes', () => {
   const html = readFileSync('index.html', 'utf8');
-  const m = /<h1>([^<]+)<\/h1>/.exec(html);
+  const m = /<h1>(.+?)<\/h1>/.exec(html);
   assert.ok(m, 'h1 missing');
-  assert.equal(m[1], 'More calls, more bookings, fuller slow days.');
+  assert.equal(m[1].replace(/<span class="hero-swap"[^]*?<\/span><\/span>/, '').replace(/<[^>]+>/g, ''), 'More calls and bookings from people already searching.');
   assert.ok(!/[‒–—―]/.test(m[1]));
   const lede = /<\/h1>\s*<p class="lede">([^<]+)<\/p>/.exec(html);
   assert.ok(lede, 'the lede follows the headline');

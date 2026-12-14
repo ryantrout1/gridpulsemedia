@@ -21,8 +21,9 @@ test('the hero is one message: the outcome headline, the why line under it, no r
   assert.match(hero, /data-sc-act="pin"/, 'the hero is a pinned scroll act');
   assert.deepEqual([...hero.matchAll(/<img class="hb-shot" style="--k:\d" src="\/images\/work\/([a-z-]+)\.webp/g)].map((m) => m[1]), ['oakline-map', 'hartwell-cost', 'stride-clinic'], 'three directions, each its own color and look (Ryan, Dec 10 2026)');
   assert.doesNotMatch(home, /data-slide|hero-dot|aria-roledescription="carousel"|\[data-slide\]/);
-  assert.match(hero, /<h1>More calls, more bookings, fuller slow days\.<\/h1>/);
-  assert.match(hero, /<p class="lede">Good businesses shouldn't disappear because marketing is hard\. Tell us which one you want most, and we build your website, Google profile and posts around it\.<\/p>/);
+  assert.match(hero, /<h1><span class="hero-swap" aria-hidden="true"><span style="--k:0">More tour requests<\/span><span style="--k:1">More calls<\/span><span style="--k:2">More bookings<\/span><\/span><span class="vh">More calls and bookings<\/span> from people already searching\.<\/h1>/, 'the first phrase follows the design on the right (Ryan, Dec 14 2026)');
+  assert.deepEqual([...hero.matchAll(/<p class="hero-for"[^>]*>(.*?)<\/p>/g)].map((m) => [...m[1].matchAll(/>([^<]+)</g)].map((x) => x[1])), [['For property managers', 'For injury lawyers', 'For physical therapists']]);
+  assert.match(hero, /<p class="lede">Good businesses shouldn't disappear because marketing is hard\. Tell us what you want more of, and we build your website, Google profile and posts around it\.<\/p>/);
   assert.deepEqual([...section('<section class="section tell-band"').matchAll(/<button type="button" class="goal[^"]*" aria-pressed="(?:true|false)" data-goal="\d">([^<]*)<\/button>/g)].map((m) => m[1]), ['More calls', 'More bookings', 'Fuller slow days', 'More foot traffic']);
   assert.match(css, /\.hero-copy > \* \{ animation: hb-rise/, 'the copy has its entrance');
   assert.doesNotMatch(css, /\.hero-dots?\b/, 'no rules left for the dots');

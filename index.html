@@ -52,8 +52,9 @@
   <div class="hero-stage" data-sc-stage>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1>More calls, more bookings, fuller slow days.</h1>
-        <p class="lede">Good businesses shouldn't disappear because marketing is hard. Tell us which one you want most, and we build your website, Google profile and posts around it.</p>
+        <p class="hero-for" aria-hidden="true"><span style="--k:0">For property managers</span><span style="--k:1">For injury lawyers</span><span style="--k:2">For physical therapists</span></p>
+        <h1><span class="hero-swap" aria-hidden="true"><span style="--k:0">More tour requests</span><span style="--k:1">More calls</span><span style="--k:2">More bookings</span></span><span class="vh">More calls and bookings</span> from people already searching.</h1>
+        <p class="lede">Good businesses shouldn't disappear because marketing is hard. Tell us what you want more of, and we build your website, Google profile and posts around it.</p>
         <div class="cta-row"><a class="btn" href="/check/">Free online check</a><a class="btn btn-line" href="/start/">Get started</a></div>
         <p class="hero-fine">Live in two weeks. See it before you pay. Three months, then month to month.</p>
       </div>
@@ -999,10 +1000,11 @@ Start with a short summary: the typical monthly price for the full bundle from o
   var build = document.querySelector('.hero-build');
   if (phone && build) {
     var stops = [0, 0.45, 0.86], at = 0, timer = null;
-    var go = function (i) { at = (i + stops.length) % stops.length; build.style.setProperty('--hb-p', stops[at]); };
+    var flip = build.closest('.hero-grid') || build;
+    var go = function (i) { at = (i + stops.length) % stops.length; flip.style.setProperty('--hb-p', stops[at]); };
     var held = false, ctrl = document.querySelector('.hb-ctrl'), hbPause = ctrl && ctrl.querySelector('[data-hb-pause]');
     var run = function () { clearInterval(timer); if (!still && !held) timer = setInterval(function () { go(at + 1); }, 3200); };
-    build.classList.add('is-flip'); go(0); run();
+    flip.classList.add('is-flip'); go(0); run();
     if (ctrl) {
       ctrl.hidden = false; hbPause.hidden = still;
       hbPause.addEventListener('click', function () { held = !held; hbPause.setAttribute('aria-pressed', held ? 'true' : 'false'); hbPause.textContent = held ? 'Play' : 'Pause'; run(); });

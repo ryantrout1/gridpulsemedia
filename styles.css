@@ -1272,12 +1272,20 @@ h1, h2 { font-weight: 700; letter-spacing: -0.035em; }
 .hero-copy > :nth-child(2) { animation-delay: 0.08s; }
 .hero-copy > :nth-child(3) { animation-delay: 0.16s; }
 .hero-copy > :nth-child(4) { animation-delay: 0.24s; }
+.hero-copy > :nth-child(5) { animation-delay: 0.32s; }
+/* The label and the first phrase of the headline change with each design on the right (Ryan, Dec 14 2026). */
+.hero-for { display: grid; margin: 0 0 -8px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.hero-swap { display: grid; }
+.hero-for span, .hero-swap span { grid-area: 1 / 1; white-space: nowrap; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 @keyframes hb-rise { from { opacity: 0; transform: translateY(18px); } }
 
-.hero-build {
+.hero-grid, .hero-build {
   --p: var(--sc-p, 0);
   --r1: clamp(0, (var(--p) - 0.22) / 0.16, 1);
   --r2: clamp(0, (var(--p) - 0.60) / 0.16, 1);
+}
+.hero-build {
   position: relative; min-width: 0; padding: 26px 22px 34px 30px;
 }
 .hb-browser { position: relative; z-index: 1; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 2px 4px rgba(15, 29, 23, 0.06), 0 30px 70px -20px rgba(15, 29, 23, 0.32); animation: hb-in 1s var(--sc-ease-out) 0.1s both; }
@@ -1293,9 +1301,9 @@ h1, h2 { font-weight: 700; letter-spacing: -0.035em; }
 .hb-shot[style*="--k:1"] { clip-path: inset(0 0 calc((1 - var(--r1)) * 100%) 0); transform: scale(calc(1.06 - 0.06 * var(--r1))); }
 .hb-shot[style*="--k:2"] { clip-path: inset(0 0 calc((1 - var(--r2)) * 100%) 0); transform: scale(calc(1.06 - 0.06 * var(--r2))); }
 /* Each design's post, Google profile and weekly note change with it (Ryan, Dec 10 2026): three designs, three sets. */
-.hb-url span[style*="--k:0"], .hb-cap span[style*="--k:0"], .hp-v[style*="--k:0"], .hb-v[style*="--k:0"] { opacity: clamp(0, (0.5 - var(--r1)) * 12, 1); }
-.hb-url span[style*="--k:1"], .hb-cap span[style*="--k:1"], .hp-v[style*="--k:1"], .hb-v[style*="--k:1"] { opacity: calc(clamp(0, (var(--r1) - 0.5) * 12, 1) * clamp(0, (0.5 - var(--r2)) * 12, 1)); }
-.hb-url span[style*="--k:2"], .hb-cap span[style*="--k:2"], .hp-v[style*="--k:2"], .hb-v[style*="--k:2"] { opacity: clamp(0, (var(--r2) - 0.5) * 12, 1); }
+.hero-for span[style*="--k:0"], .hero-swap span[style*="--k:0"], .hb-url span[style*="--k:0"], .hb-cap span[style*="--k:0"], .hp-v[style*="--k:0"], .hb-v[style*="--k:0"] { opacity: clamp(0, (0.5 - var(--r1)) * 12, 1); }
+.hero-for span[style*="--k:1"], .hero-swap span[style*="--k:1"], .hb-url span[style*="--k:1"], .hb-cap span[style*="--k:1"], .hp-v[style*="--k:1"], .hb-v[style*="--k:1"] { opacity: calc(clamp(0, (var(--r1) - 0.5) * 12, 1) * clamp(0, (0.5 - var(--r2)) * 12, 1)); }
+.hero-for span[style*="--k:2"], .hero-swap span[style*="--k:2"], .hb-url span[style*="--k:2"], .hb-cap span[style*="--k:2"], .hp-v[style*="--k:2"], .hb-v[style*="--k:2"] { opacity: clamp(0, (var(--r2) - 0.5) * 12, 1); }
 .hb-phone .hp-screen, .hb-google, .hb-note { display: grid; }
 .hp-v, .hb-v { grid-area: 1 / 1; display: flex; flex-direction: column; min-width: 0; }
 .hb-v { gap: 6px; }
@@ -1399,7 +1407,7 @@ h1, h2 { font-weight: 700; letter-spacing: -0.035em; }
 
   /* Hero: no pin; the browser flips on its own */
   .hero-stage { min-height: 0; height: auto; padding: 28px 0 8px; }
-  .hero-build.is-flip { --p: var(--hb-p); transition: --hb-p 0.9s cubic-bezier(0.77, 0, 0.175, 1); touch-action: pan-y; }
+  .hero-grid.is-flip, .hero-grid.is-flip .hero-build { --p: var(--hb-p); } .hero-grid.is-flip { transition: --hb-p 0.9s cubic-bezier(0.77, 0, 0.175, 1); } .hero-grid.is-flip .hero-build { touch-action: pan-y; }
   .hero-build { padding: 8px 0 0; }
   .hb-browser { border-radius: 10px; }
   .hb-bar { height: 30px; }
