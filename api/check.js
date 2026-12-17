@@ -368,6 +368,7 @@ export function pdfName(business) {
 export async function emailResults(data, answer) {
   const pdf = pdfOf(answer);
   const key = process.env.RESEND_API_KEY;
+  if (!key) console.error('Results email not sent: RESEND_API_KEY is not set');
   if (!pdf || !key) return false;
   try {
     const r = await fetch('https://api.resend.com/emails', {
@@ -506,8 +507,8 @@ export default async function handler(req, res) {
 
   // The engine did not take it: email the owner so the person is not lost, and say the check is busy.
   const key = process.env.RESEND_API_KEY;
-  const to = process.env.NOTIFY_TO;
-  if (!key || !to) {
+  const to = process.env.NOTIFY_TO || EMAIL_REPLY_TO;
+  if (!key) {
     console.error('Check not saved: the engine did not take it and Resend is not set up');
     return send(res, problem(500, 'Something went wrong on our end. Please try again soon.'));
   }
@@ -517,7 +518,7 @@ export default async function handler(req, res) {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        from: 'Grid Pulse Media <onboarding@resend.dev>',
+        from: EMAIL_FROM,
         to: [to],
         reply_to: data.email,
         subject: 'Free check (engine did not answer): ' + data.business,

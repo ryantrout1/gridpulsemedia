@@ -1,7 +1,7 @@
 // Receives the /start form and sends it to the engine as a new lead (a signed POST to
 // ENGINE_INTAKE_URL, signed with LEADS_INTAKE_SECRET, the same secret the engine holds).
 // If the engine is not set up yet or does not answer, the form is emailed to the owner
-// through Resend instead (RESEND_API_KEY and NOTIFY_TO), so a lead is never lost.
+// through Resend instead (RESEND_API_KEY; NOTIFY_TO changes where it goes), so a lead is never lost.
 // The person then gets a short email that says we got it (Plan: claude/gpm-start-phone-plan.md in the Miloe project).
 // TURNSTILE_SECRET is required: it turns on the Cloudflare Turnstile bot check, and without it every submission is refused.
 
@@ -84,7 +84,7 @@ export function thanksEmail(data) {
 // One try. A failed email is logged and never blocks the thank-you: the request is already saved.
 async function sendThanks(data) {
   const key = process.env.RESEND_API_KEY;
-  if (!key) return;
+  if (!key) { console.error('Thank-you email not sent: RESEND_API_KEY is not set'); return; }
   try {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -202,8 +202,8 @@ export default async function handler(req, res) {
   }
 
   const key = process.env.RESEND_API_KEY;
-  const to = process.env.NOTIFY_TO;
-  if (!key || !to) {
+  const to = process.env.NOTIFY_TO || EMAIL_REPLY_TO;
+  if (!key) {
     console.error('Lead not saved: the engine did not take it and Resend is not set up');
     const p = page(500, 'Something went wrong on our end. Please try again soon.');
     return refuse(p);
@@ -215,7 +215,7 @@ export default async function handler(req, res) {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        from: 'Grid Pulse Media <onboarding@resend.dev>',
+        from: EMAIL_FROM,
         to: [to],
         reply_to: data.email,
         subject: 'New request: ' + data.business,

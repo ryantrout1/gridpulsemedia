@@ -14,10 +14,10 @@ Launched Oct 5, 2026: the `noindex` tags are removed from the home page, `/start
 
 ## Get started form
 
-Every call-to-action goes to `/start/`. The form posts to `api/start.js`, which emails the answers through Resend. Set two environment variables in Vercel (Production and Preview):
+Every call-to-action goes to `/start/`. The form posts to `api/start.js`. Set in Vercel (Production and Preview):
 
-- `RESEND_API_KEY`: a Resend API key.
-- `NOTIFY_TO`: the email that receives submissions. With Resend's test sender this must be the email the Resend account was created with.
+- `RESEND_API_KEY`: a Resend API key with sending access. Without it no email goes out: not the thank-you, not the free check results, not the fallback that saves a request when the engine is down.
+- `NOTIFY_TO` (optional): where the fallback goes. Left out, it goes to ryan@gridpulsemedia.com.
 
 You then email the person a scheduling link by hand.
 

@@ -286,6 +286,14 @@ test('an email that does not go never blocks the thank-you, and a refused send e
   }
 });
 
+test('with no NOTIFY_TO set, a request the engine did not take still reaches Ryan', async () => {
+  delete process.env.NOTIFY_TO;
+  const calls = installFetch({ engine: 500 });
+  assert.ok(isThanks(await post({ ...GOOD })));
+  assert.deepEqual(mails(calls)[0].to, ['ryan@gridpulsemedia.com']);
+  assert.equal(mails(calls)[0].from, 'Grid Pulse Media <hello@gridpulsemedia.com>');
+});
+
 const JSON_HEADERS = { accept: 'application/json' };
 
 test('the page script gets a ticket for the saved request, or the reason it was refused', async () => {
