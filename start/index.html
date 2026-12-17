@@ -41,7 +41,7 @@
   <div class="wrap start-wrap">
     <div class="start-intro">
       <h1>Let's get started</h1>
-      <p class="lede">Answer a few questions so we're ready before we talk. It takes about five minutes. We'll review it and email you a link to pick a time.</p>
+      <p class="lede">Answer a few questions so we're ready before we talk. It takes a few minutes. We'll review it and email you a link to pick a time.</p>
     </div>
     <form class="start-form" method="post" action="/api/start">
       <div class="field-grid">
@@ -80,85 +80,100 @@
       </div>
       <div class="field-grid">
       <div class="field">
-        <label for="phone">Phone <span class="req">Optional</span></label>
-        <input id="phone" name="phone" type="tel" maxlength="40" autocomplete="tel" aria-describedby="phone-h">
-        <span class="hint" id="phone-h">The best number to reach you.</span>
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" type="tel" maxlength="40" autocomplete="tel">
       </div>
       <div class="field">
-        <label for="doWhat">What do you do? <span class="req">Optional</span></label>
-        <input id="doWhat" name="doWhat" type="text" maxlength="200" aria-describedby="doWhat-h">
-        <span class="hint" id="doWhat-h">A few words is plenty. Helps most if none of the types above fits.</span>
-      </div>
-      <div class="field">
-        <label for="website">Your website <span class="req">Optional</span></label>
-        <input id="website" name="website" type="text" autocomplete="url" maxlength="500" aria-describedby="website-h">
+        <label for="website">Your website</label>
+        <input id="website" name="website" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="url" maxlength="500" aria-describedby="website-h">
         <span class="hint" id="website-h">Skip it if you don't have one yet.</span>
       </div>
       <div class="field">
-        <label for="google">Google business profile <span class="req">Optional</span></label>
-        <input id="google" name="google" type="text" maxlength="500" aria-describedby="google-h">
-        <span class="hint" id="google-h">Paste the link, or the name it shows under on Google.</span>
+        <label for="instagram">Instagram</label>
+        <input id="instagram" name="instagram" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="500" aria-describedby="instagram-h">
+        <span class="hint" id="instagram-h">A link or @handle.</span>
       </div>
       <div class="field">
-        <label for="instagram">Instagram <span class="req">Optional</span></label>
-        <input id="instagram" name="instagram" type="text" maxlength="500" aria-describedby="instagram-h">
-        <span class="hint" id="instagram-h">A link or @handle. Skip it if you don't have one.</span>
-      </div>
-      <div class="field">
-        <label for="facebook">Facebook <span class="req">Optional</span></label>
-        <input id="facebook" name="facebook" type="text" maxlength="500" aria-describedby="facebook-h">
-        <span class="hint" id="facebook-h">A link or page name. Skip it if you don't have one.</span>
-      </div>
-      </div>
-      <div class="field">
-        <label for="otherSocial">Other social accounts <span class="req">Optional</span></label>
-        <textarea id="otherSocial" name="otherSocial" rows="2" maxlength="500" aria-describedby="otherSocial-h"></textarea>
-        <span class="hint" id="otherSocial-h">TikTok, YouTube, LinkedIn, Nextdoor or anything else. Links or names.</span>
-      </div>
-      <div class="field">
-        <label for="likedSites">Websites you like <span class="req">Optional</span></label>
-        <textarea id="likedSites" name="likedSites" rows="3" maxlength="1000" aria-describedby="likedSites-h"></textarea>
-        <span class="hint" id="likedSites-h">Up to three, with a line on what you like about each. They can be in any kind of business.</span>
-      </div>
-      <div class="field">
-        <label for="admired">Local businesses you admire or compete with <span class="req">Optional</span></label>
-        <textarea id="admired" name="admired" rows="2" maxlength="500" aria-describedby="admired-h"></textarea>
-        <span class="hint" id="admired-h">Names or links.</span>
-      </div>
-      <div class="field">
-        <label for="branding">Your branding <span class="req">Optional</span></label>
-        <textarea id="branding" name="branding" rows="2" maxlength="500" aria-describedby="branding-h"></textarea>
-        <span class="hint" id="branding-h">A link to your logo, your colors and fonts, or "none yet".</span>
-      </div>
-      <div class="field">
-        <label for="photos">Link to a folder of photos <span class="req">Optional</span></label>
-        <input id="photos" name="photos" type="text" maxlength="500" aria-describedby="photos-h">
-        <span class="hint" id="photos-h">Google Drive, Dropbox, iCloud or any shared link. Skip it if you don't have one.</span>
-      </div>
-      <div class="field">
-        <label for="goal">What do you want most from your marketing? <span class="req">Optional</span></label>
+        <label for="goal">What do you want most from your marketing?</label>
         <input id="goal" name="goal" type="text" maxlength="200" aria-describedby="goal-h">
-        <span class="hint" id="goal-h">For example: more calls, more bookings, fuller slow days, more people through the door.</span>
+        <span class="hint" id="goal-h">For example: more calls, more bookings, more followers.</span>
+      </div>
       </div>
       <div class="field">
-        <label for="customers">Who are your best customers? <span class="req">Optional</span></label>
+        <label for="likedSites">Links you like</label>
+        <textarea id="likedSites" name="likedSites" rows="3" maxlength="1000" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="likedSites-h"></textarea>
+        <span class="hint" id="likedSites-h">Websites, Instagram or TikTok posts, anything that has the look you want. Any kind of business.</span>
+        <button class="btn btn-line btn-sm" type="button" id="paste-link" hidden>Paste a link</button>
+        <span class="hint" id="paste-note" role="status" hidden></span>
+      </div>
+      <div class="field" id="file-field" hidden>
+        <label for="add-files">Photos and files</label>
+        <input id="files" type="file" multiple hidden accept="image/jpeg,image/png,image/webp,image/gif,application/pdf,.doc,.docx,video/mp4,video/quicktime">
+        <button class="btn btn-line btn-sm" type="button" id="add-files" aria-describedby="files-h">Add photos or files</button>
+        <span class="hint" id="files-h">Your logo, your work, a menu, a flyer. Up to 20, straight from your phone. Please leave out anything private.</span>
+        <ul class="file-list" id="file-list" hidden></ul>
+        <span class="hint" id="file-note" role="status" hidden></span>
+      </div>
+      <details class="more">
+      <summary>Tell us more</summary>
+      <div class="more-fields">
+      <div class="field">
+        <label for="doWhat">What does your business do?</label>
+        <input id="doWhat" name="doWhat" type="text" maxlength="200" aria-describedby="doWhat-h">
+        <span class="hint" id="doWhat-h">A few words is plenty.</span>
+      </div>
+      <div class="field">
+        <label for="customers">Who are your best customers?</label>
         <textarea id="customers" name="customers" rows="3" maxlength="500" aria-describedby="customers-h"></textarea>
         <span class="hint" id="customers-h">Who they are, where they come from, what they usually buy.</span>
       </div>
       <div class="field">
-        <label for="fix">What do you most want fixed, or what isn't working right now? <span class="req">Optional</span></label>
+        <label for="fix">What do you most want fixed, or what isn't working right now?</label>
         <textarea id="fix" name="fix" rows="4" maxlength="2000"></textarea>
       </div>
       <div class="field">
-        <label for="heard">How did you hear about us? <span class="req">Optional</span></label>
+        <label for="admired">Businesses you admire or compete with</label>
+        <textarea id="admired" name="admired" rows="2" maxlength="500" aria-describedby="admired-h"></textarea>
+        <span class="hint" id="admired-h">Names or links.</span>
+      </div>
+      <div class="field">
+        <label for="google">Google business profile</label>
+        <input id="google" name="google" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="500" aria-describedby="google-h">
+        <span class="hint" id="google-h">Paste the link, or the name it shows under on Google.</span>
+      </div>
+      <div class="field">
+        <label for="facebook">Facebook</label>
+        <input id="facebook" name="facebook" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="500" aria-describedby="facebook-h">
+        <span class="hint" id="facebook-h">A link or page name.</span>
+      </div>
+      <div class="field">
+        <label for="otherSocial">Other social accounts</label>
+        <textarea id="otherSocial" name="otherSocial" rows="2" maxlength="500" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="otherSocial-h"></textarea>
+        <span class="hint" id="otherSocial-h">TikTok, YouTube, LinkedIn, Nextdoor or anything else. Links or names.</span>
+      </div>
+      <div class="field">
+        <label for="branding">Your branding</label>
+        <textarea id="branding" name="branding" rows="2" maxlength="500" aria-describedby="branding-h"></textarea>
+        <span class="hint" id="branding-h">Your colors and fonts, or "none yet".</span>
+      </div>
+      <div class="field">
+        <label for="photos">Link to a folder of photos</label>
+        <input id="photos" name="photos" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="500" aria-describedby="photos-h">
+        <span class="hint" id="photos-h">Google Drive, Dropbox, iCloud or any shared link.</span>
+      </div>
+      <div class="field">
+        <label for="heard">How did you hear about us?</label>
         <input id="heard" name="heard" type="text" maxlength="500">
       </div>
+      </div>
+      </details>
       <div class="trap" aria-hidden="true">
         <label for="fax">Leave this empty</label>
         <input id="fax" name="fax" type="text" tabindex="-1" autocomplete="off">
       </div>
       <div id="bot-check"></div>
       <input type="hidden" id="ms" name="ms" value="">
+      <p class="send-status" id="send-status" role="alert" hidden></p>
       <button class="btn" type="submit">Send it</button>
       <p class="form-note">We only use this to get your setup started. By sending it you agree to our <a href="/privacy/">privacy policy</a> and <a href="/terms/">terms</a>.</p>
     </form>
@@ -213,6 +228,7 @@ if (TURNSTILE_SITE_KEY) {
   document.head.appendChild(t);
 }
 </script>
+<script src="/js/start.js"></script>
 <footer class="site-footer">
   <div class="wrap foot-bar">
     <a class="brand" href="/">

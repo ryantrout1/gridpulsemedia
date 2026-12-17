@@ -2,9 +2,11 @@
 // ENGINE_INTAKE_URL, signed with LEADS_INTAKE_SECRET, the same secret the engine holds).
 // If the engine is not set up yet or does not answer, the form is emailed to the owner
 // through Resend instead (RESEND_API_KEY and NOTIFY_TO), so a lead is never lost.
+// The person then gets a short email that says we got it (Plan: claude/gpm-start-phone-plan.md in the Miloe project).
 // TURNSTILE_SECRET is required: it turns on the Cloudflare Turnstile bot check, and without it every submission is refused.
 
 import crypto from 'node:crypto';
+import { signTicket } from './start-files.js';
 
 // Key, label (used in the email fallback) and the longest value kept, the same limits the engine keeps.
 // The order is the order of the payload sent to the engine. The last 9 are the optional answers; the
@@ -23,7 +25,7 @@ const FIELDS = [
   ['phone', 'Phone', 40],
   ['doWhat', 'What they do', 200],
   ['otherSocial', 'Other social links', 500],
-  ['likedSites', 'Sites they like', 1000],
+  ['likedSites', 'Links they like', 1000],
   ['admired', 'Businesses they admire or compete with', 500],
   ['branding', 'Branding', 500],
   ['photos', 'Photos link', 500],
@@ -57,7 +59,7 @@ function page(status, message, back) {
   const link = back
     ? '<a href="/start/" onclick="history.back();return false" style="color:#B04A20">Go back to the form</a>'
     : '<a href="/start/" style="color:#B04A20">Back to the form</a>';
-  return { status, html: '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Grid Pulse Media</title><body style="font:18px/1.5 system-ui,sans-serif;max-width:560px;margin:15vh auto;padding:0 24px;color:#1E1B16;background:#F6F2EA"><h1 style="font-size:28px">' + message + '</h1><p>' + link + '</p></body>' };
+  return { status, message, html: '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Grid Pulse Media</title><body style="font:18px/1.5 system-ui,sans-serif;max-width:560px;margin:15vh auto;padding:0 24px;color:#1E1B16;background:#F6F2EA"><h1 style="font-size:28px">' + message + '</h1><p>' + link + '</p></body>' };
 }
 
 // The timing value as whole milliseconds, or null when it is missing or not a whole number.
@@ -66,13 +68,52 @@ function fillTime(v) {
   return /^\d{1,9}$/.test(s) ? Number(s) : null;
 }
 
+// What the person gets back by email. Ryan, Dec 17 2026: only that we got it and will be in touch.
+export const EMAIL_FROM = 'Grid Pulse Media <hello@gridpulsemedia.com>';
+export const EMAIL_REPLY_TO = 'ryan@gridpulsemedia.com';
+export function thanksEmail(data) {
+  return {
+    from: EMAIL_FROM,
+    to: [data.email],
+    reply_to: EMAIL_REPLY_TO,
+    subject: 'We got it. Thank you.',
+    text: 'Hi ' + data.name.split(/\s+/)[0] + ',\n\nThank you for telling us about ' + data.business + '. We got everything you sent, and we will be in touch soon.\n\nGrid Pulse Media',
+  };
+}
+
+// One try. A failed email is logged and never blocks the thank-you: the request is already saved.
+async function sendThanks(data) {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return;
+  try {
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
+      body: JSON.stringify(thanksEmail(data)),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!r.ok) console.error('Thank-you email not sent', r.status);
+  } catch (e) {
+    console.error('Thank-you email failed', e);
+  }
+}
+
+// The page's script asks for JSON, so a refused send keeps what was typed and the files can follow a saved one.
+// Without the script the form posts as usual and gets a page or a redirect.
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).send('Method not allowed');
   }
   const body = typeof req.body === 'object' && req.body ? req.body : {};
-  const done = () => { res.setHeader('Location', '/start/thanks/'); return res.status(303).end(); };
+  const wantsJson = String((req.headers || {}).accept || '').includes('application/json');
+  const json = (status, value) => res.status(status).setHeader('Content-Type', 'application/json; charset=utf-8').send(JSON.stringify(value));
+  const done = (ticket = '') => {
+    if (wantsJson) return json(200, { ok: true, ticket });
+    res.setHeader('Location', '/start/thanks/');
+    return res.status(303).end();
+  };
+  const refuse = (p) => (wantsJson ? json(p.status, { ok: false, message: p.message.replace('go back and ', '') }) : res.status(p.status).setHeader('Content-Type', 'text/html; charset=utf-8').send(p.html));
 
   // Hidden trap field: real people leave it empty, bots fill it.
   if (clean(body.fax)) { return done(); }
@@ -82,11 +123,11 @@ export default async function handler(req, res) {
   const filled = fillTime(body.ms);
   if (filled === null) {
     const p = page(400, 'This page is out of date. Please reload the form and send it again.');
-    return res.status(p.status).setHeader('Content-Type', 'text/html; charset=utf-8').send(p.html);
+    return refuse(p);
   }
   if (filled < MIN_FILL_MS) {
     const p = page(400, 'That went through too fast. Please go back and press Send again.', true);
-    return res.status(p.status).setHeader('Content-Type', 'text/html; charset=utf-8').send(p.html);
+    return refuse(p);
   }
 
   const data = {};
@@ -95,18 +136,18 @@ export default async function handler(req, res) {
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email);
   if (!data.business || !data.name || !emailOk) {
     const p = page(400, 'Please add your business name, your name and a valid email.');
-    return res.status(p.status).setHeader('Content-Type', 'text/html; charset=utf-8').send(p.html);
+    return refuse(p);
   }
   if (!TYPES.includes(data.type)) {
     const p = page(400, 'Please choose your type of business.');
-    return res.status(p.status).setHeader('Content-Type', 'text/html; charset=utf-8').send(p.html);
+    return refuse(p);
   }
 
   const junk = [data.business, data.name].some((v) => LINK.test(v))
     || SCRIPT_CHECKED.some((key) => FOREIGN_SCRIPT.test(data[key]));
   if (junk) {
     const p = page(400, 'Please use English letters and numbers, and no web links in your business or name.');
-    return res.status(p.status).setHeader('Content-Type', 'text/html; charset=utf-8').send(p.html);
+    return refuse(p);
   }
 
   // The bot check is required. With no secret set nothing is let through, so a missing
@@ -115,7 +156,7 @@ export default async function handler(req, res) {
   if (!secret) {
     console.error('TURNSTILE_SECRET is not set: refusing every submission');
     const p = page(500, 'Something went wrong on our end. Please try again soon.');
-    return res.status(p.status).setHeader('Content-Type', 'text/html; charset=utf-8').send(p.html);
+    return refuse(p);
   }
   {
     const token = clean(body['cf-turnstile-response']);
@@ -132,7 +173,7 @@ export default async function handler(req, res) {
     }
     if (!ok) {
       const p = page(400, 'We could not confirm you are a person. Please go back and try again.');
-      return res.status(p.status).setHeader('Content-Type', 'text/html; charset=utf-8').send(p.html);
+      return refuse(p);
     }
   }
 
@@ -149,7 +190,11 @@ export default async function handler(req, res) {
         headers: { 'Content-Type': 'application/json', 'X-Intake-Timestamp': ts, 'X-Intake-Signature': sig },
         body: payload,
       });
-      if (r.ok) { return done(); }
+      if (r.ok) {
+        await sendThanks(data);
+        const saved = await r.json().catch(() => null);
+        return done(saved && typeof saved.id === 'string' ? signTicket(saved.id, engineSecret) : '');
+      }
       console.error('Engine intake answered', r.status);
     } catch (e) {
       console.error('Engine intake failed', e);
@@ -161,7 +206,7 @@ export default async function handler(req, res) {
   if (!key || !to) {
     console.error('Lead not saved: the engine did not take it and Resend is not set up');
     const p = page(500, 'Something went wrong on our end. Please try again soon.');
-    return res.status(p.status).setHeader('Content-Type', 'text/html; charset=utf-8').send(p.html);
+    return refuse(p);
   }
 
   const text = FIELDS.map(([k, label]) => label + ': ' + (data[k] || '(blank)')).join('\n\n');
@@ -180,12 +225,13 @@ export default async function handler(req, res) {
     if (!r.ok) {
       console.error('Resend error', r.status, await r.text());
       const p = page(502, 'Something went wrong on our end. Please try again soon.');
-      return res.status(p.status).setHeader('Content-Type', 'text/html; charset=utf-8').send(p.html);
+      return refuse(p);
     }
   } catch (e) {
     console.error('Send failed', e);
     const p = page(502, 'Something went wrong on our end. Please try again soon.');
-    return res.status(p.status).setHeader('Content-Type', 'text/html; charset=utf-8').send(p.html);
+    return refuse(p);
   }
+  await sendThanks(data);
   return done();
-};
+}

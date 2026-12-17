@@ -5,7 +5,8 @@ import test, { beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import handler from '../api/start.js';
+import handler, { thanksEmail } from '../api/start.js';
+import { readTicket } from '../api/start-files.js';
 
 // These two lists are pinned in the engine's tests too (apps/engine/tests/leads-answers.test.js and
 // leads-pure.test.ts in the miloe repo). Change them in both repos, engine first.
@@ -13,6 +14,7 @@ const TYPES = ['Esthetician or spa', 'Hair salon or barber', 'Plumber', 'Electri
 const ANSWER_KEYS = ['phone', 'doWhat', 'otherSocial', 'likedSites', 'admired', 'branding', 'photos', 'goal', 'customers'];
 const PAYLOAD_KEYS = ['source', 'business', 'name', 'email', 'type', 'website', 'google', 'instagram', 'facebook', 'fix', 'heard', ...ANSWER_KEYS];
 
+const LEAD = 'f65e1690-e982-45c8-8c68-2732f4dc5c2e';
 const SECRET = 'k'.repeat(40);
 const ENGINE = 'https://engine.test/api/intake';
 const GOOD = { business: 'Sunrise Plumbing', name: 'Dana Reyes', email: 'dana@example.com', type: 'Plumber', ms: '8000', 'cf-turnstile-response': 'tok' };
@@ -42,14 +44,14 @@ afterEach(() => {
   console.error = saved.error;
 });
 
-function installFetch({ turnstile = true, engine = 201 } = {}) {
+function installFetch({ turnstile = true, engine = 201, resend = 200 } = {}) {
   const calls = [];
   globalThis.fetch = async (url, init = {}) => {
     const u = String(url);
     calls.push({ url: u, init });
     if (u.includes('challenges.cloudflare.com')) return { ok: true, json: async () => ({ success: turnstile }) };
-    if (u === ENGINE) return { ok: engine >= 200 && engine < 300, status: engine, text: async () => '' };
-    if (u.includes('api.resend.com')) return { ok: true, status: 200, text: async () => '' };
+    if (u === ENGINE) return { ok: engine >= 200 && engine < 300, status: engine, text: async () => '', json: async () => ({ id: LEAD, duplicate: false }) };
+    if (u.includes('api.resend.com')) return { ok: resend === 200, status: resend, text: async () => '' };
     throw new Error('unexpected fetch ' + u);
   };
   return calls;
@@ -64,12 +66,13 @@ function fakeRes() {
   return r;
 }
 
-async function post(body) {
+async function post(body, headers) {
   const res = fakeRes();
-  await handler({ method: 'POST', body }, res);
+  await handler({ method: 'POST', body, headers }, res);
   return res;
 }
 
+const mails = (calls) => calls.filter((c) => c.url.includes('api.resend.com')).map((c) => JSON.parse(c.init.body));
 const toEngine = (calls) => calls.filter((c) => c.url === ENGINE);
 const payloadOf = (calls) => JSON.parse(toEngine(calls)[0].init.body);
 const isThanks = (res) => res.statusCode === 303 && res.headers.Location === '/start/thanks/';
@@ -246,20 +249,63 @@ test('when the engine does not take it, the owner is emailed every answer under 
   const calls = installFetch({ engine: 500 });
   const res = await post({ ...GOOD, ...ALL_ANSWERS, fix: 'More calls' });
   assert.ok(isThanks(res));
-  const mail = calls.find((c) => c.url.includes('api.resend.com'));
-  assert.ok(mail, 'the email fallback ran');
-  const text = JSON.parse(mail.init.body).text;
-  for (const label of ['Type of business', 'Phone', 'What they do', 'Other social links', 'Sites they like', 'Businesses they admire or compete with', 'Branding', 'Photos link']) {
+  const [mail, thanks] = mails(calls);
+  assert.deepEqual(mail.to, ['owner@example.com'], 'the email fallback ran');
+  assert.deepEqual(thanks.to, [GOOD.email], 'and the person still hears we got it');
+  const text = mail.text;
+  for (const label of ['Type of business', 'Phone', 'What they do', 'Other social links', 'Links they like', 'Businesses they admire or compete with', 'Branding', 'Photos link']) {
     assert.ok(text.includes(label + ': '), label);
   }
   for (const v of Object.values(ALL_ANSWERS)) assert.ok(text.includes(v), v);
   assert.ok(text.includes('Plumber'));
 });
 
-test('a send the engine takes does not also send an email', async () => {
+test('a send the engine takes emails the person only that we got it and will be in touch', async () => {
   const calls = installFetch();
-  await post({ ...GOOD });
-  assert.equal(calls.some((c) => c.url.includes('api.resend.com')), false);
+  assert.ok(isThanks(await post({ ...GOOD })));
+  const sent = mails(calls);
+  assert.equal(sent.length, 1);
+  assert.deepEqual(sent[0], thanksEmail(GOOD));
+  assert.deepEqual(sent[0].to, ['dana@example.com']);
+  assert.equal(sent[0].from, 'Grid Pulse Media <hello@gridpulsemedia.com>');
+  assert.equal(sent[0].reply_to, 'ryan@gridpulsemedia.com');
+  assert.match(sent[0].text, /^Hi Dana,\n/);
+  assert.match(sent[0].text, /Sunrise Plumbing/);
+  assert.match(sent[0].text, /We got everything you sent, and we will be in touch soon\./);
+  assert.doesNotMatch(sent[0].text, /http|schedul|pick a time|business day|[\u2013\u2014]/);
+});
+
+test('an email that does not go never blocks the thank-you, and a refused send emails nobody', async () => {
+  const calls = installFetch({ resend: 403 });
+  assert.ok(isThanks(await post({ ...GOOD })));
+  assert.equal(toEngine(calls).length, 1);
+  for (const [body, opts] of [[{ ...GOOD, email: 'nope' }, {}], [{ ...GOOD, fax: 'x' }, {}], [GOOD, { turnstile: false }]]) {
+    const none = installFetch(opts);
+    await post(body);
+    assert.equal(mails(none).length, 0);
+  }
+});
+
+const JSON_HEADERS = { accept: 'application/json' };
+
+test('the page script gets a ticket for the saved request, or the reason it was refused', async () => {
+  installFetch();
+  const ok = await post({ ...GOOD }, JSON_HEADERS);
+  assert.equal(ok.statusCode, 200);
+  const answer = JSON.parse(ok.body);
+  assert.equal(answer.ok, true);
+  assert.equal(readTicket(answer.ticket, SECRET), LEAD);
+
+  const refused = await post({ ...GOOD, type: '' }, JSON_HEADERS);
+  assert.equal(refused.statusCode, 400);
+  assert.deepEqual(JSON.parse(refused.body), { ok: false, message: 'Please choose your type of business.' });
+});
+
+test('no ticket is given when the engine did not save the request, or to a bot', async () => {
+  installFetch({ engine: 500 });
+  assert.deepEqual(JSON.parse((await post({ ...GOOD }, JSON_HEADERS)).body), { ok: true, ticket: '' });
+  installFetch();
+  assert.deepEqual(JSON.parse((await post({ ...GOOD, fax: 'x' }, JSON_HEADERS)).body), { ok: true, ticket: '' });
 });
 
 // The page itself.
@@ -311,4 +357,37 @@ test('no page text or server message uses an em dash or an en dash', () => {
   const server = readFileSync(new URL('../api/start.js', import.meta.url), 'utf8');
   assert.doesNotMatch(html, /[\u2013\u2014]/);
   assert.doesNotMatch(server, /[\u2013\u2014]/);
+});
+
+// On a phone (Zac, Dec 17 2026): short to start, room for photos, files and any link.
+test('the basics show first and the rest sit under Tell us more', () => {
+  const more = /<details class="more">([\s\S]*?)<\/details>/.exec(html);
+  assert.ok(more);
+  const names = (part) => [...part.matchAll(/ name="([^"]+)"/g)].map((m) => m[1]);
+  const inside = names(more[1]);
+  assert.deepEqual([...inside].sort(), ['admired', 'branding', 'customers', 'doWhat', 'facebook', 'fix', 'google', 'heard', 'otherSocial', 'photos'].sort());
+  const form = /<form class="start-form"[\s\S]*?<\/form>/.exec(html)[0].replace(more[0], '');
+  assert.deepEqual(names(form), ['business', 'name', 'email', 'type', 'phone', 'website', 'instagram', 'goal', 'likedSites', 'fax', 'ms']);
+  assert.match(more[1], />What does your business do\?</);
+  assert.doesNotMatch(more[1], /\brequired\b/);
+});
+
+test('any link is welcome, phones do not change what is typed in a link box, and the two script-only parts start hidden', () => {
+  assert.match(html, /<label for="likedSites">Links you like<\/label>/);
+  assert.match(html, /Websites, Instagram or TikTok posts/);
+  for (const id of ['website', 'instagram', 'google', 'facebook', 'photos', 'likedSites', 'otherSocial']) {
+    assert.match(html, new RegExp('<(?:input|textarea) id="' + id + '"[^>]*autocapitalize="off" autocorrect="off" spellcheck="false"'), id);
+  }
+  assert.match(html, /id="paste-link" hidden/);
+  assert.match(html, /id="file-field" hidden/);
+  assert.match(html, /<script src="\/js\/start\.js"><\/script>/);
+});
+
+test('the file picker is never sent with the form and leaves HEIC out, so an iPhone hands over a JPEG', () => {
+  const picker = /<input id="files"[^>]*>/.exec(html)[0];
+  assert.doesNotMatch(picker, / name=/);
+  assert.match(picker, / multiple/);
+  assert.doesNotMatch(picker, /heic/i);
+  const script = readFileSync(new URL('../js/start.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(script, /[\u2013\u2014]/);
 });

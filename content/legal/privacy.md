@@ -5,19 +5,19 @@ description: "What Grid Pulse Media collects when you use this site or become a 
 
 # Privacy Policy
 
-Last updated October 5, 2026.
+Last updated December 17, 2026.
 
 Grid Pulse Media is an Arizona company. This page says what we collect, why, and what you can ask us to do. We wrote it in plain words on purpose.
 
 ## What you tell us on the Get started form
 
-When you send the form we receive your business name, your name and your email. If you fill in the optional boxes, we also receive your business type, website, Google business profile, Instagram, Facebook, what you most want fixed, and how you heard about us.
+When you send the form we receive your business name, your name and your email. If you fill in the optional boxes, we also receive your business type, website, Google business profile, Instagram, Facebook, what you most want fixed, how you heard about us, the other answers you give, and any photos and files you add.
 
 We use this to read what is already public about your business, decide whether we can help, and email you a link to pick a time for your setup call. We do not use it for anything else, and we do not sell it or rent it to anyone.
 
 ## How the form is handled
 
-The form goes to our own system. If that system cannot take it, it is emailed to us instead, through an email delivery service, so your request is not lost. A bot check from Cloudflare runs on the form, and it may set a short-lived token in your browser while it works.
+The form goes to our own system. If that system cannot take it, it is emailed to us instead, through an email delivery service, so your request is not lost. We email you to say we got it. Photos and files you add are kept in our file storage. A bot check from Cloudflare runs on the form, and it may set a short-lived token in your browser while it works.
 
 ## What we collect when you visit
 

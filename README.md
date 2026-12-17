@@ -39,6 +39,12 @@ Four fields are required: business, name, email and type of business. Everything
 
 Bot checks, in order: the hidden `fax` field (a quiet thank-you), a timing check (the page fills in `ms`, how long it was open; under 3 seconds gets a retry page and nothing is sent), then Turnstile.
 
+The page opens with the basics; the other optional questions are under "Tell us more". `js/start.js` sends the form without leaving the page (it asks `api/start.js` for JSON), so a refused send keeps what was typed. Without the script the form posts as usual.
+
+Photos and files: the request is saved first and `api/start.js` returns a signed two-hour ticket. `api/start-files.js` trades it at the engine (`ENGINE_INTAKE_URL` plus `/files`) for one upload address per file, and the browser sends each file straight to the engine's media store. They show on the inquiry in the engine. Types and limits live in the engine's `src/lib/leads/files.ts`; keep `js/start.js` the same.
+
+Every accepted send emails the person that we got it (`thanksEmail` in `api/start.js`), from hello@gridpulsemedia.com through Resend. The domain has to be verified in Resend, for this and for the free check's results email.
+
 ## Tests
 
 `node --test` runs `tests/start.test.js` against the form's server code and page. It needs no packages.
