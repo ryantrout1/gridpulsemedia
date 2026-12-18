@@ -10,7 +10,7 @@ import { readTicket } from '../api/start-files.js';
 
 // These two lists are pinned in the engine's tests too (apps/engine/tests/leads-answers.test.js and
 // leads-pure.test.ts in the miloe repo). Change them in both repos, engine first.
-const TYPES = ['Esthetician or spa', 'Hair salon or barber', 'Plumber', 'Electrician', 'HVAC', 'Restaurant or food', 'Retail', 'Professional services', 'Something else'];
+const TYPES = ['Esthetician or spa', 'Hair salon or barber', 'Plumber', 'Electrician', 'HVAC', 'Restaurant or food', 'Retail', 'Property management', 'Professional services', 'Something else'];
 const ANSWER_KEYS = ['phone', 'doWhat', 'otherSocial', 'likedSites', 'admired', 'branding', 'photos', 'goal', 'customers'];
 const PAYLOAD_KEYS = ['source', 'business', 'name', 'email', 'type', 'website', 'google', 'instagram', 'facebook', 'fix', 'heard', ...ANSWER_KEYS];
 

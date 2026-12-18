@@ -8,7 +8,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import handler, { SERVICE_PATHS, visitorOf } from '../api/check.js';
 
-const TYPES = ['Esthetician or spa', 'Hair salon or barber', 'Plumber', 'Electrician', 'HVAC', 'Restaurant or food', 'Retail', 'Professional services', 'Something else'];
+const TYPES = ['Esthetician or spa', 'Hair salon or barber', 'Plumber', 'Electrician', 'HVAC', 'Restaurant or food', 'Retail', 'Property management', 'Professional services', 'Something else'];
 const SECRET = 'k'.repeat(40);
 const ENGINE = 'https://engine.test/api/check';
 const GOOD = { business: 'Glow Studio', town: 'Buckeye, AZ', type: 'Esthetician or spa', name: 'Pat Lee', email: 'pat@example.com', website: '', ms: '8000', 'cf-turnstile-response': 'tok' };
@@ -154,7 +154,7 @@ test('the result page leads with the race, then the numbers as tiles, then each 
   assert.match(body, /<meta name="robots" content="noindex">/);
 });
 
-test('it ends with their first 90 days and the one price, before the setup call', async () => {
+test('it ends with their first 90 days, with no price, before the setup call', async () => {
   installFetch();
   const { body } = await post(GOOD);
   const plan = /<div class="check-plan">([\s\S]*?)<\/div><div class="check-book">/.exec(body);
@@ -162,7 +162,8 @@ test('it ends with their first 90 days and the one price, before the setup call'
   assert.match(plan[1], /<h2>Your first 90 days with Grid Pulse Media<\/h2>/);
   assert.match(plan[1], /<h3>At setup<\/h3><ul><li>A setup call to learn your business, in your words\.<\/li><li>Your first 90-day plan, with every post written out for you to approve\.<\/li><\/ul>/);
   assert.match(plan[1], /<h3>Every month<\/h3><ul><li>A reply to every review, in your voice\.<\/li>/);
-  assert.match(plan[1], /<b>\$999<\/b> one-time setup fee, then <b>\$999<\/b> a month\. Three months to start, then month to month\./);
+  // No price on the report, for any type (Ryan, Dec 18 2026).
+  assert.doesNotMatch(body, /\$\s?\d|setup fee/);
   installFetch({ answer: { ...ANSWER, check: { ...CHECK, plan: undefined } } });
   assert.doesNotMatch((await post(GOOD)).body, /check-plan/);
 });
@@ -397,7 +398,12 @@ test('the heat map shows their rank from 25 spots, green in the top 3, with a ti
   assert.equal((grid.match(/class="cr-cell is-mid">#7</g) || []).length, 11);
   assert.equal((grid.match(/class="cr-cell is-none">None</g) || []).length, 5);
   assert.match(body, /<h2>Where you show up across town<\/h2>/);
-  assert.match(body, /out to about 4 miles from the middle/);
+  // Said for an owner who has never seen one (Ryan, Dec 18 2026): what a box is, what the number means, the total, a key.
+  assert.match(body, /from 25 places around you, about 4 miles out in each direction\./);
+  assert.match(body, /Each box is one place a customer could be\. The number is how far down the list you are there\./);
+  assert.match(body, /<b>You are near the top in 9 of the 25 spots\. In 5 spots, a customer never sees you at all\.<\/b>/);
+  assert.equal((/<ul class="cr-key">([\s\S]*?)<\/ul>/.exec(body)[1].match(/<li>/g) || []).length, 4);
+  assert.doesNotMatch(body, /you in the middle/);
   assert.match(body, /<span class="cr-num">9 of 25<\/span><span class="cr-label">spots around town where you are top 3<\/span>/);
   assert.match(body, /<h3>Across town<\/h3><span class="cr-stat">9 of 25 spots<\/span>/);
 });
@@ -521,4 +527,59 @@ test('with no PDF, or a malformed one, there is no download and no email', async
     assert.doesNotMatch(res.body, /Download your results/);
     assert.equal(calls.filter((c) => c.url.includes('api.resend.com')).length, 0);
   }
+});
+
+// Property management (Miloe plan: claude/gpm-pm-check-plan.md; Ryan, Dec 18 2026): one community, as a renter sees it.
+const COMMUNITY_CHECK = {
+  ...CHECK,
+  kind: 'community',
+  site: { read: true, shows: { phone: false, address: false, floorPlans: false, amenities: false, pets: false, tour: true } },
+  phoneNumbers: { listed: '9189019869', sources: [
+    { source: 'Google Maps', kind: 'listing', numbers: ['9189019869'] },
+    { source: 'ChatGPT', kind: 'ai', numbers: ['9185550101', 'bad'] },
+    { source: 'Claude', kind: 'ai', numbers: ['9189019869'] },
+  ] },
+  renterSites: { found: [{ site: 'Apartments.com', url: 'https://www.apartments.com/x/a1b2c3d', phone: null, rating: 4.1, reviews: 5, differs: ['phone number'] }], notFound: ['Zillow', 'ApartmentRatings', 'Trulia'] },
+  findings: [
+    { key: 'phone_numbers', area: 'call', state: 'fix', line: 'Three places gave 2 different numbers.', guide: null, does: 'We put one number everywhere.', service: null },
+    { key: 'community_page', area: 'website', state: 'fix', line: 'We did not find a pet policy.', guide: null, does: null, service: null },
+    { key: 'renter_sites', area: 'match', state: 'fix', line: 'We found your community on Apartments.com.', guide: null, does: null, service: null },
+  ],
+};
+
+test('a community report shows the number each place gives, the sites renters search, and the property management page', async () => {
+  installFetch({ answer: { ...ANSWER, check: COMMUNITY_CHECK } });
+  const { body } = await post({ ...GOOD, type: 'Property management' });
+  assert.match(body, /<h3>Your phone number<\/h3><span class="cr-stat">2 numbers<\/span>/);
+  assert.match(body, /<h3>Your community&#39;s page<\/h3><span class="cr-stat">1 of 6 there<\/span>/);
+  assert.match(body, /<h3>Sites renters search<\/h3><span class="cr-stat">1 of 4 found<\/span>/);
+  assert.match(body, /<li class="is-bad"><b>ChatGPT<\/b><span>\(918\) 555-0101<\/span>/);
+  assert.match(body, /<li class="is-good"><b>Claude<\/b><span>\(918\) 901-9869<\/span>/);
+  assert.match(body, /<b>Apartments\.com<\/b><span>4\.1 stars from 5 reviews, different phone number<\/span>/);
+  assert.match(body, /<a href="\/industries\/property-management\/">See everything we do for property managers<\/a>/);
+  assert.doesNotMatch(body, /\$\s?\d|setup fee|Your directory listings/);
+});
+
+test('every other report has none of it', async () => {
+  installFetch();
+  const { body } = await post(GOOD);
+  assert.doesNotMatch(body, /industries|renters|communit/i);
+});
+
+test('choosing property management changes the hints and steps, and changing back restores them', () => {
+  const page = readFileSync('check/index.html', 'utf8');
+  const script = /<script>\n\/\/ Property management checks one community[\s\S]*?<\/script>/.exec(page)[0].replace(/<\/?script>/g, '');
+  const ids = Object.fromEntries(['business-h', 'website-h', 'words-h', 'rivals-h'].map((id) => [id, { textContent: 'plain ' + id }]));
+  const li = { textContent: 'Looking up your listings on Yelp, Facebook and other directories' };
+  assert.ok(page.includes('<li>' + li.textContent + '</li>'));
+  let change;
+  const type = { value: 'Plumber', addEventListener: (_, f) => { change = f; } };
+  vm.runInNewContext(script, { window: { addEventListener() {} }, document: { getElementById: (id) => (id === 'type' ? type : ids[id]), querySelectorAll: () => [li] } });
+  assert.equal(ids['business-h'].textContent, 'plain business-h');
+  type.value = 'Property management'; change();
+  assert.match(ids['business-h'].textContent, /One community at a time/);
+  assert.match(li.textContent, /Apartments\.com, Zillow, ApartmentRatings and Trulia/);
+  type.value = 'Plumber'; change();
+  assert.equal(ids['business-h'].textContent, 'plain business-h');
+  assert.match(li.textContent, /Yelp/);
 });

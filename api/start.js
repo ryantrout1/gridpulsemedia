@@ -34,7 +34,7 @@ const FIELDS = [
 ];
 
 // The types on the form. The engine maps each to an industry (apps/engine/src/lib/leads/derive.ts).
-const TYPES = ['Esthetician or spa', 'Hair salon or barber', 'Plumber', 'Electrician', 'HVAC', 'Restaurant or food', 'Retail', 'Professional services', 'Something else'];
+const TYPES = ['Esthetician or spa', 'Hair salon or barber', 'Plumber', 'Electrician', 'HVAC', 'Restaurant or food', 'Retail', 'Property management', 'Professional services', 'Something else'];
 
 // The form measures, in the browser, how long the page was open before it was sent. A person needs
 // more than this to fill in even the required fields; a script does not.

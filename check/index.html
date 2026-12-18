@@ -67,6 +67,7 @@
             <option>HVAC</option>
             <option>Restaurant or food</option>
             <option>Retail</option>
+            <option>Property management</option>
             <option>Professional services</option>
             <option>Something else</option>
           </select>
@@ -204,6 +205,35 @@ window.addEventListener('pageshow', function (e) {
   b.textContent = 'Check my business';
   b.removeAttribute('aria-busy');
 });
+</script>
+<script>
+// Property management checks one community at a time, the way a renter sees it, so the hints and steps say so.
+(function () {
+  var type = document.getElementById('type');
+  var COMMUNITY = {
+    'business-h': 'One community at a time, as it shows on Google.',
+    'website-h': "This community's own page, not your firm's home page. Skip it and we use the one on its Google listing.",
+    'words-h': 'Like "apartments for rent" or "1 bedroom apartments". Skip it and we use "apartments for rent".',
+    'rivals-h': 'Up to two nearby communities, with a comma between. We set them beside you.'
+  };
+  var STEPS = {
+    "Reading your website's home page": "Reading your community's page",
+    'Testing how fast your website loads on a phone': 'Asking each AI tool for your phone number',
+    'Looking up your listings on Yelp, Facebook and other directories': 'Looking you up on Apartments.com, Zillow, ApartmentRatings and Trulia',
+    'Reading reviews for three nearby businesses': 'Reading reviews for three nearby communities'
+  };
+  var plain = {};
+  Object.keys(COMMUNITY).forEach(function (id) { plain[id] = document.getElementById(id).textContent; });
+  var steps = [].slice.call(document.querySelectorAll('#wait-steps li')).map(function (li) { return { li: li, words: li.textContent }; });
+  function say() {
+    var on = type.value === 'Property management';
+    Object.keys(COMMUNITY).forEach(function (id) { document.getElementById(id).textContent = on ? COMMUNITY[id] : plain[id]; });
+    steps.forEach(function (s) { s.li.textContent = on && STEPS[s.words] ? STEPS[s.words] : s.words; });
+  }
+  type.addEventListener('change', say);
+  window.addEventListener('pageshow', say);
+  say();
+})();
 </script>
 <script>
 // Paste the Cloudflare Turnstile site key between the quotes to turn the bot check on.

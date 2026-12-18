@@ -55,7 +55,8 @@ test('the sitemap and every other file in the site leave the page out', () => {
     }
   };
   walk('.');
-  assert.deepEqual(hits, []);
+  // Only the property management check's own report links to it (Ryan, Dec 18 2026); that page is never indexed.
+  assert.deepEqual(hits, [join('api', 'check.js')]);
 });
 
 test('no price of any kind is on the page, ours or a vendor\'s', () => {

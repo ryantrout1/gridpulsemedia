@@ -20,7 +20,7 @@ const FIELDS = [
 ];
 
 // The same types as /start (start/index.html and api/start.js). The engine maps each to an industry.
-const TYPES = ['Esthetician or spa', 'Hair salon or barber', 'Plumber', 'Electrician', 'HVAC', 'Restaurant or food', 'Retail', 'Professional services', 'Something else'];
+const TYPES = ['Esthetician or spa', 'Hair salon or barber', 'Plumber', 'Electrician', 'HVAC', 'Restaurant or food', 'Retail', 'Property management', 'Professional services', 'Something else'];
 
 const MIN_FILL_MS = 3000;
 // The engine allows itself 150 seconds: ChatGPT can take up to two minutes (check v4).
@@ -103,7 +103,7 @@ function compareTable(check, data) {
     + '<td data-label="Website">' + esc(yesNo(r.website)) + '</td>'
     + (paced ? '' : '<td data-label="Online booking">' + esc(yesNo(r.booking)) + '</td>') + '</tr>';
   const term = check.maps && typeof check.maps.term === 'string' ? check.maps.term : '';
-  return '<div class="compare check-compare"><h2>' + (named ? 'You and the businesses you compete with' : 'You and three nearby') + '</h2>'
+  return '<div class="compare check-compare"><h2>' + (named ? 'You and the ' + (isCommunity(check) ? 'communities' : 'businesses') + ' you compete with' : 'You and three nearby') + '</h2>'
     + (term ? '<p class="compare-note">' + (named ? 'The ones you named first, then the rest from your' : 'From your') + ' own Google Maps search for &ldquo;' + esc(term) + '&rdquo;. ' + (named ? 'Other chains' : 'Chains') + ' and directories are left out.</p>' : '')
     + '<div class="table-wrap"><table><caption class="sr">' + esc(data.business || 'Your business') + ' next to three nearby businesses</caption>'
     + '<thead><tr><th scope="col">Business</th><th scope="col">Maps rank</th><th scope="col">Rating</th><th scope="col">Reviews</th>'
@@ -123,7 +123,12 @@ const BOOK = '<div class="check-book"><h2>Want these fixed for you?</h2><p>On a 
 
 const lines = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string' && x).slice(0, 8) : []);
 
-// Their first 90 days, from their own problems (the engine's plan), and the one price (v3).
+// A property management check reports on one community, the way a renter sees it (Miloe plan: claude/gpm-pm-check-plan.md).
+// Its report is the one place on the site that links to the hidden property management page (Ryan, Dec 18 2026).
+const COMMUNITY_PAGE = '/industries/property-management/';
+const isCommunity = (check) => !!check && check.kind === 'community';
+
+// Their first 90 days, from their own problems (the engine's plan). No price on the report (Ryan, Dec 18 2026).
 function planBlock(check) {
   const plan = check.plan || {};
   const setup = lines(plan.setup);
@@ -132,7 +137,7 @@ function planBlock(check) {
   const list = (title, items) => (items.length ? '<div><h3>' + title + '</h3><ul>' + items.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' : '');
   return '<div class="check-plan"><h2>Your first 90 days with Grid Pulse Media</h2>'
     + '<div class="check-plan-cols">' + list('At setup', setup) + list('Every month', monthly) + '</div>'
-    + '<p class="check-price"><b>$999</b> one-time setup fee, then <b>$999</b> a month. Three months to start, then month to month.</p></div>';
+    + (isCommunity(check) ? '<p><a href="' + COMMUNITY_PAGE + '">See everything we do for property managers</a></p>' : '') + '</div>';
 }
 
 // What the check read, in words: "Google Maps, AI answers, your Google listing and your website".
@@ -141,7 +146,7 @@ function sources(check) {
   if (check.maps) parts.push('Google Maps');
   if (Array.isArray(check.ai) && check.ai.length) parts.push('AI answers');
   if (check.listing) parts.push('your Google listing');
-  if (check.site) parts.push('your website');
+  if (check.site) parts.push(isCommunity(check) ? 'your community\'s page' : 'your website');
   if (!parts.length) parts.push('public pages');
   return parts.length < 2 ? parts.join('') : parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1];
 }
@@ -153,6 +158,8 @@ const TITLES = {
   review_themes: 'What reviews say', site_speed: 'Speed on a phone', directories: 'Directory listings', map_reach: 'Across town', organic: 'Regular Google results', hours: 'Hours', listing_phone: 'Phone on your listing', https: 'Secure website', phone_ready: 'Website on a phone', site_phone: 'Phone number match', social: 'Instagram and Facebook',
   // v5 (Miloe plan: claude/competitor-gaps-plan.md, Phase 2).
   ai_crawlers: 'AI tools reading your site', ai_markup: 'Business details for AI', instagram_activity: 'Instagram posts', review_score: 'Review score',
+  // A community's report.
+  phone_numbers: 'Your phone number', community_page: 'Your community\'s page', renter_sites: 'Sites renters search',
 };
 
 function middle(values) {
@@ -202,6 +209,20 @@ function statFor(f, check) {
       const rows = check.directories && Array.isArray(check.directories.listings) ? check.directories.listings : [];
       const off = rows.filter((l) => l && l.state === 'conflict').length;
       return off ? off + ' of ' + rows.length + ' differ' : null;
+    }
+    case 'phone_numbers': {
+      const places = phoneSources(check);
+      const all = new Set(places.flatMap((s) => s.numbers));
+      return places.length ? all.size + (all.size === 1 ? ' number' : ' numbers') : null;
+    }
+    case 'renter_sites': {
+      const r = check.renterSites;
+      return r && Array.isArray(r.found) && Array.isArray(r.notFound) ? r.found.length + ' of ' + (r.found.length + r.notFound.length) + ' found' : null;
+    }
+    case 'community_page': {
+      const shows = check.site && check.site.shows;
+      const items = shows && typeof shows === 'object' ? Object.values(shows) : [];
+      return items.length ? items.filter((x) => x === true).length + ' of ' + items.length + ' there' : check.site ? null : 'None found';
     }
     case 'site_speed': {
       const own = check.speed && check.speed.own;
@@ -253,7 +274,7 @@ function wordsBlock(check) {
   const related = Array.isArray(s.related) ? s.related.filter((r) => r && typeof r.term === 'string' && typeof r.monthly === 'number').slice(0, 5) : [];
   if (!related.length) return '';
   const row = (term, n) => '<li><span class="cr-wnum">' + esc(count(n)) + '</span><span>' + esc(term) + '</span></li>';
-  return '<div class="cr-words"><h2>What people near you search</h2><p class="compare-note">Searches a month in ' + esc(s.where || '') + ', from Google.</p><ul>'
+  return '<div class="cr-words"><h2>What ' + (isCommunity(check) ? 'renters' : 'people') + ' near you search</h2><p class="compare-note">Searches a month in ' + esc(s.where || '') + ', from Google.</p><ul>'
     + (typeof s.monthly === 'number' && s.monthly > 0 ? row(s.term + ' (and near me)', s.monthly) : '')
     + related.map((r) => row(r.term, r.monthly)).join('') + '</ul></div>';
 }
@@ -266,9 +287,24 @@ function mapBlock(check) {
   const cells = g.spots.slice().sort((a, b) => a.row - b.row || a.col - b.col)
     .map((s) => '<span class="cr-cell ' + cls(s.rank) + '">' + esc(typeof s.rank === 'number' ? '#' + s.rank : 'None') + '</span>').join('');
   const miles = Math.round((g.radiusKm || 6) * 0.621);
+  const who = isCommunity(check) ? 'renter' : 'customer';
+  const ranks = g.spots.map((s) => s.rank).filter((r) => typeof r === 'number');
+  // A spot that did not answer is never counted against them.
+  const unseen = Math.max(0, g.answered - ranks.length);
+  const spots = (n) => n + (n === 1 ? ' spot' : ' spots');
+  const key = (c, label, words) => '<li><span class="cr-cell ' + c + '" aria-hidden="true">' + label + '</span><span>' + words + '</span></li>';
+  // Said in plain words for an owner who has never seen one (Ryan, Dec 18 2026).
   return '<div class="cr-map"><h2>Where you show up across town</h2>'
-    + '<p class="compare-note">Your Google Maps rank for &ldquo;' + esc(check.maps.term) + '&rdquo; from 25 spots, out to about ' + esc(miles) + ' miles from the middle. Green is the top 3.</p>'
-    + '<div class="cr-grid" role="img" aria-label="' + esc('Top 3 in ' + g.top3 + ' of ' + g.answered + ' spots') + '">' + cells + '</div></div>';
+    + '<p>Google Maps shows a different list depending on where a person is standing. So we searched &ldquo;' + esc(check.maps.term) + '&rdquo; from 25 places around you, about ' + esc(miles) + ' miles out in each direction.</p>'
+    + '<p>Think of the boxes as a map, with north at the top' + (g.atListing === true ? ' and you in the middle' : '') + '. Each box is one place a ' + who + ' could be. The number is how far down the list you are there.</p>'
+    + '<p class="cr-sum"><b>You are near the top in ' + esc(g.top3) + ' of the ' + esc(g.answered) + ' spots.' + (unseen ? ' In ' + esc(spots(unseen)) + ', a ' + who + ' never sees you at all.' : '') + '</b></p>'
+    + '<div class="cr-grid" role="img" aria-label="' + esc('Top 3 in ' + g.top3 + ' of ' + g.answered + ' spots') + '">' + cells + '</div>'
+    + '<ul class="cr-key">'
+    + key('is-top', '#1', '<b>#1 to #3.</b> Seen first. Most people pick from these.')
+    + key('is-mid', '#4', '<b>#4 to #10.</b> They have to scroll to find you.')
+    + key('is-low', '#11', '<b>#11 and lower.</b> Few people look this far down.')
+    + key('is-none', 'None', '<b>None.</b> You are not in the first 100, so they never see you.')
+    + '</ul></div>';
 }
 
 // What each AI said when a stranger asked for the best one in town (v4): named them, or who it named instead.
@@ -278,7 +314,7 @@ function aiBlock(check) {
   if (!ai.length || !check.search) return '';
   const row = (a) => '<li class="' + (a.named ? 'is-good' : 'is-bad') + '"><b>' + esc(AI_LABELS[a.engine]) + '</b><span>'
     + (a.named ? 'Named you' : 'Did not name you' + (Array.isArray(a.others) && a.others.length ? '. Named ' + esc(a.others.slice(0, 3).join(', ')) : '')) + '</span></li>';
-  return '<div class="cr-ai"><h2>What AI answers say</h2><p class="compare-note">We asked each one for the best ' + esc(check.search.term) + ' in ' + esc(check.search.where || '') + ', the way a stranger would.</p><ul>' + ai.map(row).join('') + '</ul></div>';
+  return '<div class="cr-ai"><h2>What AI answers say</h2><p>Some people now ask an AI tool instead of searching Google. We asked each one for the best ' + esc(check.search.term) + ' in ' + esc(check.search.where || '') + ', the way a stranger would. When it does not name you, that person does not hear about you.</p><ul>' + ai.map(row).join('') + '</ul></div>';
 }
 
 // What their newest reviews praise and complain about, counted by theme (v4); no reviewer is named or quoted.
@@ -308,6 +344,34 @@ function directoriesBlock(check) {
   const words = (l) => (l.state === 'conflict' && Array.isArray(l.differs) && l.differs.length ? 'Different ' + l.differs.map(String).join(', ') : l.state === 'matches' ? 'Matches your Google listing' : 'Shows no phone or street to compare');
   const row = (l) => '<li class="' + (l.state === 'conflict' ? 'is-bad' : l.state === 'matches' ? 'is-good' : '') + '"><b>' + esc(l.directory) + '</b><span>' + esc(words(l)) + '</span></li>';
   return '<div class="cr-ai cr-dirs"><h2>Your directory listings</h2><p class="compare-note">The listings a web search found for you, next to your Google listing.</p><ul>' + rows.map(row).join('') + '</ul></div>';
+}
+
+const phoneWords = (d) => '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
+function phoneSources(check) {
+  const rows = check.phoneNumbers && Array.isArray(check.phoneNumbers.sources) ? check.phoneNumbers.sources : [];
+  return rows.filter((s) => s && typeof s.source === 'string' && Array.isArray(s.numbers)).map((s) => ({ source: s.source, numbers: s.numbers.filter((n) => /^\d{10}$/.test(n)) })).filter((s) => s.numbers.length);
+}
+// The phone number a renter gets from each place they would look, marked when it is not the Google listing's.
+function phonesBlock(check) {
+  const rows = phoneSources(check);
+  if (rows.length < 2) return '';
+  const listed = check.phoneNumbers.listed;
+  const row = (s) => '<li class="' + (!listed ? '' : s.numbers.includes(listed) ? 'is-good' : 'is-bad') + '"><b>' + esc(s.source) + '</b><span>' + esc(s.numbers.map(phoneWords).join(' or ')) + '</span></li>';
+  return '<div class="cr-ai cr-phones"><h2>The phone number renters get</h2><p>These are the places a renter looks for a number to call. They should all show the same one.' + (listed ? ' The red ones do not match your Google listing.' : '') + ' Call each one to hear what a renter hears.</p><ul>' + rows.map(row).join('') + '</ul></div>';
+}
+
+// The sites renters search, in place of directories: the rating there, and what differs from the Google listing.
+function renterSitesBlock(check) {
+  const r = check.renterSites;
+  const found = r && Array.isArray(r.found) ? r.found.filter((f) => f && typeof f.site === 'string') : [];
+  if (!found.length) return '';
+  const words = (f) => [
+    typeof f.rating === 'number' && typeof f.reviews === 'number' ? f.rating.toFixed(1) + ' stars from ' + count(f.reviews) + (f.reviews === 1 ? ' review' : ' reviews') : 'No renter rating shown',
+    Array.isArray(f.differs) && f.differs.length ? 'different ' + f.differs.map(String).join(' and ') : '',
+  ].filter(Boolean).join(', ');
+  const row = (f) => '<li class="' + (Array.isArray(f.differs) && f.differs.length ? 'is-bad' : '') + '"><b>' + esc(f.site) + '</b><span>' + esc(words(f)) + '</span></li>';
+  const missing = (Array.isArray(r.notFound) ? r.notFound : []).map((n) => '<li><b>' + esc(n) + '</b><span>Our search did not turn it up</span></li>').join('');
+  return '<div class="cr-ai cr-dirs"><h2>The sites renters search</h2><p class="compare-note">What a web search found for your community, next to your Google listing.</p><ul>' + found.map(row).join('') + missing + '</ul></div>';
 }
 
 // The numbers at the top: where they rank, how many search, new reviews, AI answers. Each colored by its finding.
@@ -422,11 +486,13 @@ export function resultPage(data, answer, emailed = false) {
       : '<p>Nothing big. You show up well where customers look.</p>')
     + (notes.length ? '<p class="compare-note">' + notes.map((f) => esc(f.line)).join(' ') + '</p>' : '')
     + '</div>'
+    + phonesBlock(check)
     + mapBlock(check)
     + aiBlock(check)
     + themesBlock(check)
     + speedBlock(check)
     + directoriesBlock(check)
+    + renterSitesBlock(check)
     + wordsBlock(check)
     + compareTable(check, data)
     + planBlock(check)
