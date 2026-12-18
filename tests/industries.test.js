@@ -116,3 +116,9 @@ test('the hero shows a renter getting different phone numbers, all of them made 
   assert.match(html, /aria-label="Sample: a made-up community[^"]*five places[^"]*"/);
   assert.equal((ask.match(/<li/g) || []).length, 5);
 });
+
+test('the sample label on the hero shows at every width', () => {
+  const css = readFileSync('styles.css', 'utf8');
+  assert.match(css, /\.pm \.pm-pic \.hp-tag \{ display: block;/);
+  assert.doesNotMatch(css, /\.pm \.pm-pic \.hp-tag \{ display: none/);
+});

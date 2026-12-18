@@ -1569,9 +1569,9 @@ h1, h2 { font-weight: 700; letter-spacing: -0.035em; }
 .pm .hero h1 span { display: block; }
 .pm .hero .lede { max-width: 34em; }
 .pm .pm-fine { font-size: 16px; color: var(--muted); max-width: 34em; }
-.pm .pm-pic { position: relative; padding: 72px 0 0 56px; }
+.pm .pm-pic { position: relative; padding: 168px 0 0 72px; }
 .pm .pm-pic img { position: absolute; inset: 0 0 64px 0; width: 100%; height: calc(100% - 64px); object-fit: cover; border-radius: 28px; }
-.pm .pm-pic .hp-tag { left: auto; right: 16px; top: 16px; bottom: auto; }
+.pm .pm-pic .hp-tag { display: block; left: auto; right: 16px; top: 16px; bottom: auto; }
 .pm .pm-ask { position: relative; background: var(--surface); border-radius: 20px; padding: 24px 24px 20px; margin-right: 24px; box-shadow: 0 30px 60px -12px rgba(15, 29, 23, 0.35); }
 .pm .pm-ask strong { display: block; font-family: var(--display); font-size: 22px; line-height: 1.15; text-wrap: balance; }
 .pm .pm-ask ul { list-style: none; margin: 14px 0 0; padding: 0; }
