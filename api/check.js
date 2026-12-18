@@ -293,10 +293,15 @@ function mapBlock(check) {
   const unseen = Math.max(0, g.answered - ranks.length);
   const spots = (n) => n + (n === 1 ? ' spot' : ' spots');
   const key = (c, label, words) => '<li><span class="cr-cell ' + c + '" aria-hidden="true">' + label + '</span><span>' + words + '</span></li>';
+  // The boxes are a zoomed-out search and the rank up top a close one, so the middle box can say something else.
+  const middleRank = (g.spots.find((s) => s.row === 2 && s.col === 2) || {}).rank;
+  const close = g.atListing === true && typeof check.maps.rank === 'number' && middleRank !== check.maps.rank
+    ? '<p>This is the zoomed-out view, where you are up against the whole area. Zoomed in close to you, you are #' + esc(check.maps.rank) + '.</p>' : '';
   // Said in plain words for an owner who has never seen one (Ryan, Dec 18 2026).
   return '<div class="cr-map"><h2>Where you show up across town</h2>'
     + '<p>Google Maps shows a different list depending on where a person is standing. So we searched &ldquo;' + esc(check.maps.term) + '&rdquo; from 25 places around you, about ' + esc(miles) + ' miles out in each direction.</p>'
     + '<p>Think of the boxes as a map, with north at the top' + (g.atListing === true ? ' and you in the middle' : '') + '. Each box is one place a ' + who + ' could be. The number is how far down the list you are there.</p>'
+    + close
     + '<p class="cr-sum"><b>You are near the top in ' + esc(g.top3) + ' of the ' + esc(g.answered) + ' spots.' + (unseen ? ' In ' + esc(spots(unseen)) + ', a ' + who + ' never sees you at all.' : '') + '</b></p>'
     + '<div class="cr-grid" role="img" aria-label="' + esc('Top 3 in ' + g.top3 + ' of ' + g.answered + ' spots') + '">' + cells + '</div>'
     + '<ul class="cr-key">'
@@ -367,7 +372,7 @@ function renterSitesBlock(check) {
   if (!found.length) return '';
   const words = (f) => [
     typeof f.rating === 'number' && typeof f.reviews === 'number' ? f.rating.toFixed(1) + ' stars from ' + count(f.reviews) + (f.reviews === 1 ? ' review' : ' reviews') : 'No renter rating shown',
-    Array.isArray(f.differs) && f.differs.length ? 'different ' + f.differs.map(String).join(' and ') : '',
+    Array.isArray(f.differs) && f.differs.length ? 'different ' + f.differs.map(String).join(' and ') + (f.differs.includes('address') && typeof f.address === 'string' ? ': ' + f.address : '') : '',
   ].filter(Boolean).join(', ');
   const row = (f) => '<li class="' + (Array.isArray(f.differs) && f.differs.length ? 'is-bad' : '') + '"><b>' + esc(f.site) + '</b><span>' + esc(words(f)) + '</span></li>';
   const missing = (Array.isArray(r.notFound) ? r.notFound : []).map((n) => '<li><b>' + esc(n) + '</b><span>Our search did not turn it up</span></li>').join('');

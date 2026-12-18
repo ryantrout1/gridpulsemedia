@@ -560,6 +560,15 @@ test('a community report shows the number each place gives, the sites renters se
   assert.doesNotMatch(body, /\$\s?\d|setup fee|Your directory listings/);
 });
 
+test('the map says why its middle box can differ from the rank up top', async () => {
+  const spots = Array.from({ length: 25 }, (_, i) => ({ row: Math.floor(i / 5), col: i % 5, rank: i === 12 ? 13 : 2 }));
+  const grid = { size: 5, radiusKm: 6, spots, answered: 25, top3: 24, atListing: true };
+  installFetch({ answer: { ...ANSWER, check: { ...CHECK, grid } } });
+  assert.match((await post(GOOD)).body, /you in the middle[\s\S]*Zoomed in close to you, you are #9\./);
+  installFetch({ answer: { ...ANSWER, check: { ...CHECK, grid: { ...grid, spots: spots.map((s) => ({ ...s, rank: 9 })) } } } });
+  assert.doesNotMatch((await post(GOOD)).body, /Zoomed in/);
+});
+
 test('every other report has none of it', async () => {
   installFetch();
   const { body } = await post(GOOD);
