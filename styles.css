@@ -367,34 +367,6 @@ p { margin: 0; }
 .how-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 72px; }
 .how-step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px; align-items: start; border-top: 1px solid var(--line); padding-top: 32px; }
 @media (max-width: 820px) { .how-step { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
-/* The property management page (body.pm): balanced headings, readable line lengths, and How it works as a grid
-   of steps (it has no sample pictures). Scoped so the home page is untouched. */
-.pm h1, .pm h2 { text-wrap: balance; }
-/* Who the page is for, as a plain lead-in line rather than a small caps label */
-.pm .hero .eyebrow { font-size: 18px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--muted); }
-.pm .nowrap { white-space: nowrap; }
-.pm .hero .lede { max-width: 680px; }
-.pm .owners { padding-top: 0; }
-.pm .owners .inc-card p { max-width: 760px; }
-.pm .how-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px 32px; }
-.pm .how-step { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-.pm .how-copy h3 { font-size: 24px; text-wrap: balance; }
-.pm .book .cta-row { justify-content: center; }
-.pm .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: center; }
-.pm .pm-pic { position: relative; min-height: 520px; }
-.pm .pm-pic img { position: absolute; inset: 0 0 60px 40px; width: calc(100% - 40px); height: calc(100% - 60px); object-fit: cover; border-radius: 28px; box-shadow: 0 30px 60px rgba(15, 29, 23, 0.18); }
-.pm .pm-listing { left: 0; bottom: 0; width: 270px; animation: d-float 4s ease-in-out 1; } /* one float, done inside 5s (WCAG 2.2.2) */
-.pm .pm-listing strong { font-family: var(--display); font-weight: 800; font-size: 21px; line-height: 1.05; }
-.pm .pm-listing em { font-style: normal; color: var(--cta); }
-.pm .pm-reply { right: 16px; top: 24px; width: 250px; }
-.pm .pm-reply span { color: var(--muted); }
-.pm .pm-pic .hp-tag { left: auto; right: 16px; bottom: 76px; }
-.pm .pm-owners { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: stretch; }
-.pm .pm-owners .pm-owners-pic { width: 100%; height: 100%; min-height: 320px; object-fit: cover; border-radius: 28px; }
-.pm .pm-owners .inc-card:first-of-type { grid-column: auto; }
-@media (max-width: 900px) { .pm .hero-grid, .pm .pm-owners { grid-template-columns: minmax(0, 1fr); } .pm .pm-pic { min-height: 460px; } }
-@media (max-width: 560px) { .pm .pm-reply { display: none; } .pm .pm-pic img { inset: 0 0 80px 0; width: 100%; } .pm .pm-pic .hp-tag { display: none; } }
-@media (prefers-reduced-motion: reduce) { .pm .pm-listing { animation: none; } }
 .how-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .how-copy .num { font-family: var(--display); font-size: 18px; font-weight: 700; color: var(--muted); }
 .how-copy h3 { font-family: var(--display); font-size: clamp(24px, 2.8vw, 30px); line-height: 1.2; }
@@ -1586,3 +1558,68 @@ h1, h2 { font-weight: 700; letter-spacing: -0.035em; }
 .channel-grid.is-playing .channel { opacity: 0.4; }
 .channel-grid.is-playing .channel.is-lit { opacity: 1; border-color: var(--good); transform: translateY(-4px); box-shadow: 0 22px 44px rgba(15, 29, 23, 0.12); }
 @media (max-width: 820px) { .path-steps { grid-template-columns: minmax(0, 1fr); } }
+
+/* The property management page (body.pm). Last in the file and scoped to it: the page shares the home page's parts, and
+   home page changes took its spacing away and slid its three columns of steps over each other (Dec 18 2026). */
+.pm h1, .pm h2, .pm h3 { text-wrap: balance; }
+.pm .section { padding: clamp(56px, 8vw, 104px) 0; }
+.pm .hero { padding: clamp(32px, 5vw, 72px) 0 clamp(48px, 7vw, 96px); overflow: hidden; }
+.pm .hero-grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); gap: clamp(40px, 5vw, 72px); align-items: center; }
+.pm .hero h1 { font-size: clamp(30px, 4.7vw, 60px); line-height: 1.04; }
+.pm .hero h1 span { display: block; }
+.pm .hero .lede { max-width: 34em; }
+.pm .pm-fine { font-size: 16px; color: var(--muted); max-width: 34em; }
+.pm .pm-pic { position: relative; padding: 72px 0 0 56px; }
+.pm .pm-pic img { position: absolute; inset: 0 0 64px 0; width: 100%; height: calc(100% - 64px); object-fit: cover; border-radius: 28px; }
+.pm .pm-pic .hp-tag { left: auto; right: 16px; top: 16px; bottom: auto; }
+.pm .pm-ask { position: relative; background: var(--surface); border-radius: 20px; padding: 24px 24px 20px; margin-right: 24px; box-shadow: 0 30px 60px -12px rgba(15, 29, 23, 0.35); }
+.pm .pm-ask strong { display: block; font-family: var(--display); font-size: 22px; line-height: 1.15; text-wrap: balance; }
+.pm .pm-ask ul { list-style: none; margin: 14px 0 0; padding: 0; }
+.pm .pm-ask li { display: grid; grid-template-columns: minmax(0, 1fr) auto 76px; gap: 12px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--line); font-size: 16px; }
+.pm .pm-ask li span { font-variant-numeric: tabular-nums; }
+.pm .pm-ask li i { font-style: normal; font-size: 14px; font-weight: 700; text-align: right; color: var(--warn); }
+.pm .pm-ask .is-right i { color: var(--good); }
+.pm .pm-ask p { border-top: 2px solid var(--ink); padding-top: 12px; font-weight: 700; font-size: 17px; }
+.pm .familiar.section { border-top: 0; padding: clamp(56px, 7vw, 88px) 0; }
+.pm .familiar h2 { padding-top: 0; margin-bottom: 28px; }
+.pm .pm-fam { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); }
+.pm .pm-fam h3 { font-family: var(--display); font-size: 25px; line-height: 1.15; margin-bottom: 10px; color: var(--on-dark); }
+.pm .pm-fam p { font-size: 18px; line-height: 1.55; color: #C9D3CD; }
+.pm .outcomes { margin-top: 0; }
+.pm .outcomes-list { gap: 0; }
+.pm .outcome { background: none; box-shadow: none; border-radius: 0; border-top: 1px solid #C5D0C9; padding: clamp(32px, 4vw, 48px) 0; }
+.pm .outcome:last-child { padding-bottom: 0; }
+.pm .outcome .eyebrow { display: none; }
+.pm .outcome .inc-card { background: var(--surface); }
+.pm .owners { padding-top: 0; }
+.pm .pm-owners { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.pm .pm-owners .pm-owners-pic { width: 100%; height: 100%; min-height: 320px; max-height: 420px; object-fit: cover; border-radius: 28px; }
+.pm .pm-owners .inc-card:first-of-type { grid-column: auto; background: none; padding: 0; gap: 14px; }
+.pm #how { background: var(--tint); }
+.pm #how .how-steps { display: flex; flex-direction: column; gap: 24px; }
+.pm #how .how-step { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 56px); align-content: start; min-height: 208px; }
+.pm .pm-step-head { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: baseline; }
+.pm .pm-step-head .num { font-family: var(--display); font-weight: 800; font-size: 30px; line-height: 1; color: var(--good); }
+.pm .pm-step-head h3 { font-family: var(--display); font-size: clamp(23px, 2.3vw, 28px); line-height: 1.15; }
+.pm .book { padding-top: clamp(16px, 3vw, 32px); }
+.pm .book .cta-row { justify-content: center; }
+@media (max-width: 900px) {
+  .pm .hero-grid, .pm .pm-owners, .pm .pm-fam { grid-template-columns: minmax(0, 1fr); }
+  .pm .hero h1 { font-size: clamp(30px, 9.4vw, 60px); }
+  .pm .pm-fam { gap: 0; }
+  .pm .pm-fam > div { padding: 22px 0; border-top: 1px solid rgba(255, 255, 255, 0.2); }
+  .pm .pm-fam > div:last-child { padding-bottom: 0; }
+  .pm .pm-owners .pm-owners-pic { min-height: 0; aspect-ratio: 16 / 10; }
+}
+@media (max-width: 820px) {
+  .pm #how .how-steps { gap: 14px; }
+  .pm #how .how-step { grid-template-columns: minmax(0, 1fr); gap: 12px; min-height: 0; }
+}
+@media (max-width: 560px) {
+  .pm .pm-pic { padding: 150px 0 0; }
+  .pm .pm-pic img { inset: 0 0 auto 0; height: 210px; }
+  .pm .pm-ask { margin: 0 10px; padding: 20px 18px 16px; }
+  .pm .pm-ask li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; }
+  .pm .pm-ask li i { grid-column: 2; }
+  .pm .pm-ask li b { grid-row: span 2; align-self: center; }
+}

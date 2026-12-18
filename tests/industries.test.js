@@ -67,9 +67,9 @@ test('no price of any kind is on the page, ours or a vendor\'s', () => {
 test('the page styles stay scoped to the page, so the home page is unchanged', () => {
   assert.match(html, /<body class="pm">/);
   const css = readFileSync('styles.css', 'utf8');
-  const block = /\/\* The property management page[\s\S]*?\*\/\n((?:\.pm [^\n]*\n)+)/.exec(css);
+  const block = /\/\* The property management page[\s\S]*?\*\/\n([\s\S]+)$/.exec(css);
   assert.ok(block, 'the page block is in styles.css');
-  for (const line of block[1].trim().split('\n')) assert.match(line, /^\.pm( |,)/, line);
+  for (const line of block[1].trim().split('\n')) assert.match(line, /^(?:  )?\.pm( |,)|^@media |^}$/, line);
   assert.doesNotMatch(readFileSync('index.html', 'utf8'), /class="pm"/);
 });
 
@@ -95,4 +95,24 @@ test('the hero shows a building photo with a labeled sample listing, and the own
   assert.match(html, /<span class="hp-tag" aria-hidden="true">Sample: a made-up community<\/span>/);
   assert.match(html, /<img src="https:\/\/images\.unsplash\.com\/photo-[^"]+" alt="" width="1100"/);
   assert.match(html, /<img class="pm-owners-pic" src="https:\/\/images\.unsplash\.com\/photo-/);
+});
+
+// Ryan, Dec 18 2026: the hero had no room around it and the steps slid over each other in three columns, because home page
+// styles written later in the file won. The page's own styles come last and set both.
+test('the page keeps its own spacing and one column of steps, whatever the home page does', () => {
+  const css = readFileSync('styles.css', 'utf8');
+  const own = css.slice(css.indexOf('/* The property management page'));
+  assert.match(own, /\.pm \.hero \{ padding: clamp\(32px/);
+  assert.match(own, /\.pm \.familiar\.section \{[^}]*padding: clamp\(56px/);
+  assert.match(own, /\.pm #how \.how-steps \{ display: flex; flex-direction: column;/);
+  assert.doesNotMatch(css.slice(0, css.length - own.length), /^\.pm /m);
+});
+
+test('the hero shows a renter getting different phone numbers, all of them made up, and says so to a screen reader', () => {
+  const ask = /<div class="pm-ask"[\s\S]*?<\/div>/.exec(html)[0];
+  const numbers = ask.match(/\(\d{3}\) \d{3}-\d{4}/g);
+  assert.equal(new Set(numbers).size, 4);
+  for (const n of numbers) assert.match(n, /^\(602\) 555-01\d\d$/);
+  assert.match(html, /aria-label="Sample: a made-up community[^"]*five places[^"]*"/);
+  assert.equal((ask.match(/<li/g) || []).length, 5);
 });
