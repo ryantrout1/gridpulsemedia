@@ -96,6 +96,31 @@ async function post(body, headers = {}) {
 
 const toEngine = (calls) => calls.filter((c) => c.url === ENGINE);
 
+test('a trade report shows its own cards, words and sites', async () => {
+  const guide = { title: 'Write a service page that answers your customers', path: '/guides/write-a-service-page-that-answers-your-customers/' };
+  const check = {
+    ...CHECK,
+    kind: 'food',
+    site: { read: true, offers: { items: { menu: false, order: true, hours: true }, second: true } },
+    services: [{ term: 'tacos', rank: 2 }, { term: 'birria', rank: null }],
+    grid: { size: 5, radiusKm: 6, answered: 25, top3: 4, spots: Array.from({ length: 25 }, (_, i) => ({ row: Math.floor(i / 5), col: i % 5, rank: i < 4 ? 1 : null })) },
+    directories: { listings: [{ directory: 'TripAdvisor', url: 'https://www.tripadvisor.com/x', state: 'matches', differs: [], rating: 4.5, reviews: 12 }], notFound: ['DoorDash'] },
+    findings: [
+      { key: 'trade_page', area: 'website', state: 'fix', line: 'We did not find your menu in words.', guide, does: 'We build your website as part of setup.' },
+      { key: 'service_searches', area: 'maps', state: 'fix', line: 'You are #2 for "tacos" and not in the first 100 for "birria".', guide, does: 'We build pages.' },
+    ],
+  };
+  installFetch({ answer: { ...ANSWER, check } });
+  const { body } = await post(GOOD);
+  assert.match(body, /What your website shows<\/h3><span class="cr-stat">2 of 3 there/);
+  assert.match(body, /Your services on Google Maps<\/h3><span class="cr-stat">Top 3 for 1 of 2/);
+  assert.match(body, /one place a diner could be/);
+  assert.match(body, /<b>TripAdvisor<\/b><span>4\.5 stars from 12 reviews\. Matches your Google listing/);
+  assert.match(body, /<b>DoorDash<\/b><span>Our search did not turn it up/);
+  assert.doesNotMatch(body, /property-management/);
+  assert.ok(existsSync(new URL('../content/guides/write-a-service-page-that-answers-your-customers.md', import.meta.url)));
+});
+
 test('a good check goes to the engine once, signed the way the engine checks it, with only the check fields', async () => {
   const calls = installFetch();
   const res = await post({ ...GOOD, website: 'glowstudio.com' });

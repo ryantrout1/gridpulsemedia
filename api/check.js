@@ -127,6 +127,9 @@ const lines = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string' &
 // Its report is the one place on the site that links to the hidden property management page (Ryan, Dec 18 2026).
 const COMMUNITY_PAGE = '/industries/property-management/';
 const isCommunity = (check) => !!check && check.kind === 'community';
+// What each type's report calls the person looking for them (Miloe plan: claude/gpm-check-by-type-plan.md).
+const WHO = { community: 'renter', beauty: 'client', food: 'diner', home: 'customer' };
+const whoOf = (check) => (check && Object.hasOwn(WHO, check.kind) ? WHO[check.kind] : 'customer');
 
 // Their first 90 days, from their own problems (the engine's plan). No price on the report (Ryan, Dec 18 2026).
 function planBlock(check) {
@@ -158,6 +161,8 @@ const TITLES = {
   review_themes: 'What reviews say', site_speed: 'Speed on a phone', directories: 'Directory listings', map_reach: 'Across town', organic: 'Regular Google results', hours: 'Hours', listing_phone: 'Phone on your listing', https: 'Secure website', phone_ready: 'Website on a phone', site_phone: 'Phone number match', social: 'Instagram and Facebook',
   // v5 (Miloe plan: claude/competitor-gaps-plan.md, Phase 2).
   ai_crawlers: 'AI tools reading your site', ai_markup: 'Business details for AI', instagram_activity: 'Instagram posts', review_score: 'Review score',
+  // A trade's report (spas and salons, restaurants, home services).
+  trade_page: 'What your website shows', service_searches: 'Your services on Google Maps',
   // A community's report.
   phone_numbers: 'Your phone number', community_page: 'Your community\'s page', renter_sites: 'Sites renters search',
 };
@@ -224,6 +229,15 @@ function statFor(f, check) {
       const items = shows && typeof shows === 'object' ? Object.values(shows) : [];
       return items.length ? items.filter((x) => x === true).length + ' of ' + items.length + ' there' : check.site ? null : 'None found';
     }
+    case 'trade_page': {
+      const offers = check.site && check.site.offers;
+      const items = offers && offers.items && typeof offers.items === 'object' ? Object.values(offers.items) : [];
+      return items.length ? items.filter((x) => x === true).length + ' of ' + items.length + ' there' : null;
+    }
+    case 'service_searches': {
+      const rows = Array.isArray(check.services) ? check.services : [];
+      return rows.length ? 'Top 3 for ' + rows.filter((x) => x && typeof x.rank === 'number' && x.rank <= 3).length + ' of ' + rows.length : null;
+    }
     case 'site_speed': {
       const own = check.speed && check.speed.own;
       return own && typeof own.score === 'number' ? own.score + ' of 100' : null;
@@ -287,7 +301,7 @@ function mapBlock(check) {
   const cells = g.spots.slice().sort((a, b) => a.row - b.row || a.col - b.col)
     .map((s) => '<span class="cr-cell ' + cls(s.rank) + '">' + esc(typeof s.rank === 'number' ? '#' + s.rank : 'None') + '</span>').join('');
   const miles = Math.round((g.radiusKm || 6) * 0.621);
-  const who = isCommunity(check) ? 'renter' : 'customer';
+  const who = whoOf(check);
   const ranks = g.spots.map((s) => s.rank).filter((r) => typeof r === 'number');
   // A spot that did not answer is never counted against them.
   const unseen = Math.max(0, g.answered - ranks.length);
@@ -344,11 +358,15 @@ function speedBlock(check) {
 
 // Each directory listing found and whether it matches the Google listing (v4).
 function directoriesBlock(check) {
-  const rows = check.directories && Array.isArray(check.directories.listings) ? check.directories.listings.filter((l) => l && typeof l.directory === 'string') : [];
+  const d = check.directories || {};
+  const rows = Array.isArray(d.listings) ? d.listings.filter((l) => l && typeof l.directory === 'string') : [];
   if (!rows.length) return '';
-  const words = (l) => (l.state === 'conflict' && Array.isArray(l.differs) && l.differs.length ? 'Different ' + l.differs.map(String).join(', ') : l.state === 'matches' ? 'Matches your Google listing' : 'Shows no phone or street to compare');
+  const stars = (l) => (typeof l.rating === 'number' && typeof l.reviews === 'number' ? l.rating.toFixed(1) + ' stars from ' + count(l.reviews) + (l.reviews === 1 ? ' review' : ' reviews') + '. ' : '');
+  const words = (l) => stars(l) + (l.state === 'conflict' && Array.isArray(l.differs) && l.differs.length ? 'Different ' + l.differs.map(String).join(', ') : l.state === 'matches' ? 'Matches your Google listing' : 'Shows no phone or street to compare');
   const row = (l) => '<li class="' + (l.state === 'conflict' ? 'is-bad' : l.state === 'matches' ? 'is-good' : '') + '"><b>' + esc(l.directory) + '</b><span>' + esc(words(l)) + '</span></li>';
-  return '<div class="cr-ai cr-dirs"><h2>Your directory listings</h2><p class="compare-note">The listings a web search found for you, next to your Google listing.</p><ul>' + rows.map(row).join('') + '</ul></div>';
+  // A trade's own sites the search did not turn up: said that way, never as "you are not on it".
+  const missing = (Array.isArray(d.notFound) ? d.notFound : []).filter((n) => typeof n === 'string').map((n) => '<li><b>' + esc(n) + '</b><span>Our search did not turn it up</span></li>').join('');
+  return '<div class="cr-ai cr-dirs"><h2>Your directory listings</h2><p class="compare-note">The listings a web search found for you, next to your Google listing.</p><ul>' + rows.map(row).join('') + missing + '</ul></div>';
 }
 
 const phoneWords = (d) => '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
@@ -488,7 +506,7 @@ export function resultPage(data, answer, emailed = false) {
     + '<div class="cr-fix">'
     + (fix.length
       ? '<h2>' + (fix.length === 1 ? '1 thing to fix' : fix.length + ' things to fix') + ', and what we do about each</h2><ul class="cr-cards">' + fix.map((f) => card(f, check)).join('') + '</ul>'
-      : '<p>Nothing big. You show up well where customers look.</p>')
+      : '<p>Nothing big. You show up well where ' + whoOf(check) + 's look.</p>')
     + (notes.length ? '<p class="compare-note">' + notes.map((f) => esc(f.line)).join(' ') + '</p>' : '')
     + '</div>'
     + phonesBlock(check)
