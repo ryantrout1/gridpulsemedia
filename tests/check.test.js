@@ -594,6 +594,33 @@ test('the map says why its middle box can differ from the rank up top', async ()
   assert.doesNotMatch((await post(GOOD)).body, /Zoomed in/);
 });
 
+// Backlog 46: the rank is one search, and Google's order moves between searches (Dec 20 2026).
+test('the page says the Maps rank can move, only when there is a rank to move', async () => {
+  const line = /<p class="cr-moves">Google&#39;s order changes through the day, so your Maps rank can move a spot or two from one search to the next\.<\/p>/;
+  installFetch();
+  assert.match((await post(GOOD)).body, line);
+  installFetch({ answer: { ...ANSWER, check: { ...CHECK, maps: { ...CHECK.maps, rank: null } } } });
+  assert.doesNotMatch((await post(GOOD)).body, /cr-moves/);
+  installFetch({ answer: { ...ANSWER, check: { ...CHECK, maps: null } } });
+  assert.doesNotMatch((await post(GOOD)).body, /cr-moves/);
+});
+
+// Backlog 50: a search that did not come back is not a miss.
+test('a spot whose search failed is blank with its own key line, and None stays for a real miss', async () => {
+  const spots = Array.from({ length: 25 }, (_, i) => ({ row: Math.floor(i / 5), col: i % 5, rank: i < 20 ? 2 : null, ...(i >= 22 ? { failed: true } : {}) }));
+  const grid = { size: 5, radiusKm: 6, spots, answered: 22, top3: 20 };
+  installFetch({ answer: { ...ANSWER, check: { ...CHECK, grid } } });
+  const { body } = await post(GOOD);
+  const cells = /<div class="cr-grid"[^>]*>([\s\S]*?)<\/div>/.exec(body)[1];
+  assert.equal((cells.match(/class="cr-cell is-none">None</g) || []).length, 2);
+  assert.equal((cells.match(/class="cr-cell is-blank"><\/span>/g) || []).length, 3);
+  assert.match(body, /<b>You are near the top in 20 of the 22 spots\. In 2 spots, a customer never sees you at all\.<\/b>/);
+  const key = (b) => /<ul class="cr-key">([\s\S]*?)<\/ul>/.exec(b)[1];
+  assert.match(key(body), /<b>Blank\.<\/b> Our search from there did not come back, so we left it out\./);
+  installFetch({ answer: { ...ANSWER, check: { ...CHECK, grid: { ...grid, answered: 25, spots: spots.map(({ failed, ...s }) => s) } } } });
+  assert.doesNotMatch(key((await post(GOOD)).body), /Blank/);
+});
+
 test('every other report has none of it', async () => {
   installFetch();
   const { body } = await post(GOOD);
