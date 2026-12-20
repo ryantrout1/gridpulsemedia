@@ -299,7 +299,8 @@ function mapBlock(check) {
   if (!g || !Array.isArray(g.spots) || g.size !== 5 || g.spots.length !== 25 || !check.maps) return '';
   const cls = (r) => (typeof r !== 'number' ? 'is-none' : r <= 3 ? 'is-top' : r <= 10 ? 'is-mid' : 'is-low');
   const cells = g.spots.slice().sort((a, b) => a.row - b.row || a.col - b.col)
-    .map((s) => '<span class="cr-cell ' + cls(s.rank) + '">' + esc(typeof s.rank === 'number' ? '#' + s.rank : 'None') + '</span>').join('');
+    // A spot whose search failed is left blank, never shown as a miss (engine check/reach.ts marks it).
+    .map((s) => s.failed === true ? '<span class="cr-cell is-blank"></span>' : '<span class="cr-cell ' + cls(s.rank) + '">' + esc(typeof s.rank === 'number' ? '#' + s.rank : 'None') + '</span>').join('');
   const miles = Math.round((g.radiusKm || 6) * 0.621);
   const who = whoOf(check);
   const ranks = g.spots.map((s) => s.rank).filter((r) => typeof r === 'number');
@@ -323,6 +324,7 @@ function mapBlock(check) {
     + key('is-mid', '#4', '<b>#4 to #10.</b> They have to scroll to find you.')
     + key('is-low', '#11', '<b>#11 and lower.</b> Few people look this far down.')
     + key('is-none', 'None', '<b>None.</b> You are not in the first 100, so they never see you.')
+    + (g.spots.some((s) => s.failed === true) ? key('is-blank', '', '<b>Blank.</b> Our search from there did not come back, so we left it out.') : '')
     + '</ul></div>';
 }
 
@@ -396,6 +398,10 @@ function renterSitesBlock(check) {
   const missing = (Array.isArray(r.notFound) ? r.notFound : []).map((n) => '<li><b>' + esc(n) + '</b><span>Our search did not turn it up</span></li>').join('');
   return '<div class="cr-ai cr-dirs"><h2>The sites renters search</h2><p class="compare-note">What a web search found for your community, next to your Google listing.</p><ul>' + found.map(row).join('') + missing + '</ul></div>';
 }
+
+// The rank is one search, and Google's order moves between searches (the engine's own scans, under an hour apart).
+const MOVES = "Google's order changes through the day, so your Maps rank can move a spot or two from one search to the next.";
+const movesLine = (check) => (check.maps && typeof check.maps.rank === 'number' ? '<p class="cr-moves">' + esc(MOVES) + '</p>' : '');
 
 // The numbers at the top: where they rank, how many search, new reviews, AI answers. Each colored by its finding.
 function tiles(check, findings) {
@@ -501,7 +507,7 @@ export function resultPage(data, answer, emailed = false) {
   const headline = typeof check.headline === 'string' && check.headline ? check.headline : 'Your free online check';
   const sub = typeof check.sub === 'string' && check.sub ? '<p class="lede">' + esc(check.sub) + '</p>' : '';
   const read = '<p class="compare-note">What we found for ' + esc(data.business) + ' in ' + esc(data.town) + ', from ' + esc(sources(check)) + '.</p>';
-  const inner = '<div class="start-intro cr-head"><h1>' + esc(headline) + '</h1>' + sub + tiles(check, findings) + read
+  const inner = '<div class="start-intro cr-head"><h1>' + esc(headline) + '</h1>' + sub + tiles(check, findings) + movesLine(check) + read
     + '<p><a class="btn" href="/start/">Book a setup call</a></p>' + pdfBlock(data, answer, emailed) + '</div>'
     + '<div class="cr-fix">'
     + (fix.length

@@ -167,7 +167,7 @@ p { margin: 0; }
 .cr-num { font-family: var(--display); font-weight: 700; font-size: 32px; line-height: 1.1; color: var(--ink); }
 .cr-tile.is-bad .cr-num { color: var(--warn); }
 .cr-tile.is-good .cr-num { color: var(--good); }
-.cr-label { font-size: 15px; color: var(--muted); }
+.cr-label, .cr-moves { font-size: 15px; color: var(--muted); }
 .cr-fix { display: flex; flex-direction: column; gap: 16px; }
 .cr-cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
 .cr-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
@@ -190,6 +190,7 @@ p { margin: 0; }
 .cr-cell.is-top { background: var(--forest); color: var(--on-dark); }
 .cr-cell.is-mid { background: var(--sand); color: var(--warn); border: 2px solid var(--warn); }
 .cr-cell.is-low { background: var(--warn); color: var(--on-warn); }
+.cr-cell.is-blank { background: none; border: 1.5px dashed var(--muted); }
 .cr-key { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; max-width: 520px; }
 .cr-key li { display: flex; align-items: center; gap: 12px; }
 .cr-key .cr-cell { width: 52px; flex: none; aspect-ratio: auto; height: 34px; }
