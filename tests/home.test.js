@@ -360,6 +360,8 @@ test('the cost summary sits beside the price card on wide screens, the breakdown
 test('then one company that bundles it, then Grid Pulse Media, then where the prices come from', () => {
   const box = home.slice(at('<div class="compare m-fold">'), at('<div class="diy-check"'));
   assert.ok(box.indexOf('Or one company that bundles it') > box.indexOf('</table>'));
+  const more = box.slice(box.indexOf('<details class="cost-more">'), box.lastIndexOf('</details>'));
+  assert.ok(more.includes('<div class="bundles">'), 'the bundle companies show only inside See the breakdown (Ryan, Dec 21 2026)');
   const bundles = [...box.matchAll(/<article class="bundle"><h5><a href="([^"]+)" target="_blank" rel="noopener">([^<]+)<\/a><\/h5><p>(.+?)<\/p><\/article>/g)].map((m) => [m[2], m[1], m[3]]);
   assert.deepEqual(bundles, [
     ['Cube Creative', 'https://cubecreative.design/pricing', 'From $1,500 a month. Website included. 1-year agreement that renews.'],
