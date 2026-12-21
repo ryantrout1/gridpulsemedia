@@ -367,7 +367,7 @@ test('then one company that bundles it, then Grid Pulse Media, then where the pr
     ['Thryv', 'https://www.thryv.com/?p=94393', '<b>Software you run yourself.</b> From $244 a month plus an onboarding fee. 6 months to start.'],
   ]);
   assert.match(box, /<h4 class="compare-part">Or one company that bundles it<\/h4>\s*<div class="bundles">/);
-  assert.match(box, /<div class="cost-side cost-us"><span class="cost-k">Grid Pulse Media<\/span><b>\$999 a month<\/b><span class="cost-plus">plus \$999 setup, website included<\/span><span>Website, posts, Google profile and reviews, done for you, from one plan built around your goals\. The website is yours to keep\. Three months, then month to month\.<\/span><\/div>/);
+  assert.match(box, /<div class="cost-side cost-us"><span class="cost-k">Grid Pulse Media<\/span><b>\$999 a month<\/b><span class="cost-plus">plus \$999 setup, website included<\/span><span>Website, posts, Google profile and reviews, done for you, from one plan built around your goals\. The website is yours to keep\. 3-month minimum, then month to month\.<\/span><\/div>/);
   assert.match(box, /<p class="compare-note">Prices from each company's own page or listing, checked November 2026\. Yours will vary\.<\/p>/);
   assert.doesNotMatch(home, /pricing guides|Sources: <a/);
   assert.match(css, /\.bundles \{ display: grid; grid-template-columns: repeat\(auto-fit, minmax\(min\(100%, 220px\), 1fr\)\);/);

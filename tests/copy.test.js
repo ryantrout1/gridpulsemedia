@@ -150,7 +150,7 @@ test('every page states the one price: $999 a month plus a one-time $999 setup f
   assert.deepEqual(wrong, []);
   const home = readFileSync('index.html', 'utf8');
   assert.match(home, /<div class="price"><b>\$999<\/b><span>per month<\/span><\/div>/);
-  assert.match(home, /A one-time \$999 setup fee covers your custom website and the setup call\./);
+  assert.match(home, /<ul class="price-terms" aria-label="Setup and term">\s*<li><b>\+ \$999 one-time setup:<\/b> your custom website and the setup call<\/li>\s*<li><b>3-month minimum,<\/b> then month to month\. Cancel any time after that\.<\/li>\s*<\/ul>/, 'price, setup and term on their own lines (Ryan, Dec 21 2026)');
   assert.match(readFileSync('content/legal/terms.md', 'utf8'), /The price is \$999 per month plus a one-time \$999 setup fee/);
 });
 
@@ -200,4 +200,16 @@ test('no page says the plan comes after paying', () => {
   assert.ok(ask, 'the pricing questions answer it');
   assert.match(ask.answer, /Nothing is charged until you approve your website and your first 90-day plan/);
   assert.ok(faq.some((f) => f.question === 'What do you guarantee?' && /\/terms\/#guarantees|terms/.test(f.answer)));
+});
+
+// Ryan, Dec 21 2026: "three months, then month to month" next to the setup fee read as if the fee covered three
+// months, and "cancel any time" clashed with the minimum. Every page says "3-month minimum" and cancel after it.
+test('no page puts the term so it reads as part of the setup fee, or says cancel any time without the minimum', () => {
+  const files = ['index.html', 'start/index.html', 'content/legal/terms.md', ...readdirSync('content/pages').map((f) => 'content/pages/' + f), ...readdirSync('content/guides').map((f) => 'content/guides/' + f)];
+  for (const f of files) {
+    const t = readFileSync(f, 'utf8');
+    assert.doesNotMatch(t, /Start with three months|three months to start|Three months, then month to month|Cancel any time\.<\/p>/i, f);
+  }
+  const home = readFileSync('index.html', 'utf8');
+  assert.match(home, /Yes, after the 3-month minimum\. From then on it's month to month and you can cancel any time\./);
 });
