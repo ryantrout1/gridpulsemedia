@@ -94,11 +94,11 @@ test('home page headline is the outcome, the why line follows, and neither has d
   const html = readFileSync('index.html', 'utf8');
   const m = /<h1>(.+?)<\/h1>/.exec(html);
   assert.ok(m, 'h1 missing');
-  assert.equal(m[1].replace(/<span class="hero-swap"[^]*?<\/span><\/span>/, '').replace(/<[^>]+>/g, ''), 'More calls and bookings from people already searching.');
+  assert.equal(m[1].replace(/<[^>]+>/g, ''), 'More calls from people searching.');
   assert.ok(!/[‒–—―]/.test(m[1]));
   const lede = /<\/h1>\s*<p class="lede">([^<]+)<\/p>/.exec(html);
   assert.ok(lede, 'the lede follows the headline');
-  assert.match(lede[1], /^Good businesses shouldn't disappear because marketing is hard\./);
+  assert.match(lede[1], /^Tell us what you want more of\./);
   assert.ok(!/[‒–—―]/.test(lede[1]));
   assert.ok(html.indexOf('<h1>') > html.indexOf('class="hero"'));
   assert.ok(html.indexOf('<h1>') < html.indexOf('class="familiar"'));
