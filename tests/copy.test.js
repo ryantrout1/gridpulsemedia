@@ -213,3 +213,16 @@ test('no page puts the term so it reads as part of the setup fee, or says cancel
   const home = readFileSync('index.html', 'utf8');
   assert.match(home, /Yes, after the 3-month minimum\. From then on it's month to month and you can cancel any time\./);
 });
+
+// Ryan, Dec 21 2026: $99 hosting only says what it buys: online and secure, fixes, up to 30 minutes a month of small
+// changes, and the plan and setup kept for a return. Terms and the pricing FAQ say the same; the home page names no $99.
+test('hosting only lists what $99 a month includes, in the terms and the pricing FAQ, and never on the home page', () => {
+  const terms = readFileSync('content/legal/terms.md', 'utf8');
+  const faq = readFileSync('content/pages/pricing-faq.md', 'utf8');
+  for (const [name, t] of [['terms', terms], ['pricing FAQ', faq]]) {
+    assert.match(t, /online and secure/, name);
+    assert.match(t, /up to 30 minutes a month of small text or photo changes/, name);
+    assert.match(t, /without starting over/, name);
+  }
+  assert.doesNotMatch(readFileSync('index.html', 'utf8'), /\$99 a month|\$99\b/);
+});

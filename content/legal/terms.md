@@ -23,11 +23,11 @@ The price is $999 per month plus a one-time $999 setup fee, unless we agree some
 
 There is a three-month minimum, starting on the day of your first charge. After that the service is month to month and you can cancel at any time by telling us. We stop at the end of the period you have paid for.
 
-After the first three months you can switch to hosting only for $99 a month. Your website stays up, and the posting, weekly check and replies stop until you return to the full service.
+After the first three months you can switch to hosting only for $99 a month. Hosting only includes keeping your site online and secure, fixing anything that breaks, up to 30 minutes a month of small text or photo changes (such as new hours, a menu or a price), and keeping your plan and setup saved so you can return to the full service without starting over. The posting, weekly check and replies stop until you return.
 
 ## Who owns what
 
-Your website is yours to keep, whether you stay or leave, and your domain is registered in your name. If you cancel, you can keep the site hosted with us for $99 a month, or we send you the site files and point your domain wherever you choose. The site stays live for 30 days after you cancel either way. Your Google profile, social accounts, photos and business information are yours and always were. You give us access so we can do the work, and you can take it back at any time. What we write for you, such as posts and articles, you may keep and use.
+Your website is yours to keep, whether you stay or leave, and your domain is registered in your name. If you cancel, you can keep the site hosted with us for $99 a month (hosting only, described above), or we send you the site files and point your domain wherever you choose. The site stays live for 30 days after you cancel either way. Your Google profile, social accounts, photos and business information are yours and always were. You give us access so we can do the work, and you can take it back at any time. What we write for you, such as posts and articles, you may keep and use.
 
 ## What we need from you
 
