@@ -38,10 +38,10 @@ test('no file, an empty list, an unknown version or a bad entry shows nothing', 
   assert.equal(withStrip(`a${START}\nold\n${END}b`, stripHtml([])), `a${START}${END}b`);
 });
 
-test('the home page has the markers after Early numbers, and the build runs this step', () => {
+test('the home page has the markers after the proof section, and the build runs this step', () => {
   const home = readFileSync('index.html', 'utf8');
   const at = home.indexOf(START);
-  assert.ok(at > home.indexOf('id="early"') && at < home.indexOf('id="see"'));
+  assert.ok(at > home.indexOf('id="see"') && at < home.indexOf('id="how"'), 'right after the proof section');
   assert.match(readFileSync('vercel.json', 'utf8'), /node scripts\/build-work\.mjs/);
   assert.match(readFileSync('styles.css', 'utf8'), /\.post-card img \{[^}]*aspect-ratio: 4 \/ 5;/);
 });

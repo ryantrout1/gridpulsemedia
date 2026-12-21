@@ -176,36 +176,45 @@ test('What changes: three outcomes, each a worry, the outcome and what changes, 
     const copy = /<div class="outcome-copy">\s*<span class="eyebrow">([^<]*)<\/span>\s*<h3>([^<]*)<\/h3>\s*<p>([^<]*)<\/p>\s*<\/div>/.exec(b);
     assert.ok(copy, title + ': worry, outcome and line');
     assert.deepEqual(copy.slice(1), [eyebrow, title, line]);
-    const inCards = b.slice(b.indexOf('<div class="outcome-cards m-fold">'));
+    const inCards = b.slice(b.indexOf('<div class="outcome-cards m-fold">')).split('<div class="included-grid m-fold">')[0];
     assert.ok(b.indexOf('<div class="outcome-cards m-fold">') > b.indexOf('<div class="outcome-copy">'), title + ': cards come under the outcome');
-    assert.deepEqual([...inCards.matchAll(/<div class="flip-face flip-front">\s*<h3>([^<]*)<\/h3>/g)].map((m) => m[1]), cards, title + ': its cards');
+    assert.deepEqual([...inCards.matchAll(/<article class="inc-card">\s*<h3>([^<]*)<\/h3>/g)].map((m) => m[1]), cards, title + ': its cards');
   });
-  const fronts = [...home.matchAll(/<div class="flip-face flip-front">\s*<h3>([^<]*)<\/h3>/g)].map((m) => m[1]);
+  const fronts = [...sec.slice(0, sec.lastIndexOf('<div class="included-grid m-fold">')).matchAll(/<article class="inc-card">\s*<h3>([^<]*)<\/h3>/g)].map((m) => m[1]);
   assert.deepEqual(fronts.sort(), want.flatMap((w) => w[3]).sort(), 'each card once, all inside an outcome');
+  assert.doesNotMatch(sec, /flip-|In industry terms/, 'no industry-term backs (Ryan, Dec 21 2026)');
   const band = sec.slice(sec.lastIndexOf('<div class="included-grid m-fold">'));
   assert.ok(sec.lastIndexOf('<div class="included-grid m-fold">') > sec.lastIndexOf('<div class="outcome"'), 'the plan band comes after the three outcomes');
   assert.match(band, /^<div class="included-grid m-fold">\s*<article class="inc-card">\s*<h3>A marketing plan built around your goals<\/h3>/);
   assert.doesNotMatch(band, /has-flip/);
 });
 
-test('moved cards still rise in, still peek on touch, and the outcome rows stack on phones', () => {
+test('moved cards still rise in, and the outcome rows stack on phones', () => {
   assert.match(home, /document\.querySelectorAll\('\.included-grid > \.inc-card, \.outcome-cards > \.inc-card'\)/);
   assert.match(css, /\.js \.included-grid > \.inc-card:not\(\.is-in\), \.js \.outcome-cards > \.inc-card:not\(\.is-in\) \{ opacity: 0; \}/);
   assert.match(css, /\.js \.included-grid > \.inc-card\.is-in, \.js \.outcome-cards > \.inc-card\.is-in \{ animation: inc-rise/);
-  assert.match(css, /\.js \.included-grid > \.inc-card\.is-in, \.js \.outcome-cards > \.inc-card\.is-in, \.js \.has-flip\.is-peek \.flip-inner \{ animation: none; \}/);
+  assert.match(css, /\.js \.included-grid > \.inc-card\.is-in, \.js \.outcome-cards > \.inc-card\.is-in \{ animation: none; \}/);
+  assert.doesNotMatch(css, /\.has-flip|\.flip-|is-peek/, 'no rules left for the flips');
   assert.match(css, /@media \(max-width: 820px\) \{ \.outcome \{ grid-template-columns: minmax\(0, 1fr\); gap: 20px; \} \}/);
   assert.match(css, /\.outcome-cards \{ display: grid; grid-template-columns: repeat\(auto-fit, minmax\(min\(100%, 260px\), 1fr\)\);/);
 });
 
-test('the whole page runs hero, Sound familiar, What changes, channels, early numbers, See where you stand, How it works, design, pricing, questions, close', () => {
-  const order = ['<section class="hero"', '<section class="section tell-band"', '<section class="familiar"', 'id="outcomes"', '<section class="channels"', 'id="early"', 'id="see"', 'id="how"', 'id="design"', 'id="pricing"', 'id="faq"', 'id="book"'].map(at);
+
+test('the whole page runs hero, designs, Sound familiar, What changes, channels, proof, How it works, pricing, questions, close', () => {
+  const order = ['<section class="hero"', '<section class="work"', '<section class="familiar"', 'id="outcomes"', '<section class="channels"', 'id="early"', 'id="see"', 'id="how"', 'id="pricing"', 'id="faq"', 'id="book"'].map(at);
   assert.deepEqual([...order].sort((a, b) => a - b), order);
-  assert.equal((home.match(/<section /g) || []).length, 13);
+  assert.equal((home.match(/<section /g) || []).length, 10, 'ten sections (Ryan, Dec 21 2026)');
+  const early = section('<section class="section early" id="early"');
+  assert.ok(early.includes('<div class="see" id="see">'), 'the sample check sits inside the proof section');
+  assert.doesNotMatch(home, /tell-band|class="goal|flip-btn|has-flip|ai-card|id="design"/, 'goal picker, industry-term flips, AI card and design stories are off the home page');
+  assert.match(home, /if \(location\.hash === '#design'\) location\.replace\('\/designs\/'\);/, 'old links to the stories still land on them');
+  const faq = section('<section class="section faq" id="faq"');
+  assert.match(faq, /<h3>Do you use AI\?<\/h3>\s*<p>Yes\. AI drafts your posts and articles[^<]*you approve every post before it goes out\.<\/p>/);
 });
 
 test('See where you stand shows a labeled sample check in the check page\'s own tiles and map, and sends them to run theirs', () => {
-  const sec = section('<section class="section see" id="see"');
-  assert.match(sec, /<h2 id="see-title">See where you stand<\/h2>/);
+  const sec = home.slice(at('<div class="see" id="see">'), home.indexOf('<!-- posts:start -->'));
+  assert.match(sec, /<h3 id="see-title">See where you stand<\/h3>/);
   assert.match(sec, /<span class="eyebrow" id="see-sample-label">Sample results for a made-up salon and spa<\/span>/);
   assert.match(sec, /Made-up numbers, to show what the check gives you\./);
   assert.match(sec, /<a class="btn" href="\/check\/">Run your free check<\/a>/);
@@ -395,16 +404,10 @@ test('early numbers say why there is no client list and offer an introduction', 
   assert.ok(!/[‒–—―]/.test(sec), 'no dashes');
 });
 
-// Design D (Ryan, Dec 9 2026, plan claude/gpm-home-design-d-plan.md): the site itself is the proof. The hero picture is
-// a labeled sample for the made-up Willow Salon and Spa, the goal picker is real buttons, and no client is named.
-test('design D hero shows labeled samples, real goal buttons, and no client names', () => {
+
+test('the hero names no client', () => {
   const hero = section('<section class="hero"');
-  const tell = section('<section class="section tell-band"');
-  assert.equal((tell.match(/<button type="button" class="goal/g) || []).length, 4);
-  assert.match(home, /b\.setAttribute\('aria-pressed', on \? 'true' : 'false'\)/);
-  assert.match(tell, /<p class="tell-foot r" style="--i:5" aria-live="polite">/);
-  assert.doesNotMatch(hero + tell, /Heaven Sent|Casa de Leyva|Cardinal Oak|Precision Window|Full Bolt|Buckeye Premier|Ironstone|Touchstone|Spinal Cord/i);
-  assert.match(css, /\.tell-band \.goal \{ min-height: 44px;/);
+  assert.doesNotMatch(hero, /Heaven Sent|Casa de Leyva|Cardinal Oak|Precision Window|Full Bolt|Buckeye Premier|Ironstone|Touchstone|Spinal Cord/i);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{\s*\.hero-copy > \* \{ animation: none !important; \}/);
 });
 
@@ -421,28 +424,6 @@ test('an outlined button on the dark closing band has light text and a light rin
   assert.match(css, /\.book \.btn-line \{ color: var\(--on-dark\); box-shadow: inset 0 0 0 2px rgba\(255, 255, 255, 0\.7\); \}/);
 });
 
-// How your website gets designed (Ryan, Dec 9 2026): three real proposals, three directions each, disguised, shown live and never linked.
-test('the design section tells four proposal stories: what they told us, three directions with who each is for and why, where it stands', () => {
-  const design = section('<section class="section design" id="design"');
-  assert.equal((design.match(/role="tab"/g) || []).length, 4);
-  const frames = [...design.matchAll(/<iframe data-src="(\/samples\/[a-z-]+\/)"/g)].map((m) => m[1]);
-  assert.equal(frames.length, 12);
-  frames.forEach((f) => assert.ok(existsSync('.' + f + 'index.html'), f + ' exists'));
-  const panels = design.split('class="dp-panel"').slice(1);
-  assert.equal(panels.length, 4);
-  for (const p of panels) {
-    assert.match(p, /<div class="dp-brief"><h3>What they told us<\/h3><p>[^<]{40,}<\/p><\/div>/);
-    assert.equal((p.match(/<p class="dp-for"><b>Built for<\/b> [^<]+<\/p>/g) || []).length, 3);
-    assert.equal((p.match(/<p class="dp-why"><b>Why it could win<\/b> [^<]+<\/p>/g) || []).length, 3);
-    assert.match(p, /<p class="dp-stand"><b>Where it stands:<\/b> Proposed\./);
-  }
-  assert.doesNotMatch(design, /picked one|built it out together/i, 'never says a proposal was chosen or built');
-  assert.doesNotMatch(design, /<a /, 'nothing in the section links to a design');
-  assert.doesNotMatch(design, /[—–]/);
-  assert.match(design, /Names, people, places and numbers are changed\./);
-  const order = ['id="how"', 'id="design"', 'id="pricing"'].map(at);
-  assert.deepEqual([...order].sort((a, b) => a - b), order);
-});
 
 test('designs band: one row of the twelve, each once (plus one hidden copy for the loop), captioned by audience, linked to its story', () => {
   const at = home.indexOf('<section class="work"');
@@ -458,7 +439,7 @@ test('designs band: one row of the twelve, each once (plus one hidden copy for t
   for (const c of shown) {
     assert.ok(existsSync(new URL(`../images/work/${slug(c)}.webp`, import.meta.url)), slug(c));
     assert.match(c, /<p class="work-name">[A-Z][a-z]+<span>for [^<]+<\/span><\/p>/, 'caption names the audience');
-    assert.match(c, /<a class="work-story" href="#design" data-story="(pm|law|auto|pt)">See the story<\/a>/);
+    assert.match(c, /<a class="work-story" href="\/designs\/#(pm|law|auto|pt)" data-story="\1">See the story<\/a>/, 'each story link opens that story on /designs/');
   }
   for (const c of hidden) assert.match(c, /tabindex="-1"/, 'hidden copy links are out of the tab order');
   for (let i = 1; i < shown.length; i++) assert.notEqual(slug(shown[i]).split('-')[0], slug(shown[i - 1]).split('-')[0], 'neighbors are different businesses');
@@ -516,28 +497,4 @@ test('the channel row shows one renter\'s path to a tour, labeled a sample, each
   assert.match(home, /prefers-reduced-motion: reduce\)'\)\.matches\) return;/, 'reduced motion shows the steps without playing');
 });
 
-// Ryan, Dec 11 2026: show that each direction comes in the owner's colors a few ways. Direction 1 switches its live
-// preview between the color sets its own stylesheet defines (each checked for WCAG AA contrast).
-test('direction 1 has color swatches, each tied to a color set the sample defines', () => {
-  const home = readFileSync('index.html', 'utf8');
-  const css = readFileSync('samples/oakline-front-desk/style.css', 'utf8');
-  const sets = [...home.matchAll(/class="dp-swatch" data-theme="([a-z]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(sets.slice(0, 4), ['base', 'red', 'gold', 'blue']);
-  const own = readFileSync('samples/oakline-front-desk/index.html', 'utf8');
-  for (const t of ['red', 'gold', 'blue']) assert.match(own, new RegExp(`:root\\[data-theme="${t}"\\]`));
-  assert.match(home, /Every direction comes in your colors, a few ways/);
-});
 
-// Ryan, Dec 11 2026: every direction gets swatches. Each set is declared in that sample's color-sets block.
-test('all twelve directions have four color swatches, and every set exists in its sample', () => {
-  const home = readFileSync('index.html', 'utf8');
-  const cards = [...home.matchAll(/data-src="\/samples\/([a-z-]+)\/"[\s\S]*?<div class="dp-colors"[^>]*>([\s\S]*?)<\/div>/g)];
-  assert.equal(cards.length, 12);
-  for (const [, sample, group] of cards) {
-    const sets = [...group.matchAll(/data-theme="([a-z]+)"/g)].map((m) => m[1]);
-    assert.equal(sets.length, 4, sample);
-    const html = readFileSync(`samples/${sample}/index.html`, 'utf8') + (existsSync(`samples/${sample}/style.css`) ? readFileSync(`samples/${sample}/style.css`, 'utf8') : '');
-    assert.equal(sets[0], 'base', sample);
-    for (const t of sets.slice(1)) assert.match(html, new RegExp(`:root\\[data-theme="${t}"\\]`), `${sample} ${t}`);
-  }
-});
