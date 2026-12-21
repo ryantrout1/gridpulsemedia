@@ -349,6 +349,14 @@ test('the cost table runs one time, then every month, then the cheapest of each 
   assert.ok(box.indexOf('class="cost-sum"') < box.indexOf('class="cost-more"'), 'the summary comes before the breakdown');
 });
 
+// Ryan, Dec 21 2026: with the AI card gone, the cost summary fills the space beside the price card on wide screens.
+test('the cost summary sits beside the price card on wide screens, the breakdown and the rest below', () => {
+  const box = home.slice(at('<div class="compare m-fold">'), at('<details class="cost-more">'));
+  assert.match(box, /^<div class="compare m-fold">\s*<div class="compare-top">\s*<h3>What this costs elsewhere<\/h3>[\s\S]*<div class="cost-sum">[\s\S]*<\/div>\s*<\/div>\s*$/);
+  assert.match(css, /@media \(min-width: 901px\) \{\s*\.price-grid \{ grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\);[^}]*\}\s*\.price-grid > \.price-card \{ grid-column: 1; grid-row: 1; \}\s*\.price-grid > \.compare \{ display: contents; \}/);
+  assert.match(css, /\.price-grid > \.compare > \.compare-top \{ grid-column: 2; grid-row: 1;/);
+});
+
 test('then one company that bundles it, then Grid Pulse Media, then where the prices come from', () => {
   const box = home.slice(at('<div class="compare m-fold">'), at('<div class="diy-check"'));
   assert.ok(box.indexOf('Or one company that bundles it') > box.indexOf('</table>'));
