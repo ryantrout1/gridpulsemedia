@@ -310,7 +310,8 @@ const dollars = (s) => Number(s.replace(/,/g, ''));
 
 test('the cost table runs one time, then every month, then the cheapest of each added up, each row with real companies', () => {
   const box = home.slice(at('<div class="compare m-fold">'), at('<section class="section faq"'));
-  assert.match(box, /<h3>What this costs elsewhere<\/h3>\s*<p class="compare-lede">Real companies and the prices they publish\. Click a name to check it yourself\.<\/p>/);
+  assert.match(box, /<h3>What this costs elsewhere<\/h3>\s*<div class="cost-sum">/, 'no "click a name" line: the names sit inside the breakdown now');
+  assert.doesNotMatch(home, /compare-lede|Click a name to check it yourself/);
   assert.match(box, /<details class="cost-more">\s*<summary>See the breakdown<\/summary>\s*<div class="table-wrap">/);
   assert.match(box, /<thead><tr><th scope="col">What you need<\/th><th scope="col">Lowest published price<\/th><th scope="col">With us<\/th><\/tr><\/thead>/);
   const body = /<tbody>([\s\S]*?)<\/tbody>/.exec(box)[1];
@@ -355,7 +356,7 @@ test('the cost table runs one time, then every month, then the cheapest of each 
 test('the cost summary sits beside the price card on wide screens, the breakdown and the rest below', () => {
   const box = home.slice(at('<div class="compare m-fold">'), at('<details class="cost-more">'));
   assert.match(box, /^<div class="compare m-fold">\s*<div class="compare-top">\s*<h3>What this costs elsewhere<\/h3>[\s\S]*<div class="cost-sum">[\s\S]*<\/div>\s*<\/div>\s*$/);
-  assert.match(css, /@media \(min-width: 901px\) \{\s*\.price-grid \{ grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\);[^}]*\}\s*\.price-grid > \.price-card \{ grid-column: 1; grid-row: 1; \}\s*\.price-grid > \.compare \{ display: contents; \}/);
+  assert.match(css, /@media \(min-width: 901px\) \{\s*\.price-grid \{ grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\);[^}]*\}\s*\.price-grid > \.price-card \{ grid-column: 1; grid-row: 1; align-self: stretch; \}\s*\.price-grid > \.compare \{ display: contents; \}/);
   assert.match(css, /\.price-grid > \.compare > \.compare-top \{ grid-column: 2; grid-row: 1;/);
 });
 
