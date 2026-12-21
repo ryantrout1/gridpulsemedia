@@ -322,6 +322,7 @@ test('the cost table runs one time, then every month, then the cheapest of each 
   assert.ok(body.indexOf('Every month') > body.indexOf(ONE_TIME.at(-1)[0]) && body.indexOf('Every month') < body.indexOf(EVERY_MONTH[0][0]));
   const want = [...ONE_TIME, ...EVERY_MONTH];
   const lows = [];
+  const mids = [];
   want.forEach(([need, withUs, vendors], i) => {
     const [, total, name, who, us] = rows[i];
     assert.equal(total, undefined, need);
@@ -338,6 +339,7 @@ test('the cost table runs one time, then every month, then the cheapest of each 
       if (!monthly || !first) assert.equal(m[2], undefined, `${need}: ${m[4]} carries no price to add up`);
     }
     if (monthly) lows.push(Math.min(...items.filter((m) => m[2]).map((m) => Number(m[2]))));
+    if (monthly) { const p = items.filter((m) => m[2]).map((m) => Number(m[2])).sort((a, b) => a - b); mids.push(p[Math.floor(p.length / 2)]); }
   });
   const sum = lows.reduce((a, b) => a + b, 0);
   const [, total, name, who, us] = rows[7];
@@ -345,8 +347,12 @@ test('the cost table runs one time, then every month, then the cheapest of each 
   assert.equal(name, 'Cheapest of each, added up');
   assert.equal(who, `At least $${(Math.floor(sum / 50) * 50).toLocaleString('en-US')} a month from five companies, plus building the website`);
   assert.equal(us, '$999 a month, one plan');
-  const lowSum = `$${(Math.floor(sum / 50) * 50).toLocaleString('en-US')}+ a month`;
-  assert.ok(box.includes(`<span class="cost-k">Piece by piece</span><b>${lowSum}</b>`), 'the summary card shows the same total as the table');
+  // Ryan, Dec 21 2026: show a range, the cheapest of each up to the middle company of each row, not just the floor.
+  const r50 = (n) => (Math.floor(n / 50) * 50).toLocaleString('en-US');
+  const midSum = mids.reduce((a, b) => a + b, 0);
+  const range = `$${r50(sum)} to $${r50(midSum)}+ a month`;
+  assert.ok(box.includes(`<span class="cost-k">Piece by piece</span><b>${range}</b>`), 'the summary card shows the range worked out from the table: ' + range);
+  assert.ok(box.includes('<span>From the cheapest to the middle company for each piece, five pieces.</span>'));
   assert.ok(box.indexOf('class="cost-sum"') < box.indexOf('class="cost-more"'), 'the summary comes before the breakdown');
   const top = box.slice(box.indexOf('<div class="compare-top">'), box.indexOf('<details class="cost-more">'));
   assert.ok(top.indexOf('class="cost-sum"') < top.indexOf('class="compare-note"') && top.indexOf('class="compare-note"') < top.indexOf('class="diy-check"'), 'beside the price card: summary, the checked date, then check it yourself (Ryan, Dec 21 2026)');
