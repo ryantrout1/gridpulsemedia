@@ -309,7 +309,7 @@ const EVERY_MONTH = [
 const dollars = (s) => Number(s.replace(/,/g, ''));
 
 test('the cost table runs one time, then every month, then the cheapest of each added up, each row with real companies', () => {
-  const box = home.slice(at('<div class="compare m-fold">'), at('<div class="diy-check"'));
+  const box = home.slice(at('<div class="compare m-fold">'), at('<section class="section faq"'));
   assert.match(box, /<h3>What this costs elsewhere<\/h3>\s*<p class="compare-lede">Real companies and the prices they publish\. Click a name to check it yourself\.<\/p>/);
   assert.match(box, /<details class="cost-more">\s*<summary>See the breakdown<\/summary>\s*<div class="table-wrap">/);
   assert.match(box, /<thead><tr><th scope="col">What you need<\/th><th scope="col">Lowest published price<\/th><th scope="col">With us<\/th><\/tr><\/thead>/);
@@ -347,6 +347,8 @@ test('the cost table runs one time, then every month, then the cheapest of each 
   const lowSum = `$${(Math.floor(sum / 50) * 50).toLocaleString('en-US')}+ a month`;
   assert.ok(box.includes(`<span class="cost-k">Piece by piece</span><b>${lowSum}</b>`), 'the summary card shows the same total as the table');
   assert.ok(box.indexOf('class="cost-sum"') < box.indexOf('class="cost-more"'), 'the summary comes before the breakdown');
+  const top = box.slice(box.indexOf('<div class="compare-top">'), box.indexOf('<details class="cost-more">'));
+  assert.ok(top.indexOf('class="cost-sum"') < top.indexOf('class="compare-note"') && top.indexOf('class="compare-note"') < top.indexOf('class="diy-check"'), 'beside the price card: summary, the checked date, then check it yourself (Ryan, Dec 21 2026)');
 });
 
 // Ryan, Dec 21 2026: with the AI card gone, the cost summary fills the space beside the price card on wide screens.
@@ -358,7 +360,7 @@ test('the cost summary sits beside the price card on wide screens, the breakdown
 });
 
 test('then one company that bundles it, then Grid Pulse Media, then where the prices come from', () => {
-  const box = home.slice(at('<div class="compare m-fold">'), at('<div class="diy-check"'));
+  const box = home.slice(at('<div class="compare m-fold">'), at('<section class="section faq"'));
   assert.ok(box.indexOf('Or one company that bundles it') > box.indexOf('</table>'));
   const more = box.slice(box.indexOf('<details class="cost-more">'), box.lastIndexOf('</details>'));
   assert.ok(more.includes('<div class="bundles">'), 'the bundle companies show only inside See the breakdown (Ryan, Dec 21 2026)');
