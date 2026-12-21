@@ -391,6 +391,8 @@ test('early numbers sit between the channels row and See where you stand, three 
   }
   for (const r of rows) assert.match(r[4], /^[A-Z][a-z]{2} \d{1,2} to [A-Z][a-z]{2} \d{1,2}, then [A-Z][a-z]{2} \d{1,2} to [A-Z][a-z]{2} \d{1,2}, 2026$/);
   assert.match(text(sec), /checked December 9, 2026/i);
+  assert.match(sec, /<h2 id="early-title">More people finding our clients<\/h2>/, 'Ryan, Dec 21 2026: no "early", it read as a new company');
+  assert.doesNotMatch(text(sec), /\bearly\b|come next/i);
   assert.doesNotMatch(sec, /Casa|Leyva|Heaven Sent|Buckeye Premier|Precision|Cardinal Oak/i, 'no client names');
   assert.match(css, /\.early-rows \{[^}]*display: grid/);
 });
