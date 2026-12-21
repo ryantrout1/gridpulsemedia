@@ -507,7 +507,7 @@ p { margin: 0; }
 @media (max-width: 420px) { .see-sample .cr-tiles { grid-template-columns: minmax(0, 1fr); } }
 
 /* Pricing */
-.pricing { padding-top: 0; }
+.pricing { padding-top: clamp(56px, 8vw, 96px); }
 .price-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
