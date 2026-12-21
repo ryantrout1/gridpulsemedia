@@ -445,7 +445,23 @@ test('designs band: one row of the twelve, each once (plus one hidden copy for t
   for (let i = 1; i < shown.length; i++) assert.notEqual(slug(shown[i]).split('-')[0], slug(shown[i - 1]).split('-')[0], 'neighbors are different businesses');
   assert.ok(!/href="https?:/.test(band));
   assert.match(css, /\.work-card \{ width: 440px;/, '12 cards at 440px are wider than any common screen, so none repeats in view');
-  assert.match(home, /el\.addEventListener\('pointerdown'/, 'mouse drag');
+  assert.match(home, /row\.addEventListener\('pointerdown'/, 'mouse drag');
+});
+
+// Ryan, Dec 21 2026: the designs band shows a 01 / 12 counter and moves one card about every 4 seconds; it holds for
+// the mouse, a finger or the keyboard, stops for reduced motion, and the arrows step one card.
+test('the designs band counts 01 / 12, steps one card every 4 seconds, and holds when someone is looking', () => {
+  const band = home.slice(at('<section class="work"'), home.indexOf('</section>', at('<section class="work"')));
+  assert.match(band, /<div class="work-ctrl"><p class="work-count" aria-live="off"><span>01<\/span> \/ 12<\/p><button type="button" class="work-step" data-step="-1"/);
+  assert.match(home, /var pad = function \(n\) \{ return \(n < 10 \? '0' : ''\) \+ n; \};/);
+  assert.match(home, /count\.firstChild\.textContent = pad\(at % total \+ 1\);/, 'the counter follows the card in front');
+  assert.match(home, /if \(paused \|\| performance\.now\(\) < held \|\| document\.hidden\) return;[\s\S]*?go\(at \+ 1, true\);\s*\}, 4000\);/, 'one card every 4 seconds unless held');
+  assert.match(home, /\['mouseenter', 'focusin', 'touchstart', 'wheel'\]\.forEach/, 'held for mouse, keyboard and touch');
+  assert.match(home, /var total = cards\.length, at = 0, step = 0, paused = still,/, 'never moves for reduced motion');
+  assert.match(home, /go\(at \+ Number\(b\.getAttribute\('data-step'\)\), true\)/, 'arrows step one card');
+  assert.match(home, /count\.setAttribute\('aria-live', 'polite'\)/, 'a step someone asked for is read out; the automatic ones are not');
+  assert.doesNotMatch(home, /s\.pos \+= s\.dir/, 'no endless drift left');
+  assert.match(css, /\.work-count \{[^}]*font-variant-numeric: tabular-nums;/);
 });
 
 test('phone first: nothing pinned on phones, long parts fold, the check stays one tap away', () => {
