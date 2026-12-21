@@ -1103,6 +1103,8 @@ p a, li a, dd a { overflow-wrap: anywhere; }
 .work-pause:hover { background: var(--ink); color: var(--on-dark); }
 .work-pause[hidden] { display: none; }
 .work-ctrl { display: flex; gap: 10px; align-items: center; }
+.work-count { margin: 0 8px 0 0; font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; color: var(--muted); }
+.work-count span { color: var(--ink); font-size: 24px; }
 .work-step { min-width: 44px; min-height: 44px; padding: 0; font: inherit; font-size: 20px; line-height: 1; color: var(--ink); background: transparent; border: 1.5px solid var(--ink); border-radius: 999px; cursor: pointer; }
 .work-step:hover { background: var(--ink); color: var(--on-dark); }
 
