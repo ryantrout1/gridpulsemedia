@@ -29,7 +29,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
+<header class="site-header glass">
   <div class="wrap bar">
     <a class="brand" href="/">
       <svg viewBox="160 168 680 680" aria-hidden="true"><rect x="205" y="220" width="275" height="260" rx="40" fill="#294634"/><rect x="512" y="220" width="270" height="260" rx="40" fill="#294634"/><rect x="205" y="543" width="275" height="254" rx="40" fill="#294634"/><rect x="512" y="543" width="270" height="254" rx="40" fill="#294634"/><path d="M205 512H340L372 462L430 622L496 365L560 604L634 468L662 512H793" fill="none" stroke="#F6F2EA" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/><path d="M205 512H340L372 462L430 622L496 365L560 604L634 468L662 512H793" fill="none" stroke="#BB5A23" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -664,6 +664,33 @@ Start with a short summary: the typical monthly price for the full bundle from o
     var set = function () { bar.classList.toggle('is-on', !heroOn && !bookOn); };
     new IntersectionObserver(function (es) { heroOn = es[0].isIntersecting; set(); }).observe(hero);
     if (book) new IntersectionObserver(function (es) { bookOn = es[0].isIntersecting; set(); }).observe(book);
+  }
+
+  // Glass menu (Dec 23 2026): it floats over the page, turns light over light sections, and on phones the
+  // page links tuck away while you scroll down and come back when you scroll up.
+  var top = document.querySelector('.site-header.glass');
+  if (top) {
+    var light = function (el) {
+      var t = el.querySelector('h1, h2, p, a'); if (!t) return true;
+      var c = getComputedStyle(t).color.match(/[\d.]+/g).map(Number);
+      return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) < 128;
+    };
+    var parts = [].map.call(document.querySelectorAll('main > section, .site-footer'), function (el) { return { el: el, light: light(el) }; });
+    var last = window.scrollY, queued = false;
+    var look = function () {
+      queued = false;
+      var y = window.scrollY, r = top.getBoundingClientRect(), mid = r.top + r.height / 2;
+      for (var i = 0; i < parts.length; i++) {
+        var b = parts[i].el.getBoundingClientRect();
+        if (b.top <= mid && b.bottom > mid) { top.classList.toggle('on-light', parts[i].light); break; }
+      }
+      if (y < 80 || y < last - 6) top.classList.remove('is-tucked');
+      else if (y > last + 6) top.classList.add('is-tucked');
+      if (Math.abs(y - last) > 6) last = y;
+    };
+    window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(look); } }, { passive: true });
+    window.addEventListener('resize', look);
+    look();
   }
 
   // Designs band (Ryan, Dec 21 2026): one card at a time, about every 4 seconds, with a 01 / 12 counter.

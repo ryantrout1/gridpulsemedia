@@ -535,3 +535,14 @@ test('the channel row shows one renter\'s path to a tour, labeled a sample, each
 });
 
 
+
+test('the menu and the phone check bar are glass on the home page only, stay readable, and go solid when asked', () => {
+  assert.match(home, /<header class="site-header glass">/);
+  for (const f of ['check/index.html', 'start/index.html', 'designs/index.html', 'scripts/build-guides.mjs']) {
+    assert.doesNotMatch(readFileSync(f, 'utf8'), /site-header glass/, f);
+  }
+  assert.match(css, /\.site-header\.glass \{[^}]*rgba\(15, 42, 31, 0\.68\)[^}]*backdrop-filter: blur/);
+  assert.match(css, /\.site-header\.glass\.on-light \{[^}]*color: var\(--ink\)/);
+  assert.match(css, /prefers-reduced-transparency: reduce\) \{\s*\.site-header\.glass \{ background: var\(--deep\)/);
+  assert.match(css, /\.glass\.is-tucked:not\(:focus-within\) \.bar/);
+});
