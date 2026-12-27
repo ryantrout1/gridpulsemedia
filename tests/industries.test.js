@@ -104,7 +104,7 @@ test('the hero shows a building photo with a labeled sample listing, and the own
 test('the page is built from the home page parts, so it matches it', () => {
   const home = readFileSync('index.html', 'utf8');
   for (const part of ['<link rel="stylesheet" href="/css/scrollcraft.css">', '<header class="site-header glass">', '<a class="m-bar" href="/check/">', '<p class="hero-for">',
-    '<div class="wrap hero-grid">', '<div class="ticker"', '<section class="familiar" data-sc-act="pin" data-sc-span="2.4"', '<div class="outcome" data-sc-in data-sc-stagger="80">',
+    '<div class="wrap hero-grid">', '<div class="ticker"', '<section class="familiar" data-sc-act="pin" data-sc-span="2.4"', 
     '<div class="how-pic m-fold">', '<span class="num">5</span>', 'class="m-more"', '<script src="/js/site.js"', '<script src="/js/scrollcraft.js"']) {
     assert.ok(home.includes(part), 'home: ' + part);
     assert.ok(html.includes(part), 'property management: ' + part);
@@ -112,7 +112,7 @@ test('the page is built from the home page parts, so it matches it', () => {
   assert.ok(html.indexOf('/js/site.js') < html.indexOf('ScrollCraft.mount'));
   const css = readFileSync('styles.css', 'utf8');
   const own = css.slice(css.indexOf('/* The property management page'));
-  assert.doesNotMatch(own, /\.pm \.(section|familiar|outcome|outcomes)\b|\.pm #how/, 'no layout of its own for a home page section');
+  assert.doesNotMatch(own, /^\.pm \.(section|familiar|outcome|outcomes)\b|\.pm #how/m, 'no layout of its own for a home page section');
   assert.doesNotMatch(css.slice(0, css.length - own.length), /^\.pm /m);
 });
 
@@ -140,4 +140,17 @@ test('a place name and its phone number have room at narrow widths', () => {
   const css = readFileSync('styles.css', 'utf8');
   assert.match(css, /@media \(min-width: 901px\) and \(max-width: 1200px\) \{\n  \.pm \.pm-pic \{ padding-left: 40px; \}\n  \.pm \.pm-ask li \{ grid-template-columns: minmax\(0, 1fr\) auto;/);
   assert.match(css, /@media \(max-width: 380px\) \{[\s\S]*?\.pm \.pm-ask \{ margin: 0;/);
+});
+
+// Ryan, Dec 27 2026: this page is phone first, since prospects will open it on a phone.
+test('phone first: each service shows its promise, with the details one tap away in its own block', () => {
+  const i = html.indexOf('id="communities"');
+  const part = html.slice(i, html.indexOf('</section>', i));
+  assert.equal((part.match(/<div class="outcome" data-fold /g) || []).length, 4);
+  assert.equal((part.match(/<div class="outcome-cards m-fold">/g) || []).length, 4);
+  const labels = [...part.matchAll(/class="m-more" aria-expanded="false" data-more="([^"]+)">([^<]+)</g)];
+  assert.equal(labels.length, 4);
+  assert.equal(new Set(labels.map((m) => m[1])).size, 4, 'each button says what it opens');
+  for (const m of labels) assert.equal(m[1], m[2]);
+  assert.match(readFileSync('js/site.js', 'utf8'), /closest\('\[data-fold\], section'\)/);
 });

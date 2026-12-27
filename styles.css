@@ -1478,6 +1478,11 @@ html:has(.site-header.glass) { scroll-padding-top: 104px; }
   .pm .pm-ask li i { grid-column: 2; }
   .pm .pm-ask li b { grid-row: span 2; align-self: center; }
 }
+@media (max-width: 900px) {
+  .pm .outcomes-list { gap: 20px; }
+  .pm .outcome > .m-more { margin-top: 0; justify-self: start; }
+  .pm .outcomes .outcome.m-open .m-fold { display: grid; }
+}
 @media (max-width: 380px) {
   .pm .hero h1 { font-size: 8.4vw; }
   .pm .pm-ask { margin: 0; padding: 18px 14px 14px; }

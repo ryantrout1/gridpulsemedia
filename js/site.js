@@ -24,11 +24,11 @@
     document.querySelectorAll('[data-sc-parallax]').forEach(function (el) { el.removeAttribute('data-sc-parallax'); });
   }
 
-  // See more: each long part folds on phones and opens with one tap.
+  // See more: each long part folds on phones and opens with one tap: its own block when marked data-fold, else its section.
   document.querySelectorAll('.m-more').forEach(function (btn) {
     var label = btn.getAttribute('data-more');
     btn.addEventListener('click', function () {
-      var sec = btn.closest('section'); var open = !sec.classList.contains('m-open');
+      var sec = btn.closest('[data-fold], section'); var open = !sec.classList.contains('m-open');
       sec.classList.toggle('m-open', open);
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       btn.textContent = open ? 'Show less' : label;
