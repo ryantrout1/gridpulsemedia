@@ -78,7 +78,7 @@ test('every agreed item is on the page', () => {
   const items = [
     "each community's google listing", 'apple maps', 'ai answers', 'a page of its own', 'floor plans', 'pet policy',
     'tour link', 'every review answered', 'after move-in', 'work order', 'renewal', 'check-in', 'facebook and instagram',
-    'fair housing', 'chat', 'text back', "firm's site", 'owners looking for a manager', 'linkedin', '90-day plan',
+    'fair housing', 'chat', 'text back', 'missed calls, handled by text', 'tour link sent', 'complete request', 'water leak', 'on-call person', 'can step in', "firm's site", 'owners looking for a manager', 'linkedin', '90-day plan',
     'weekly note for each community', 'every 90 days', 'we own apartment',
   ];
   for (const i of items) assert.ok(t.includes(i), i);
