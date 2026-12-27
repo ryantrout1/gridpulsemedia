@@ -87,7 +87,7 @@ Search and filters on `/guides/`: a search box, time chips ("up to" 15 minutes, 
 
 ## Industry pages (hidden)
 
-`industries/property-management/index.html` is a hand-written page Ryan sends by link to property management firms, as everything Grid Pulse Media does for them. It is hidden on purpose: it carries `noindex`, the build never adds it to `sitemap.xml`, and nothing on the site links to it. It shows no Grid Pulse Media price. Keep it that way: `tests/industries.test.js` fails if the sitemap or any other file links to the industries folder, if a price of ours appears, or if an agreed item drops off. It uses the home page's sections, styles and script (`js/site.js`, shared by both pages), so a change to one shows on both; only the headline lines, the phone number card and the owners photo have styles of their own (`.pm`).
+`industries/property-management/index.html` is a hand-written page Ryan sends by link to property management firms, as everything Grid Pulse Media does for them. It is hidden on purpose: it carries `noindex`, the build never adds it to `sitemap.xml`, and nothing on the site links to it. It shows no Grid Pulse Media price. Keep it that way: `tests/industries.test.js` fails if the sitemap or any other file links to the industries folder, if a price of ours appears, or if an agreed item drops off. It uses the home page's sections, styles and script (`js/site.js`, shared by both pages), so a change to one shows on both; only the headline lines, the phone number card, the worries and the owners photo have styles of their own (`.pm`).
 
 ## The services page
 

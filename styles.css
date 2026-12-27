@@ -1439,9 +1439,14 @@ html:has(.site-header.glass) { scroll-padding-top: 104px; }
 /* The property management page (body.pm). It uses the home page's hero, sections, steps, glass and script as they are, so it
    changes with the home page (Ryan, Dec 27 2026). Only what the home page does not have is here: three headline lines, the
    phone number card and the owners photo. Anything on a light card in the dark hero sets its own text color. */
-.pm .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.pm .hero h1 { font-size: clamp(38px, 4.7vw, 70px); line-height: 1; }
-.pm .hero h1 span { display: block; }
+/* Nothing on this page waits to appear: a card that fades in late reads as an empty box */
+.pm .inc-card.inc-card.inc-card { opacity: 1; animation: none; }
+.pm h2, .pm h3 { text-wrap: balance; }
+.pm p, .pm li { text-wrap: pretty; }
+.pm .hero .hero-grid { max-width: 1180px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 4.5vw, 64px); }
+.pm .hero h1 { font-size: clamp(38px, 4.4vw, 58px); line-height: 1.02; }
+.pm .hero h1 span { display: block; white-space: nowrap; }
+.pm .hero .hero-fine { text-wrap: balance; }
 .pm .hero .lede { max-width: 32em; }
 .pm .pm-pic { position: relative; padding: 168px 0 0 72px; }
 .pm .pm-pic::before { content: ""; position: absolute; inset: 12% -6% -10% 8%; background: radial-gradient(closest-side, rgba(242, 176, 53, 0.35), transparent); filter: blur(20px); }
@@ -1455,19 +1460,30 @@ html:has(.site-header.glass) { scroll-padding-top: 104px; }
 .pm .pm-ask li i { font-style: normal; font-size: 14px; font-weight: 700; text-align: right; color: var(--warn); }
 .pm .pm-ask .is-right i { color: var(--good); }
 .pm .pm-ask p { border-top: 2px solid var(--ink); padding-top: 12px; font-weight: 700; font-size: 17px; }
+/* The worries sit still, all three in view: the home page's one-at-a-time scene left a screen of empty green here (Ryan, Dec 27 2026) */
+.pm .pm-fam { padding: clamp(48px, 6vw, 80px) 0; }
+.pm .pm-fam h2 { padding-top: 0; margin-bottom: clamp(24px, 3vw, 36px); }
+.pm .pm-worries { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3.5vw, 48px); }
+.pm .pm-worries li { border-top: 2px solid var(--cta); padding-top: 20px; font-family: var(--display); font-weight: 600; font-size: clamp(21px, 1.9vw, 25px); line-height: 1.25; letter-spacing: -0.01em; }
+.pm .pm-worries span { color: #9DB8AB; }
+.pm .outcomes { margin-top: 0; }
+.pm .outcomes-list { gap: 28px; }
 .pm .pm-owners { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
 .pm .pm-owners .pm-owners-pic { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 28px; }
 .pm .pm-owners .inc-card:first-of-type { grid-column: auto; background: none; padding: 0; gap: 14px; }
 .pm .owners { padding-top: 0; }
 .pm .book .cta-row { justify-content: center; }
+.pm .book h2 .nowrap { display: block; }
 @media (max-width: 900px) {
-  .pm .hero-grid, .pm .pm-owners { grid-template-columns: minmax(0, 1fr); }
+  .pm .hero .hero-grid, .pm .pm-owners, .pm .pm-worries { grid-template-columns: minmax(0, 1fr); }
+  .pm .pm-worries li { font-size: 22px; padding-top: 16px; }
   .pm .hero h1 { font-size: clamp(29px, 9.2vw, 60px); }
 }
 @media (max-width: 560px) {
   .pm .pm-pic { padding: 150px 0 0; }
   .pm .pm-pic img { inset: 0 0 auto 0; height: 210px; }
   .pm .pm-ask { margin: 0 10px; padding: 20px 18px 16px; }
+  .pm .book h2 { font-size: 7.6vw; }
   .pm .pm-ask li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; }
   .pm .pm-ask li i { grid-column: 2; }
   .pm .pm-ask li b { grid-row: span 2; align-self: center; }
@@ -1480,6 +1496,10 @@ html:has(.site-header.glass) { scroll-padding-top: 104px; }
 }
 @media (max-width: 900px) {
   .pm .outcomes-list { gap: 20px; }
+  .pm .hero .cta-row { flex-wrap: nowrap; align-items: center; gap: 18px; }
+  .pm .hero .cta-row .btn { font-size: 17px; white-space: nowrap; }
+  .pm .hero .cta-row .btn:first-child { padding-inline: 22px; }
+  .pm .hero .cta-row .btn-line { display: inline-flex; align-items: center; }
   .pm .outcome > .m-more { margin-top: 0; justify-self: start; }
   .pm .outcomes .outcome.m-open .m-fold { display: grid; }
 }

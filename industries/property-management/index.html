@@ -81,28 +81,25 @@
   </div>
 </section>
 
-<section class="familiar" data-sc-act="pin" data-sc-span="2.4" aria-labelledby="familiar-title">
-  <div class="fam-stage" data-sc-stage>
-    <div class="wrap fam-grid">
-      <h2 id="familiar-title">Sound familiar?</h2>
-      <div class="fam-lines">
-        <p data-sc-cue="0 0.36 0 0.08">Google has one phone number, ChatGPT gives another and the rental sites show a third. <span>The renter calls a wrong one and moves on.</span></p>
-        <p data-sc-cue="0.32 0.68 0.08 0.08">Old photos, last year's hours, and one bad review that has sat at the top for months. <span>Nobody on site has time to fix it.</span></p>
-        <p data-sc-cue="0.64 1 0.08 0.04">An owner is looking for a new manager and sees you next to the big operators. <span>Your website doesn't show how well you run a property.</span></p>
-      </div>
-      <div class="fam-ticks" aria-hidden="true"><i style="--a:0;--b:0.36"></i><i style="--a:0.32;--b:0.68"></i><i style="--a:0.64;--b:1"></i></div>
-    </div>
+<section class="familiar pm-fam" aria-labelledby="familiar-title">
+  <div class="wrap">
+    <h2 id="familiar-title">Sound familiar?</h2>
+    <ul class="pm-worries">
+      <li>Google has one phone number, ChatGPT gives another and the rental sites show a third. <span>The renter calls a wrong one and moves on.</span></li>
+      <li>Old photos, last year's hours, and one bad review that has sat at the top for months. <span>Nobody on site has time to fix it.</span></li>
+      <li>An owner is looking for a new manager and sees you next to the big operators. <span>Your website doesn't show how well you run a property.</span></li>
+    </ul>
   </div>
 </section>
 
 <section class="section outcomes" id="communities" aria-labelledby="communities-title">
   <div class="wrap">
-    <div class="section-head" data-sc-in data-sc-stagger="70">
+    <div class="section-head">
       <h2 id="communities-title">For every community you manage</h2>
       <p>Each community gets its own listing, its own page, its own reviews and its own voice, inside your firm's look.</p>
     </div>
     <div class="outcomes-list">
-      <div class="outcome" data-fold data-sc-in data-sc-stagger="80">
+      <div class="outcome" data-fold>
         <div class="outcome-copy">
           <span class="eyebrow">Renters can't reach you</span>
           <h3>Found on Google and in AI answers</h3>
@@ -122,7 +119,7 @@
         </div>
         <button type="button" class="m-more" aria-expanded="false" data-more="See what gets you found">See what gets you found</button>
       </div>
-      <div class="outcome" data-fold data-sc-in data-sc-stagger="80">
+      <div class="outcome" data-fold>
         <div class="outcome-copy">
           <span class="eyebrow">One bad review on top</span>
           <h3>Reviews that help you lease</h3>
@@ -148,7 +145,7 @@
         </div>
         <button type="button" class="m-more" aria-expanded="false" data-more="See how reviews work">See how reviews work</button>
       </div>
-      <div class="outcome" data-fold data-sc-in data-sc-stagger="80">
+      <div class="outcome" data-fold>
         <div class="outcome-copy">
           <span class="eyebrow">No time to post</span>
           <h3>Posts and answers, done for you</h3>
@@ -174,7 +171,7 @@
         </div>
         <button type="button" class="m-more" aria-expanded="false" data-more="See posts and answers">See posts and answers</button>
       </div>
-      <div class="outcome" data-fold data-sc-in data-sc-stagger="80">
+      <div class="outcome" data-fold>
         <div class="outcome-copy">
           <span class="eyebrow">Nobody picked up</span>
           <h3>Missed calls, handled by text</h3>
@@ -206,7 +203,7 @@
 
 <section class="section" id="firm" aria-labelledby="firm-title">
   <div class="wrap">
-    <div class="section-head" data-sc-in data-sc-stagger="70">
+    <div class="section-head">
       <h2 id="firm-title">For your firm</h2>
       <p>Your firm wins owners the same way each community wins renters: by being easy to find and easy to trust.</p>
     </div>
@@ -254,7 +251,7 @@
 
 <section class="section" id="how" aria-labelledby="how-title">
   <div class="wrap">
-    <div class="section-head" data-sc-in data-sc-stagger="70">
+    <div class="section-head">
       <h2 id="how-title">How it works</h2>
       <p>Tell us about your firm. We bring designs to our first call, build it with you, then it runs.</p>
     </div>
@@ -445,8 +442,6 @@
 </footer>
 
 <script src="/js/site.js" onerror="document.documentElement.classList.remove('js')"></script>
-<script src="/js/scrollcraft.js" onerror="document.documentElement.classList.add('sc-off')"></script>
-<script>try { ScrollCraft.mount(document.body); } catch (e) { document.documentElement.classList.add('sc-off'); }</script>
 
 </body>
 </html>
