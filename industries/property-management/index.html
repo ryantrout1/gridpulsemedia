@@ -19,14 +19,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500..800&amp;family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/scrollcraft.css">
 <link rel="stylesheet" href="/styles.css">
+<script>document.documentElement.className = 'js';</script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="pm">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
+<header class="site-header glass">
   <div class="wrap bar">
     <a class="brand" href="/">
       <svg viewBox="160 168 680 680" aria-hidden="true"><rect x="205" y="220" width="275" height="260" rx="40" fill="#294634"/><rect x="512" y="220" width="270" height="260" rx="40" fill="#294634"/><rect x="205" y="543" width="275" height="254" rx="40" fill="#294634"/><rect x="512" y="543" width="270" height="254" rx="40" fill="#294634"/><path d="M205 512H340L372 462L430 622L496 365L560 604L634 468L662 512H793" fill="none" stroke="#F6F2EA" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/><path d="M205 512H340L372 462L430 622L496 365L560 604L634 468L662 512H793" fill="none" stroke="#BB5A23" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -40,19 +42,21 @@
   </div>
 </header>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F9A03F"/><stop offset=".45" stop-color="#DD2A7B"/><stop offset="1" stop-color="#7B3FE4"/></linearGradient></defs></svg>
 <main id="main">
+<a class="m-bar" href="/check/">Free online check <span>About two minutes</span></a>
 
 <section class="hero" aria-label="What we do for property management firms">
-  <div class="wrap">
-    <div class="hero-grid">
+  <div class="wrap hero-grid">
     <div class="hero-copy">
+      <p class="hero-for">Done-for-you marketing for property managers</p>
       <h1><span>Fuller communities.</span> <span>Better reviews.</span> <span>More doors.</span></h1>
       <p class="lede">Before a renter ever calls, they look you up on Google, ask ChatGPT and read the rental sites. We run all of that for every community you manage, and for your firm, so your team can run the properties.</p>
       <div class="cta-row"><a class="btn" href="/check/">Run your free check</a><a class="btn btn-line" href="/start/">Get started</a></div>
-      <p class="pm-fine">The check looks at one community the way a renter would. It takes about two minutes.</p>
+      <p class="hero-fine">The check looks at one community the way a renter would. It takes about two minutes.</p>
     </div>
     <div class="pm-pic" role="img" aria-label="Sample: a made-up community, Cedar Park Apartments. A renter looks for its phone number in five places. Google Maps has the right one. ChatGPT, Claude and Apartments.com each give a different one, and its own page shows none.">
-      <img src="https://images.unsplash.com/photo-1579632652768-6cb9dcf85912?auto=format&fit=crop&w=1100&q=60" alt="" width="1100" height="733" loading="eager">
+      <img src="https://images.unsplash.com/photo-1579632652768-6cb9dcf85912?auto=format&fit=crop&w=1100&q=60" alt="" width="1100" height="733" fetchpriority="high">
       <div class="pm-ask" aria-hidden="true">
         <strong>A renter wants to call Cedar Park Apartments</strong>
         <ul>
@@ -66,40 +70,41 @@
       </div>
       <span class="hp-tag" aria-hidden="true">Sample: a made-up community</span>
     </div>
-    </div>
+  </div>
+  <div class="ticker" role="region" aria-label="What we move for property managers">
+    <ul class="ticker-track">
+      <li>Vacancies <i class="down" aria-hidden="true">&#9660;</i><span class="vh">, down</span></li><li>Tour requests <i class="up" aria-hidden="true">&#9650;</i><span class="vh">, up</span></li><li>Calls <i class="up" aria-hidden="true">&#9650;</i><span class="vh">, up</span></li><li>Reviews <i class="up" aria-hidden="true">&#9650;</i><span class="vh">, up</span></li><li>Days to lease <i class="down" aria-hidden="true">&#9660;</i><span class="vh">, down</span></li><li>Map rank <i class="up" aria-hidden="true">&#9650;</i><span class="vh">, up</span></li><li>Guesswork <i class="down" aria-hidden="true">&#9660;</i><span class="vh">, down</span></li>
+    </ul>
+    <ul class="ticker-track" aria-hidden="true">
+      <li>Vacancies <i class="down">&#9660;</i></li><li>Tour requests <i class="up">&#9650;</i></li><li>Calls <i class="up">&#9650;</i></li><li>Reviews <i class="up">&#9650;</i></li><li>Days to lease <i class="down">&#9660;</i></li><li>Map rank <i class="up">&#9650;</i></li><li>Guesswork <i class="down">&#9660;</i></li>
+    </ul>
   </div>
 </section>
 
-<section class="section familiar" aria-labelledby="familiar-title">
-  <div class="wrap">
-    <h2 id="familiar-title">Sound familiar?</h2>
-    <div class="pm-fam">
-      <div>
-        <h3>Renters can't reach you</h3>
-        <p>Google has one phone number, ChatGPT gives another and the rental sites show a third. The renter calls a wrong one and moves on to the next place.</p>
+<section class="familiar" data-sc-act="pin" data-sc-span="2.4" aria-labelledby="familiar-title">
+  <div class="fam-stage" data-sc-stage>
+    <div class="wrap fam-grid">
+      <h2 id="familiar-title">Sound familiar?</h2>
+      <div class="fam-lines">
+        <p data-sc-cue="0 0.36 0 0.08">Google has one phone number, ChatGPT gives another and the rental sites show a third. <span>The renter calls a wrong one and moves on.</span></p>
+        <p data-sc-cue="0.32 0.68 0.08 0.08">Old photos, last year's hours, and one bad review that has sat at the top for months. <span>Nobody on site has time to fix it.</span></p>
+        <p data-sc-cue="0.64 1 0.08 0.04">An owner is looking for a new manager and sees you next to the big operators. <span>Your website doesn't show how well you run a property.</span></p>
       </div>
-      <div>
-        <h3>Nobody owns the listing</h3>
-        <p>Old photos, last year's hours, and one bad review that has sat at the top for months. Nobody on site has time to fix it.</p>
-      </div>
-      <div>
-        <h3>Owners look you up too</h3>
-        <p>An owner is looking for a new manager. They see you next to the big operators, and your website doesn't show how well you run a property.</p>
-      </div>
+      <div class="fam-ticks" aria-hidden="true"><i style="--a:0;--b:0.36"></i><i style="--a:0.32;--b:0.68"></i><i style="--a:0.64;--b:1"></i></div>
     </div>
   </div>
 </section>
 
 <section class="section outcomes" id="communities" aria-labelledby="communities-title">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" data-sc-in data-sc-stagger="70">
       <h2 id="communities-title">For every community you manage</h2>
       <p>Each community gets its own listing, its own page, its own reviews and its own voice, inside your firm's look.</p>
     </div>
     <div class="outcomes-list">
-      <div class="outcome">
+      <div class="outcome" data-sc-in data-sc-stagger="80">
         <div class="outcome-copy">
-          <span class="eyebrow">Renters searching nearby</span>
+          <span class="eyebrow">Renters can't reach you</span>
           <h3>Found on Google and in AI answers</h3>
           <p>When someone looks for an apartment near one of your communities, on Google, on the map or in an AI answer, that community shows up with the right details.</p>
         </div>
@@ -116,7 +121,7 @@
           </article>
         </div>
       </div>
-      <div class="outcome">
+      <div class="outcome" data-sc-in data-sc-stagger="80">
         <div class="outcome-copy">
           <span class="eyebrow">One bad review on top</span>
           <h3>Reviews that help you lease</h3>
@@ -141,7 +146,7 @@
           </article>
         </div>
       </div>
-      <div class="outcome">
+      <div class="outcome" data-sc-in data-sc-stagger="80">
         <div class="outcome-copy">
           <span class="eyebrow">No time to post</span>
           <h3>Posts and answers, done for you</h3>
@@ -173,7 +178,7 @@
 
 <section class="section" id="firm" aria-labelledby="firm-title">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" data-sc-in data-sc-stagger="70">
       <h2 id="firm-title">For your firm</h2>
       <p>Your firm wins owners the same way each community wins renters: by being easy to find and easy to trust.</p>
     </div>
@@ -204,7 +209,7 @@
 <section class="section owners" aria-labelledby="owners-title">
   <div class="wrap">
     <div class="included-grid pm-owners">
-      <img class="pm-owners-pic" src="https://images.unsplash.com/photo-1741156386380-0236c72eb6f9?auto=format&fit=crop&w=900&q=60" alt="" width="900" height="600" loading="lazy">
+      <img class="pm-owners-pic" src="/images/our-apartments.webp" alt="Our apartment buildings from above" width="848" height="564" loading="lazy">
       <article class="inc-card">
         <h2 id="owners-title">We own apartments too</h2>
         <p>We own apartment property ourselves and hire a manager to run it. So we know what an owner looks at when they pick a firm, and what they ask when a unit sits empty.</p>
@@ -220,47 +225,136 @@
 
 <section class="section" id="how" aria-labelledby="how-title">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" data-sc-in data-sc-stagger="70">
       <h2 id="how-title">How it works</h2>
       <p>Tell us about your firm. We bring designs to our first call, build it with you, then it runs.</p>
     </div>
     <ol class="how-steps">
       <li class="how-step">
-        <div class="pm-step-head"><span class="num">1</span><h3>Tell us about your firm, then one call</h3></div>
         <div class="how-copy">
+          <span class="num">1</span>
+          <h3>Tell us about your firm, then one call</h3>
           <p>Tell us about your firm, your communities and the competitors you watch. Before we talk, we run the free check on your communities and design a few starting points for your site. On the call you see both, and we learn which communities need help first.</p>
           <p class="your-part"><b>Your part:</b> fill in what you can on the Get started form, then one call.</p>
         </div>
+        <div class="how-pic m-fold">
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="site-top">
+                <b>Cedar Park Apartments</b>
+                <span>A sample community page</span>
+                <span class="site-book">Book a tour</span>
+              </div>
+              <div class="site-body">
+                <div class="site-row"><span>Office</span><span>Mon to Sat, 9 to 6</span></div>
+                <div class="site-row"><span>Floor plans</span><span>Studio, 1 and 2 bed</span></div>
+                <div class="site-row"><span>Pets</span><span>Cats and dogs</span></div>
+                <p class="site-match"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg> Matches its Google listing</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </li>
       <li class="how-step">
-        <div class="pm-step-head"><span class="num">2</span><h3>Listings and pages, set up</h3></div>
         <div class="how-copy">
+          <span class="num">2</span>
+          <h3>Listings and pages, set up</h3>
           <p>We write your 90-day plan, take over each community's Google listing and fix it, build a page for every community, and rebuild your firm's site, all in your look.</p>
           <p class="your-part"><b>Your part:</b> read the plan, look it all over and ask for changes before anything goes live.</p>
         </div>
+        <div class="how-pic m-fold">
+          <div class="pic-card plan-card">
+            <span class="eyebrow">Sample plan, January to March</span>
+            <div class="plan-block">
+              <span class="plan-h">What you told us</span>
+              <p class="plan-told">"Fill the studios at Cedar Park, and get more reviews."</p>
+            </div>
+            <div class="plan-block">
+              <span class="plan-h">The numbers we're aiming for</span>
+              <ul class="pic-rows plan-nums">
+                <li><span>Calls a month</span><b>41<i aria-hidden="true">&rarr;</i><span class="sr">to</span>55</b></li>
+                <li><span>Tour requests</span><b>12<i aria-hidden="true">&rarr;</i><span class="sr">to</span>20</b></li>
+                <li><span>Google reviews</span><b>38<i aria-hidden="true">&rarr;</i><span class="sr">to</span>50</b></li>
+              </ul>
+            </div>
+            <div class="plan-block">
+              <span class="plan-h">The big moves</span>
+              <ul class="pic-rows plan-moves">
+                <li><span>One phone number everywhere</span><b>January</b></li>
+                <li><span>A page for each community</span><b>January</b></li>
+                <li><span>Resident event posts</span><b>Every month</b></li>
+              </ul>
+            </div>
+            <span class="plan-approve" aria-hidden="true">Approve plan</span>
+          </div>
+        </div>
       </li>
       <li class="how-step">
-        <div class="pm-step-head"><span class="num">3</span><h3>It runs every week</h3></div>
         <div class="how-copy">
+          <span class="num">3</span>
+          <h3>It runs every week</h3>
           <p>Posts go out, reviews get answers, residents are asked at the right moments, and every listing keeps the same details.</p>
           <p class="your-part"><b>Your part:</b> tell us when something changes, like a new special or an event.</p>
         </div>
+        <div class="how-pic m-fold">
+          <div class="pic-card">
+            <table class="week">
+              <caption>A sample week</caption>
+              <colgroup><col class="c-ch"><col span="7"><col class="c-n"></colgroup>
+              <thead><tr><td></td><th scope="col"><abbr title="Monday">M</abbr></th><th scope="col"><abbr title="Tuesday">T</abbr></th><th scope="col"><abbr title="Wednesday">W</abbr></th><th scope="col"><abbr title="Thursday">T</abbr></th><th scope="col"><abbr title="Friday">F</abbr></th><th scope="col"><abbr title="Saturday">S</abbr></th><th scope="col"><abbr title="Sunday">S</abbr></th><th scope="col" class="c-n-h">Posts</th></tr></thead>
+              <tbody>
+              <tr><th scope="row"><span class="ch"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke="url(#ig)"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg><span class="ch-name">Instagram</span></span></th><td><span class="fmt carousel"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke="currentColor"><rect x="8" y="4" width="12" height="16" rx="2"></rect><path d="M4.5 7v10"></path></svg><span class="sr">Carousel</span></span></td><td><span class="fmt reel"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke="currentColor"><rect x="5" y="3" width="14" height="18" rx="3"></rect><path d="M10.5 9.5l4 2.5-4 2.5z"></path></svg><span class="sr">Reel</span></span></td><td></td><td><span class="fmt reel"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke="currentColor"><rect x="5" y="3" width="14" height="18" rx="3"></rect><path d="M10.5 9.5l4 2.5-4 2.5z"></path></svg><span class="sr">Reel</span></span></td><td><span class="fmt photo"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke="currentColor"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M20 17l-5-5-7 7"></path></svg><span class="sr">Photo</span></span></td><td></td><td></td><td class="count">4</td></tr>
+              <tr><th scope="row"><span class="ch"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke="#1877F2"><circle cx="12" cy="12" r="9"></circle><path d="M13.5 20v-7h2.5M13.5 13H11M13.5 13v-2.5c0-1.2.8-2 2-2h1"></path></svg><span class="ch-name">Facebook</span></span></th><td><span class="fmt carousel"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke="currentColor"><rect x="8" y="4" width="12" height="16" rx="2"></rect><path d="M4.5 7v10"></path></svg><span class="sr">Carousel</span></span></td><td></td><td><span class="fmt photo"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke="currentColor"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M20 17l-5-5-7 7"></path></svg><span class="sr">Photo</span></span></td><td><span class="fmt reel"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke="currentColor"><rect x="5" y="3" width="14" height="18" rx="3"></rect><path d="M10.5 9.5l4 2.5-4 2.5z"></path></svg><span class="sr">Reel</span></span></td><td><span class="fmt photo"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke="currentColor"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M20 17l-5-5-7 7"></path></svg><span class="sr">Photo</span></span></td><td></td><td></td><td class="count">4</td></tr>
+              <tr><th scope="row"><span class="ch"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke="#EA4335"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5" stroke="#4285F4"></circle></svg><span class="ch-name">Google</span></span></th><td></td><td><span class="fmt photo"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke="currentColor"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M20 17l-5-5-7 7"></path></svg><span class="sr">Photo</span></span></td><td></td><td><span class="fmt photo"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke="currentColor"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M20 17l-5-5-7 7"></path></svg><span class="sr">Photo</span></span></td><td></td><td></td><td></td><td class="count">2</td></tr>
+              <tr class="optional"><th scope="row"><span class="ch"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke="#0A66C2"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M8 10.5V17M8 7.3v.1M12 17v-6.5M12 13.2c0-1.6 1.1-2.7 2.5-2.7s2.5 1.1 2.5 2.7V17"></path></svg><span class="ch-name">LinkedIn, for your firm</span></span></th><td></td><td><span class="fmt photo"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke="currentColor"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M20 17l-5-5-7 7"></path></svg><span class="sr">Photo</span></span></td><td></td><td><span class="fmt carousel"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke="currentColor"><rect x="8" y="4" width="12" height="16" rx="2"></rect><path d="M4.5 7v10"></path></svg><span class="sr">Carousel</span></span></td><td></td><td></td><td></td><td class="count">2</td></tr>
+              </tbody>
+            </table>
+            <ul class="week-key">
+              <li><span class="fmt reel"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke="currentColor"><rect x="5" y="3" width="14" height="18" rx="3"></rect><path d="M10.5 9.5l4 2.5-4 2.5z"></path></svg></span> Reel: a short video</li>
+              <li><span class="fmt carousel"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke="currentColor"><rect x="8" y="4" width="12" height="16" rx="2"></rect><path d="M4.5 7v10"></path></svg></span> Carousel: a few slides they swipe</li>
+              <li><span class="fmt photo"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke="currentColor"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M20 17l-5-5-7 7"></path></svg></span> Photo: one picture</li>
+            </ul>
+          </div>
+        </div>
       </li>
       <li class="how-step">
-        <div class="pm-step-head"><span class="num">4</span><h3>You see what it brought in</h3></div>
         <div class="how-copy">
+          <span class="num">4</span>
+          <h3>You see what it brought in</h3>
           <p>Each week, a short note for each community: the calls, directions and website clicks from its Google listing, against the week before.</p>
           <p class="your-part"><b>Your part:</b> read it.</p>
         </div>
+        <div class="how-pic m-fold">
+          <div class="pic-card">
+            <span class="eyebrow">Sample weekly note, one community</span>
+            <ul class="pic-rows note-rows">
+              <li><span>Calls from its Google listing</span><b>14</b><em>up from 9</em></li>
+              <li><span>Directions from its Google listing</span><b>22</b><em>up from 17</em></li>
+              <li><span>Website clicks from its Google listing</span><b>31</b><em>up from 26</em></li>
+            </ul>
+          </div>
+        </div>
       </li>
       <li class="how-step">
-        <div class="pm-step-head"><span class="num">5</span><h3>Every 90 days, we plan again</h3></div>
         <div class="how-copy">
+          <span class="num">5</span>
+          <h3>Every 90 days, we plan again</h3>
           <p>We meet for an hour, drop what isn't working, and plan the next quarter. You approve it before it starts.</p>
           <p class="your-part"><b>Your part:</b> one hour, then approve the next plan.</p>
         </div>
+        <div class="how-pic m-fold">
+          <div class="pic-card">
+            <span class="eyebrow">Sample next quarter</span>
+            <ul class="pic-rows plan-next">
+              <li class="keep"><span>Keep</span><b>Resident event posts</b></li>
+              <li class="drop"><span>Drop</span><b>Monday tip posts, few saves</b></li>
+              <li class="try"><span>Try</span><b>A video tour of each floor plan</b></li>
+            </ul>
+          </div>
+        </div>
       </li>
     </ol>
+    <button type="button" class="m-more" aria-expanded="false" data-more="See a sample of each step">See a sample of each step</button>
   </div>
 </section>
 
@@ -320,6 +414,10 @@
     <div>&copy; 2026 Grid Pulse Media</div>
   </div>
 </footer>
+
+<script src="/js/site.js" onerror="document.documentElement.classList.remove('js')"></script>
+<script src="/js/scrollcraft.js" onerror="document.documentElement.classList.add('sc-off')"></script>
+<script>try { ScrollCraft.mount(document.body); } catch (e) { document.documentElement.classList.add('sc-off'); }</script>
 
 </body>
 </html>

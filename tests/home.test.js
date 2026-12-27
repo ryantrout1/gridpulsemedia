@@ -5,6 +5,8 @@ import { existsSync, readFileSync } from 'node:fs';
 // The home page leads with the outcome (Ryan, Nov 29 2026, Miloe plan claude/gpm-home-outcomes-plan.md).
 const home = readFileSync('index.html', 'utf8');
 const css = readFileSync('styles.css', 'utf8');
+// Card motion, phone folding, the check bar and the glass menu, shared with the property management page (Dec 27 2026).
+const site = readFileSync('js/site.js', 'utf8');
 const text = (html) => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 const at = (needle) => {
   const i = home.indexOf(needle);
@@ -190,7 +192,7 @@ test('What changes: three outcomes, each a worry, the outcome and what changes, 
 });
 
 test('moved cards still rise in, and the outcome rows stack on phones', () => {
-  assert.match(home, /document\.querySelectorAll\('\.included-grid > \.inc-card, \.outcome-cards > \.inc-card'\)/);
+  assert.match(site, /document\.querySelectorAll\('\.included-grid > \.inc-card, \.outcome-cards > \.inc-card'\)/);
   assert.match(css, /\.js \.included-grid > \.inc-card:not\(\.is-in\), \.js \.outcome-cards > \.inc-card:not\(\.is-in\) \{ opacity: 0; \}/);
   assert.match(css, /\.js \.included-grid > \.inc-card\.is-in, \.js \.outcome-cards > \.inc-card\.is-in \{ animation: inc-rise/);
   assert.match(css, /\.js \.included-grid > \.inc-card\.is-in, \.js \.outcome-cards > \.inc-card\.is-in \{ animation: none; \}/);
@@ -486,11 +488,12 @@ test('the designs band counts 01 / 12, steps one card every 4 seconds, and holds
 });
 
 test('phone first: nothing pinned on phones, long parts fold, the check stays one tap away', () => {
-  assert.match(home, /if \(phone\) \{\s*document\.querySelectorAll\('\[data-sc-act\]'\)/);
+  assert.match(site, /if \(phone\) \{\s*document\.querySelectorAll\('\[data-sc-act\]'\)/);
   assert.equal((home.match(/class="m-more"/g) || []).length, 4);
   assert.match(css, /\.js section:not\(\.m-open\) \.m-fold \{ display: none; \}/);
   assert.match(home, /<a class="m-bar" href="\/check\/">Free online check/);
-  assert.ok(home.indexOf('ScrollCraft.mount') > home.indexOf("removeAttribute('data-sc-act')"), 'pins are stripped before the engine mounts');
+  assert.match(site, /removeAttribute\('data-sc-act'\)/);
+  assert.ok(home.indexOf('ScrollCraft.mount') > at('<script src="/js/site.js"'), 'pins are stripped before the engine mounts');
 });
 
 // Ryan, Dec 21 2026: a ticker of what we move for property managers runs under the hero, read once by screen
@@ -536,8 +539,9 @@ test('the channel row shows one renter\'s path to a tour, labeled a sample, each
 
 
 
-test('the menu and the phone check bar are glass on the home page only, stay readable, and go solid when asked', () => {
+test('the menu and the phone check bar are glass on the home and property management pages only, stay readable, and go solid when asked', () => {
   assert.match(home, /<header class="site-header glass">/);
+  assert.match(readFileSync('industries/property-management/index.html', 'utf8'), /<header class="site-header glass">[\s\S]*<a class="m-bar" href="\/check\/">/);
   for (const f of ['check/index.html', 'start/index.html', 'designs/index.html', 'scripts/build-guides.mjs']) {
     assert.doesNotMatch(readFileSync(f, 'utf8'), /site-header glass/, f);
   }

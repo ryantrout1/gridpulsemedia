@@ -94,18 +94,30 @@ test('the hero shows a building photo with a labeled sample listing, and the own
   assert.match(html, /<div class="pm-pic" role="img" aria-label="Sample: a made-up community, Cedar Park Apartments/);
   assert.match(html, /<span class="hp-tag" aria-hidden="true">Sample: a made-up community<\/span>/);
   assert.match(html, /<img src="https:\/\/images\.unsplash\.com\/photo-[^"]+" alt="" width="1100"/);
-  assert.match(html, /<img class="pm-owners-pic" src="https:\/\/images\.unsplash\.com\/photo-/);
+  // The owners photo is our own property, never named on the page, in the file name or in the alt text (Ryan, Dec 27 2026).
+  assert.match(html, /<img class="pm-owners-pic" src="\/images\/our-apartments\.webp" alt="Our apartment buildings from above"/);
+  assert.ok(existsSync('images/our-apartments.webp'));
 });
 
-// Ryan, Dec 18 2026: the hero had no room around it and the steps slid over each other in three columns, because home page
-// styles written later in the file won. The page's own styles come last and set both.
-test('the page keeps its own spacing and one column of steps, whatever the home page does', () => {
+// Ryan, Dec 27 2026: the home page hero went dark on Dec 21 and turned the white card's words white on this page. The page now
+// uses the home page's parts as they are, and a light card inside the dark hero sets its own text color.
+test('the page is built from the home page parts, so it matches it', () => {
+  const home = readFileSync('index.html', 'utf8');
+  for (const part of ['<link rel="stylesheet" href="/css/scrollcraft.css">', '<header class="site-header glass">', '<a class="m-bar" href="/check/">', '<p class="hero-for">',
+    '<div class="wrap hero-grid">', '<div class="ticker"', '<section class="familiar" data-sc-act="pin" data-sc-span="2.4"', '<div class="outcome" data-sc-in data-sc-stagger="80">',
+    '<div class="how-pic m-fold">', '<span class="num">5</span>', 'class="m-more"', '<script src="/js/site.js"', '<script src="/js/scrollcraft.js"']) {
+    assert.ok(home.includes(part), 'home: ' + part);
+    assert.ok(html.includes(part), 'property management: ' + part);
+  }
+  assert.ok(html.indexOf('/js/site.js') < html.indexOf('ScrollCraft.mount'));
   const css = readFileSync('styles.css', 'utf8');
   const own = css.slice(css.indexOf('/* The property management page'));
-  assert.match(own, /\.pm \.hero \{ padding: clamp\(32px/);
-  assert.match(own, /\.pm \.familiar\.section \{[^}]*padding: clamp\(56px/);
-  assert.match(own, /\.pm #how \.how-steps \{ display: flex; flex-direction: column;/);
+  assert.doesNotMatch(own, /\.pm \.(section|familiar|outcome|outcomes)\b|\.pm #how/, 'no layout of its own for a home page section');
   assert.doesNotMatch(css.slice(0, css.length - own.length), /^\.pm /m);
+});
+
+test('the phone number card sets dark text on its white background', () => {
+  assert.match(readFileSync('styles.css', 'utf8'), /\.pm \.pm-ask \{[^}]*background: var\(--surface\); color: var\(--ink\);/);
 });
 
 test('the hero shows a renter getting different phone numbers, all of them made up, and says so to a screen reader', () => {
