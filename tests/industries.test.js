@@ -134,3 +134,10 @@ test('the sample label on the hero shows at every width', () => {
   assert.match(css, /\.pm \.pm-pic \.hp-tag \{ display: block;/);
   assert.doesNotMatch(css, /\.pm \.pm-pic \.hp-tag \{ display: none/);
 });
+
+// Dec 27 2026: "Apartments.com" ran into its phone number near 1024 px and on 320 to 360 px phones.
+test('a place name and its phone number have room at narrow widths', () => {
+  const css = readFileSync('styles.css', 'utf8');
+  assert.match(css, /@media \(min-width: 901px\) and \(max-width: 1200px\) \{\n  \.pm \.pm-pic \{ padding-left: 40px; \}\n  \.pm \.pm-ask li \{ grid-template-columns: minmax\(0, 1fr\) auto;/);
+  assert.match(css, /@media \(max-width: 380px\) \{[\s\S]*?\.pm \.pm-ask \{ margin: 0;/);
+});
