@@ -1375,7 +1375,7 @@ h1, h2 { font-weight: 700; letter-spacing: -0.035em; }
 @media (prefers-reduced-motion: reduce) {
   .hero-shot, .hs-frame { animation: none; }
   .ticker-track { animation: none; }
-  .ticker { overflow-x: auto; }
+  .ticker { overflow-x: auto; scrollbar-width: none; }
 }
 
 /* Pricing (Ryan, Dec 21 2026): the cost summary sits beside the price card on wide screens, where the AI card was. */
