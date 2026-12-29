@@ -747,6 +747,24 @@ p { margin: 0; }
 .guide-sources li { font-size: 16px; line-height: 1.5; margin: 0 0 6px; overflow-wrap: anywhere; }
 .guide-table { max-width: 100%; margin: 0 0 1.4em; }
 .guide-table table { margin: 0; }
+/* SEO, AEO and GEO side by side in the AI answers guide: three small screens, stacked on a phone. */
+.trio { margin: 0 0 1.6em; }
+.trio-row { display: grid; grid-template-columns: 1fr; gap: 28px; }
+.trio-col { display: flex; flex-direction: column; min-width: 0; }
+.guide-body .trio p { margin: 0; font-size: 15px; line-height: 1.45; }
+.guide-body .trio .trio-term { font-family: var(--display); font-size: 34px; font-weight: 800; line-height: 1.1; text-align: center; }
+.guide-body .trio .trio-say { font-size: 17px; font-weight: 700; color: var(--forest); text-align: center; }
+.guide-body .trio .trio-full { font-size: 14px; color: var(--muted); text-align: center; }
+.trio-screen { flex: 1; display: flex; flex-direction: column; gap: 12px; margin-top: 12px; padding: 16px 14px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 16px; }
+.guide-body .trio .trio-where { font-size: 14px; font-weight: 700; color: var(--muted); }
+.guide-body .trio .trio-ask { padding: 9px 14px; border: 1px solid var(--field-line); border-radius: 18px; }
+.guide-body .trio .trio-chat { margin-left: 16px; background: var(--sand-deep); border-color: var(--sand-deep); border-radius: 16px 16px 4px 16px; }
+.trio-hit b, .trio-other b { display: block; }
+.guide-body .trio .trio-hit { position: relative; padding: 12px; background: var(--good-tint); border: 1.5px solid var(--forest); border-radius: 12px; margin-top: 8px; }
+.trio-you { position: absolute; top: -12px; right: 10px; padding: 1px 10px; border-radius: 999px; background: var(--cta); color: var(--on-cta); font-size: 13px; font-weight: 700; }
+.guide-body .trio .trio-other { padding: 0 12px; color: var(--muted); }
+.trio figcaption { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+@media (min-width: 720px) { .trio-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
 .guide-check { margin-top: 48px; padding: 28px; background: var(--surface); border: 2px solid var(--forest); border-radius: 12px; }
 .guide-check h2 { font-family: var(--display); font-size: 24px; margin: 0 0 8px; }
 .guide-check p { margin: 0; }
