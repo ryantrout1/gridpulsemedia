@@ -333,9 +333,13 @@ const AI_LABELS = { google_ai_mode: "Google's AI", claude: 'Claude', chatgpt: 'C
 function aiBlock(check) {
   const ai = Array.isArray(check.ai) ? check.ai.filter((a) => a && AI_LABELS[a.engine]) : [];
   if (!ai.length || !check.search) return '';
+  // A community is asked about the way its renters ask; the engine sends that question word for word (aiAsked).
+  const asked = typeof check.aiAsked === 'string' && check.aiAsked
+    ? '&quot;' + esc(check.aiAsked) + '&quot;, the way a renter would'
+    : 'the best ' + esc(check.search.term) + ' in ' + esc(check.search.where || '') + ', the way a stranger would';
   const row = (a) => '<li class="' + (a.named ? 'is-good' : 'is-bad') + '"><b>' + esc(AI_LABELS[a.engine]) + '</b><span>'
     + (a.named ? 'Named you' : 'Did not name you' + (Array.isArray(a.others) && a.others.length ? '. Named ' + esc(a.others.slice(0, 3).join(', ')) : '')) + '</span></li>';
-  return '<div class="cr-ai"><h2>What AI answers say</h2><p>Some people now ask an AI tool instead of searching Google. We asked each one for the best ' + esc(check.search.term) + ' in ' + esc(check.search.where || '') + ', the way a stranger would. When it does not name you, that person does not hear about you.</p><ul>' + ai.map(row).join('') + '</ul></div>';
+  return '<div class="cr-ai"><h2>What AI answers say</h2><p>Some people now ask an AI tool instead of searching Google. We asked each one for ' + asked + '. When it does not name you, that person does not hear about you.</p><ul>' + ai.map(row).join('') + '</ul></div>';
 }
 
 // What their newest reviews praise and complain about, counted by theme (v4); no reviewer is named or quoted.

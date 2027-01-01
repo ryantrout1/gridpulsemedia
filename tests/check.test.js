@@ -222,6 +222,13 @@ test('the side by side table shows you first, then the three nearby, every cell 
   assert.match(plain, /<td data-label="Photos">10<\/td><td data-label="Website">Yes<\/td><td data-label="Online booking">No<\/td>/);
 });
 
+test('the AI part prints the question the engine asked a community, and the best one in town for everyone else', async () => {
+  installFetch({ answer: { ...ANSWER, check: { ...CHECK, aiAsked: '1 bedroom apartments in Shawnee, Kansas under $1,200 that allow <pets>' } } });
+  assert.match((await post(GOOD)).body, /We asked each one for &quot;1 bedroom apartments in Shawnee, Kansas under \$1,200 that allow &lt;pets&gt;&quot;, the way a renter would\./);
+  installFetch();
+  assert.match((await post(GOOD)).body, /We asked each one for the best [^<]+ in [^<]+, the way a stranger would\./);
+});
+
 test('a check with nothing to fix says so, and a check with no nearby businesses has no table', async () => {
   installFetch({ answer: { ...ANSWER, check: { ...CHECK, headline: 'Nothing big is sending customers to someone else', findings: [FINDINGS[3]], rivals: [], maps: null, ai: [], search: null } } });
   const { body } = await post(GOOD);
